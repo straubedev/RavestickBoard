@@ -17,7 +17,7 @@ out=subprocess.run([H,'styled'],capture_output=True,text=True).stdout
 assert 'STYLED: ALL PASS' in out,out[-600:]
 # 3) Parität Firmware <-> Browser
 html=(ROOT/'web/index.html').read_text(encoding='utf8')
-ino=next((ROOT/'firmware').glob('RavestickBoard_v0_8_4/*.ino')).read_text(encoding='utf8')
+ino=next((ROOT/'firmware').glob('RavestickBoard_v0_8_4_1/*.ino')).read_text(encoding='utf8')
 blk=ino[ino.index('static const Glyph FONT[] = {'):]; blk=blk[:blk.index('};')]
 font={}
 for m in re.finditer(r"\{\s*(?:'(\\?.)'|(0x[0-9A-Fa-f]+|\d+))\s*,\s*\{([^}]*)\}\s*\}",blk):
@@ -65,6 +65,16 @@ cases=[
  ('apostrophe eng',0,7,7,"It's it’s it‘s it´s it`s",''),
  ('apostrophe mini',2,7,7,"It's it’s it‘s it´s it`s",''),
  ('apostrophe zweizeilig',1,7,7,"It’s ok","Don‘t"),
+ ('anfuehrung original',3,7,7,'Er sagte „Hallo“ und "Ja" ”ok‟ 5″',''),
+ ('anfuehrung fett',4,7,7,'Er sagte „Hallo“ und "Ja"',''),
+ ('anfuehrung eng',0,7,7,'Er sagte „Hallo“ und "Ja" 5″',''),
+ ('anfuehrung mini',2,7,7,'Er sagte „Hallo“ und "Ja"',''),
+ ('striche original',3,7,7,'a-b a–b a—b a−b a‐b a‑b a‒b a―b',''),
+ ('striche eng',0,7,7,'a-b a–b a—b a−b a‐b a‑b a‒b a―b',''),
+ ('striche mini',2,7,7,'a-b a–b a—b a−b a‐b a‑b a‒b a―b',''),
+ ('gypq eng',0,7,7,'gypq Gymnasium Yoga kK $',''),
+ ('gypq original',3,7,7,'gypq Gymnasium Yoga kK $',''),
+ ('gypq fett',4,7,7,'gypq Gymnasium Yoga kK $',''),
  ('U+009E ignoriert lang (Stream)',3,4,4,REV+'Ein langer Lauftext der weit ueber die 64 Spalten hinausgeht damit gestreamt wird, Hallo Welt',''),
  ('U+009E ignoriert zweizeilig',1,4,2,REV+'RAVE',REV+'BAR'),
 ]

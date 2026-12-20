@@ -11,7 +11,7 @@ ROOT=Path(__file__).resolve().parents[1]
 SHOTS=Path(sys.argv[1]) if len(sys.argv)>1 else None
 html=(ROOT/'web/index.html').read_text(encoding='utf8')
 open_html=html
-ino=next((ROOT/'firmware').glob('RavestickBoard_v0_8_4/*.ino')).read_text(encoding='utf8')
+ino=next((ROOT/'firmware').glob('RavestickBoard_v0_8_4_1/*.ino')).read_text(encoding='utf8')
 blk=ino[ino.index('static const Glyph FONT[] = {'):]; blk=blk[:blk.index('};')]
 font={}
 for m in re.finditer(r"\{\s*(?:'(\\?.)'|(0x[0-9A-Fa-f]+|\d+))\s*,\s*\{([^}]*)\}\s*\}",blk):

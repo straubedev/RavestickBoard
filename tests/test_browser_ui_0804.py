@@ -16,7 +16,7 @@ SHOTS = Path(sys.argv[1]) if len(sys.argv) > 1 else None
 html = (ROOT / 'web/index.html').read_text(encoding='utf8')
 src = (ROOT / 'tests/test_browser_0804.py').read_text(encoding='utf8')
 MOCK = src[src.index("MOCK=r'''") + 9:src.index("</script>'''") + 9]
-ino = next((ROOT / 'firmware').glob('RavestickBoard_v0_8_4/*.ino')).read_text(encoding='utf8')
+ino = next((ROOT / 'firmware').glob('RavestickBoard_v0_8_4_1/*.ino')).read_text(encoding='utf8')
 blk = ino[ino.index('static const Glyph FONT[] = {'):]; blk = blk[:blk.index('};')]
 font = {}
 for m in re.finditer(r"\{\s*(?:'(\\?.)'|(0x[0-9A-Fa-f]+|\d+))\s*,\s*\{([^}]*)\}\s*\}", blk):
@@ -250,9 +250,8 @@ with sync_playwright() as pw:
       const w=b[b.length-1].getBoundingClientRect();const box=document.getElementById('ambienceColors').getBoundingClientRect();return {n:b.length,last:Math.round(w.bottom),boxb:Math.round(box.bottom),dock:Math.round(d.top),minh:Math.round(Math.min(...b.map(x=>x.getBoundingClientRect().height)))}}""")
     check(a['n'] == 7 and a['minh'] >= 33 and a['boxb'] <= a['dock'] + 1, f'SE Ambiente: sieben Basisfarben, Mindesthoehe, Feld endet ueber dem Bedienfeld: {a}')
     page.click('#ambTabMix'); page.wait_for_timeout(150)
-    a = page.evaluate("""()=>{const b=[...document.querySelectorAll('#ambienceColors button:not(.hidden)')];const d=document.getElementById('rbDock').getBoundingClientRect();const n=document.getElementById('ambMixNote').getBoundingClientRect();
-      const box=document.getElementById('ambienceColors').getBoundingClientRect();return {n:b.length,boxb:Math.round(box.bottom),dock:Math.round(d.top),noteB:Math.round(n.bottom),noteVis:!document.getElementById('ambMixNote').classList.contains('hidden'),minh:Math.round(Math.min(...b.map(x=>x.getBoundingClientRect().height)))}}""")
-    check(a['n'] == 7 and a['noteVis'] and a['minh'] >= 33 and a['noteB'] <= a['dock'] + 1, f'SE Ambiente: sieben Mischfarben mit Hinweis ueber dem Bedienfeld: {a}')
+    a = page.evaluate("""()=>{const b=[...document.querySelectorAll('#ambienceColors button:not(.hidden)')];const d=document.getElementById('rbDock').getBoundingClientRect();const box=document.getElementById('ambienceColors').getBoundingClientRect();return {n:b.length,boxb:Math.round(box.bottom),dock:Math.round(d.top),minh:Math.round(Math.min(...b.map(x=>x.getBoundingClientRect().height)))}}""")
+    check(a['n'] == 7 and a['minh'] >= 33 and a['boxb'] <= a['dock'] + 1, f'SE Ambiente: sieben Mischfarben, Mindesthoehe, Feld endet ueber dem Bedienfeld: {a}')
     page.evaluate("navigate('home');navigate('ambience')"); page.wait_for_timeout(150)
     check(page.evaluate("document.getElementById('ambTabBase').classList.contains('active')&&document.querySelectorAll('#ambienceColors button:not(.hidden)').length===7"), 'Ambiente beim erneuten Oeffnen wieder bei den Basisfarben')
     k = page.evaluate("[...document.querySelectorAll('.rb-dock-actions button.v43-force-btn')].filter(b=>b.offsetParent).map(b=>{const r=b.getBoundingClientRect();return [Math.round(r.width),Math.round(r.top)]})")

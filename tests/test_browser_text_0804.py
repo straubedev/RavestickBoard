@@ -32,12 +32,16 @@ with sync_playwright() as pw:
     p = cellpos(page, 20, 8); page.mouse.click(p['x'], p['y']); page.wait_for_timeout(150)
     check(page.locator('#adTextDlg').is_visible(), 'Antippen oeffnet das Textfenster')
     check(page.locator('#adTextGo').is_disabled(), 'leer: „Einsetzen“ gesperrt')
-    names = page.evaluate("[...document.querySelectorAll('#adTextFonts button')].map(b=>b.textContent)")
+    names = page.evaluate("[...document.querySelectorAll('#adTextFonts option')].map(b=>b.textContent)")
     check(names == page.evaluate("RB_FONT_NAMES"), f'Schriftliste = gemeinsame Schriftliste {names}')
     check(page.locator('#adTextColors button').count() == 7, '7 Farben im Fenster')
+    # 0.8.4.1: Schaltflaechen mit Symbolen statt Text, alle im Fenster sichtbar und gross genug
+    for _id in ('adTextSym', 'adTextCancel', 'adTextGo'):
+        _r = page.evaluate("(id)=>{const b=document.getElementById(id),r=b.getBoundingClientRect(),d=document.getElementById('adTextDlg').getBoundingClientRect();return {t:b.textContent.trim(),svg:!!b.querySelector('svg'),w:Math.round(r.width),h:Math.round(r.height),inside:r.left>=d.left&&r.right<=d.right}}", _id)
+        check(_r['t'] == '' and _r['svg'] and _r['w'] >= 44 and _r['h'] >= 44 and _r['inside'], f'Textfenster: {_id} nur Symbol, mindestens 44 px, im Fenster {_r}')
     # Rot, Original Normal
     page.locator('#adTextColors button[data-c="4"]').click()
-    page.locator('#adTextFonts button').nth(0).click()
+    page.select_option('#adTextFonts', '0')
     page.fill('#adTextInput', 'Hi'); page.wait_for_timeout(100)
     check(page.locator('#adTextGo').is_enabled(), 'Text da: „Einsetzen“ frei')
     page.keyboard.press('Enter'); page.wait_for_timeout(150)
@@ -61,7 +65,7 @@ with sync_playwright() as pw:
     # Aendern: Schrift Fett
     page.locator('#adTextEdit').click(); page.wait_for_timeout(100)
     check(page.input_value('#adTextInput') == 'Hi', 'Aendern zeigt den Text')
-    w0 = page.evaluate("AD.flt.w"); page.locator('#adTextFonts button').nth(1).click(); page.fill('#adTextInput', 'Hallo'); page.locator('#adTextGo').click(); page.wait_for_timeout(100)
+    w0 = page.evaluate("AD.flt.w"); page.select_option('#adTextFonts', '1'); page.fill('#adTextInput', 'Hallo'); page.locator('#adTextGo').click(); page.wait_for_timeout(100)
     check(page.evaluate("AD.flt.w") > w0 and page.evaluate("AD.flt.x") == x0 + 10, 'Text/Schrift geaendert, Lage bleibt')
     # Festsetzen
     page.locator('#adTextOk').click(); page.wait_for_timeout(100)

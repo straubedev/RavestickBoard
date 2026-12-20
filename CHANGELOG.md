@@ -2,6 +2,21 @@
 
 # RavestickBoard · Versionsgeschichte / Changelog
 
+## v0.8.4.1-dev – Korrekturen nach dem Hardwaretest 0.8.4: Schrift, Textfenster, Knopffarben, iPhone (20.12.2026)
+
+- **Anlass:** Hardwaretest 0.8.4 am 20.12.2026 (kompiliert mit 1.630.163 Byte Programmspeicher, 77 %, globale Variablen 79.496 Byte; Lauf von 1 h 27 min ohne ungeplante Neustarts, 944 BLE-Schreibvorgänge ohne Fehler; Host-/Origin-Prüfung bestätigt) und die Zeichentabelle, die Felix am selben Tag gemeinsam durchgegangen ist (Go am 20.12.2026). Eigener Korrekturbuild, damit die Uhr-Animation (0.8.5) auf einem getesteten Stand aufsetzt.
+- **Schrift, Original (Normal und Fett):** `tools/generate_glyphs.py` zeichnet jetzt von Hand gezeichnete Zeichen ein (`GEZEICHNET`): **$** mit senkrechtem Strich durch das ganze Zeichen (Felix’ Entwurf, beide Schnitte), **kleines k** in Normal 5 breit und Zeilen 6 bis 13 hoch wie n und v (die Arme trafen den Mittelteil nicht), **Apostroph** als ein gerader Strich und neu **gerades Anführungszeichen** `"` aus zwei solchen Strichen. 92 Zeichen je Schrift (vorher 91).
+- **Schrift, Engschrift und Mini (`FONT[]`):** g, y, p, q begannen eine Quellzeile zu hoch (Zeile 1 statt 2); sie liegen jetzt auf der Höhe der übrigen Kleinbuchstaben, ohne Unterlänge (g `0,0,14,17,15,1,14`, y `0,0,17,17,10,4,8`, p `0,0,30,17,17,30,16`, q `0,0,15,17,17,15,1`). Apostroph `4,4,4`, neu `"` mit `10,10,10`.
+- **Zeichenabbildung:** `displayCp` im Sketch und `rbPunctSame`/`displayCode` in der Oberfläche bilden `„ “ ” ‟ ″` auf das gerade Anführungszeichen und `‐ ‑ ‒ – — ― −` auf das Minus ab (vorher Lücke bzw. „?“). Die Tafel unterscheidet öffnende und schließende Anführungszeichen nicht.
+- **Textfenster im Editor (F1):** Die Knöpfe waren durch die Regel `#animDraw button{width:36px;height:36px}` zu klein für ihre Beschriftung. Jetzt tragen Symbol, Abbrechen und Einsetzen nur ein Symbol (heart-plus, x, check; 44 px, rechts ausgerichtet wie in den anderen Fenstern); die vier Schriftkacheln sind ein Auswahlfeld (`<select id="adTextFonts">`, gefüllt aus `RB_FONT_NAMES`).
+- **Löschen und Leeren** im Einzelbild-Editor sind rot (`#512d35`/`#ffe0e4` wie in Bibliothek und Programmen).
+- **Ambiente:** ein einheitlicher Hinweis über den Kacheln („Eine Farbe antippen, um die gesamte Tafel mit dieser Farbe zu füllen. Die aktuelle Anzeige wird dadurch ersetzt. Mischfarben können leicht flackernd wirken.“); der Hinweis unter den Mischfarben entfällt, die Kacheln sind bei Basis- und Mischfarben gleich groß.
+- **iPhone, träge Knöpfe im Editor (B5):** Die Sperre der Fingerbewegung (`touchmove`, seit 0.8.4) ließ Tipps mit leicht verrutschendem Finger ins Leere laufen. Außerhalb des Zeichenfelds sind jetzt Bewegungen unter 10 px erlaubt; im Zeichenfeld, im Streifen und im Textfenster bleibt alles wie zuvor. **Am iPhone noch zu bestätigen.**
+- **Firmware:** Antworttext der 403-Abweisung nennt jetzt die Adresse `http://192.168.4.1` und den Fall „fremde Webseite/anderer Name“. Sonst nur die Schriftdaten (Sketch-Tabelle, `RavestickBoard_Assets.h`) und die Einbettung der Oberfläche.
+- **Nicht geändert (bewusst):** Gitternetz unter 60 % Zoom (B3, Beobachtung am iPhone; Stelle im Code noch nicht gefunden), Abstand von „Şişli“ in Engschrift, Unterlängen von g, y, p, q.
+- **Größe:** HTML 524.869 Byte, gepackt 149.625 Byte (0.8.4: 524.029 / 149.355).
+- **Geprüft (am Rechner):** alle Tests mit Endung `0804` (der Name bleibt in der 0.8.4-Reihe); Paritätstest Firmware gegen Browser um Anführungszeichen, Striche und g/y/p/q erweitert, Golden-Datei `golden_plain_0434.txt` neu erzeugt (nur g, y, p, q und Apostroph ändern sich), Ordnervergleich gegen 0.8.4 (nur Sketch, Zeichensatz, Web-Header). **Nicht geprüft:** Arduino-Compile, Hardware, Safari.
+
 ## v0.8.4-dev – Handy-Bedienung, Zeichensatz, Basis-/Mischfarben, Textwerkzeug, Host-/Origin-Prüfung (02.12.2026)
 
 - **Anlass:** Beobachtungen aus dem Hardwaretest 0.8.3 (77 von 87 Schritten in Ordnung, keine Fehler) und Felix' Wunsch, wieder mehr als Schönheitskorrekturen zu bauen (02.12.2026: Pakete A bis D in einem Build).

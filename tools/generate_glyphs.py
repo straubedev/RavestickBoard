@@ -4,8 +4,8 @@ Weboberflaeche (RB_ASSET_DATA.normal/bold) und in die Firmware (RB_FONT_NORMAL/R
 
 Aufruf (Repo-Wurzel):  python tools/generate_glyphs.py  &&  python tools/sync_web.py
 
-Die Zeichen entstehen aus den vorhandenen Buchstaben der Schrift (Cedille, Kroepfchen, Punkt, Dollar-Striche) und aus
-dem Neuzeichnen des kleinen k in Normal. Das Skript ist wiederholbar: vorhandene Zeichen mit gleicher Nummer werden ersetzt.
+Die Zeichen entstehen aus den vorhandenen Buchstaben der Schrift (Cedille, Kroepfchen, Punkt) und aus dem Neuzeichnen
+einzelner Zeichen (kleines k in Normal, Dollar, Apostroph, Anfuehrungszeichen). Das Skript ist wiederholbar: vorhandene Zeichen mit gleicher Nummer werden ersetzt.
 Es werden keine Dateien aus dem Netz geladen.
 """
 from __future__ import annotations
@@ -125,16 +125,30 @@ def build(face, base):
     for y in range(0, 6):
         rows[y] = blank(w)
     g[0x131] = (w, rows)
-    # Dollar: S mit je einem Strich ueber und unter dem Buchstaben
-    w, rows = copy(ord('S'))
-    c = w // 2
-    put(rows, 1, '#', c)
-    put(rows, 14, '#', c)
-    if bold:
-        put(rows, 0, '#', c)
-        put(rows, 15, '#', c)
-    g[ord('$')] = (w, rows)
     return g
+
+def z(*zeilen):
+    return list(zeilen)
+
+# Von Hand gezeichnete Zeichen. Der Dollar hat einen senkrechten Strich in Spalte 3 durch das ganze Zeichen.
+GEZEICHNET = {
+    'normal': {
+        ord('$'): (7, z('.......', '...#...', '.#####.', '#..#..#', '#..#..#', '#..#...', '#..#...', '.###...',
+                        '...###.', '...#..#', '...#..#', '#..#..#', '#..#..#', '.#####.', '...#...', '.......')),
+        ord("'"): (1, z(*['.'] * 2, *['#'] * 4, *['.'] * 10)),
+        ord('"'): (4, z(*['....'] * 2, *['#..#'] * 4, *['....'] * 10)),
+        # kleines k: Buchstabe wie n und v auf Zeile 6 bis 13, Stamm ab Zeile 2
+        ord('k'): (5, z(*['.....'] * 2, *['#....'] * 4, '#...#', '#..#.', '#.#..', '##...', '##...', '#.#..',
+                        '#..#.', '#...#', *['.....'] * 2)),
+    },
+    'bold': {
+        ord('$'): (7, z('...#...', '...#...', '.#####.', '#######', '##.#.##', '##.#...', '##.#...', '####...',
+                        '.#####.', '...####', '...#.##', '##.#.##', '#######', '.#####.', '...#...', '...#...')),
+        ord("'"): (2, z(*['..'] * 2, *['##'] * 5, *['..'] * 9)),
+        ord('"'): (6, z(*['......'] * 2, *['##..##'] * 5, *['......'] * 9)),
+    },
+}
+
 
 def main():
     html = WEB.read_text(encoding='utf8')
@@ -144,11 +158,8 @@ def main():
     for face in ('normal', 'bold'):
         glyphs, order = unpack(base64.b64decode(assets[face]))
         base = dict(glyphs)
-        if face == 'normal':
-            # kleines k: Ober- und Unterlaenge wie in Fett (Buchstabe endet auf der Grundlinie)
-            rows = ['.......'] * 2 + ['#......'] * 4 + ['#.....#', '#....#.', '#...#..', '###....', '###....', '#...#..', '#....#.', '#.....#'] + ['.......'] * 2
-            glyphs[ord('k')] = (7, rows)
         new = build(face, base)
+        new.update(GEZEICHNET[face])
         for cp, v in new.items():
             glyphs[cp] = v
             if cp not in order:

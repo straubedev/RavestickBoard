@@ -5,7 +5,7 @@ Aufruf: python tests/host_routes_0804.py"""
 import re, sys
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
-FW = ROOT / 'firmware/RavestickBoard_v0_8_4'
+FW = ROOT / 'firmware/RavestickBoard_v0_8_4_1'
 src = '\n'.join(p.read_text(encoding='utf-8') for p in sorted(FW.glob('*.ino')) + sorted(FW.glob('*.h')) if 'WebUI' not in p.name)
 doc = (ROOT / 'docs/KURZBEFEHLE.md').read_text(encoding='utf-8')
 fails = []

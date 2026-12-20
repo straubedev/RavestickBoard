@@ -8,7 +8,7 @@ from pathlib import Path
 import os, subprocess, sys, tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
-ino = next((ROOT / 'firmware').glob('RavestickBoard_v0_8_4/*.ino')).read_text(encoding='utf8')
+ino = next((ROOT / 'firmware').glob('RavestickBoard_v0_8_4_1/*.ino')).read_text(encoding='utf8')
 
 def func(name, ret='size_t'):
     a = ino.index(f'{ret} {name}(')
