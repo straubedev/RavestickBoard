@@ -2,6 +2,16 @@
 
 # RavestickBoard · Versionsgeschichte / Changelog
 
+## v0.8.5.2-dev – Uhr-Seite in der Designsprache, Uhrzeit vom Gerät, Kurzwahl-Kachel in der Wartezeit (21.12.2026)
+
+- **Anlass:** Hardwaretest 0.8.5.1 (Compile 1.639.219 Byte, 78 %; globale Variablen 79.496 Byte) und Rückmeldungen vom 21.12.2026. Die Firmware ist gegenüber 0.8.5.1 unverändert (nur Versionszeile und neue Oberfläche `RavestickBoard_WebUI.h`).
+- **Uhr-Seite wie der Texteditor:** Überschrift „Uhrzeit“ in der Box, Vorschau beim Scrollen angeheftet, Ausrichtung als drei Knöpfe statt Dropdown, alle Knöpfe mit Lucide-Icon (neu: `folder-open`, `hourglass`), „Uhr senden“ mint.
+- **Uhrzeit nur noch vom Gerät:** Das Zeitformat-Dropdown und der Platzhalter `{ap}` samt Knopf entfallen. Zeigt das Gerät 12 Stunden, zeigt die Tafel die Stunden so (16:33 wird 04:33, ohne AM/PM); bei 24 Stunden wie das Gerät. Alte Designs mit festem Format oder `{ap}` laufen unverändert weiter; ein erneut gespeichertes Design folgt dem Gerät.
+- **Kurzwahl mit Uhr:** In der Wartezeit wird die Kachel rot mit Kreuz („Wartezeit abbrechen“) und bleibt antippbar, die anderen sind gesperrt; der irreführende Hinweis „Kurzwahl erneut antippen“ entfällt. Nach dem Senden trägt die Kachel wie alle anderen Rahmen und Flugzeug („auf der Tafel“). Die Firmware kennt die Uhr nicht (temporäre Animation), deshalb merkt sich die Oberfläche die Markierung, bis ein anderer Inhalt oder eine fremde Übertragung kommt.
+- **Mint für Senden:** auch die fünf Sendeknöpfe im Animationstest (Einstellungen). **Diagnose:** Überschrift in der Box.
+- **Bekannte Grenzen:** Die Markierung der Uhr-Kachel gilt nur in dieser Oberfläche (nicht auf anderen Geräten, nicht nach Neuladen der Seite). Nicht geprüft: Compile, Tafel, iPhone/Safari.
+- **Geprüft (am Rechner):** alle bisherigen Tests; neu `tests/test_browser_clock_0852.py` (Designsprache der Uhr-Seite, Format vom Gerät, Kachel rot, Markierung, Diagnose, Animationstest mint).
+
 ## v0.8.5.1-dev – Uhr-Seite nach dem Hardwaretest 0.8.5: Bedienfeld, Pille, Zeitformat, Zeichen gestalten (21.12.2026)
 
 - **Anlass:** Hardwaretest 0.8.5 und Rückmeldungen vom 21.12.2026 (Screenshot iPhone). Die Firmware ist gegenüber 0.8.5 unverändert (nur Versionszeile und neue Oberfläche `RavestickBoard_WebUI.h`).

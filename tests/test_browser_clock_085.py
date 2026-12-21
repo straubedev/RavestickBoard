@@ -133,14 +133,14 @@ with sync_playwright() as pw:
     check(len(saved) == 1, 'Design speichern ruft die Route')
     j = json.loads(saved[0]['data']) if saved else {'d': []}
     check(len(j['d']) == 1 and j['d'][0]['n'] == 'Test 24' and j['d'][0]['id'] == 1 and j['d'][0]['a'] == '{h}:{m}', f'Gespeichert: {j["d"]}')
-    page.fill('#clkName', 'Test 12'); page.select_option('#clkFmt', '12'); page.fill('#clkLine1', '{h}:{m} {ap}'); page.click('#clkSave'); page.wait_for_timeout(300)
+    page.fill('#clkName', 'Test 12'); page.fill('#clkLine1', '{h}:{m} {ap}'); page.click('#clkSave'); page.wait_for_timeout(300)
     j = json.loads(reqs(page, '/api/clock/save')[-1]['data'])
-    check([d['id'] for d in j['d']] == [1, 2] and j['d'][1]['f'] == 12, f'Zweites Design bekommt Nummer 2: {[d["id"] for d in j["d"]]}')
-    page.fill('#clkName', 'Test 24'); page.select_option('#clkFmt', '24'); page.fill('#clkLine1', '{h}.{m}'); page.click('#clkSave'); page.wait_for_timeout(300)
+    check([d['id'] for d in j['d']] == [1, 2] and j['d'][1]['f'] == 0, f'Zweites Design bekommt Nummer 2: {[d["id"] for d in j["d"]]}')
+    page.fill('#clkName', 'Test 24'); page.fill('#clkLine1', '{h}.{m}'); page.click('#clkSave'); page.wait_for_timeout(300)
     j = json.loads(reqs(page, '/api/clock/save')[-1]['data'])
     check(len(j['d']) == 2 and j['d'][0]['a'] == '{h}.{m}', 'Gleicher Name ersetzt das Design (gleiche Nummer)')
     page.select_option('#clkDesigns', '2'); page.click('#clkLoadBtn'); page.wait_for_timeout(200)
-    check(page.input_value('#clkFmt') == '12' and page.input_value('#clkLine1') == '{h}:{m} {ap}', 'Laden stellt das Design wieder her')
+    check(page.input_value('#clkLine1') == '{h}:{m} {ap}', 'Laden stellt das Design wieder her')
     # --- Kurzwahl-Quelle Uhr
     page.evaluate("__mock.requests=[]")
     page.evaluate("RB_CLK.loaded=false")

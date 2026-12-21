@@ -17,7 +17,7 @@ out=subprocess.run([H,'styled'],capture_output=True,text=True).stdout
 assert 'STYLED: ALL PASS' in out,out[-600:]
 # 3) Parität Firmware <-> Browser
 html=(ROOT/'web/index.html').read_text(encoding='utf8')
-ino=next((ROOT/'firmware').glob('RavestickBoard_v0_8_5_1/*.ino')).read_text(encoding='utf8')
+ino=next((ROOT/'firmware').glob('RavestickBoard_v0_8_5_2/*.ino')).read_text(encoding='utf8')
 blk=ino[ino.index('static const Glyph FONT[] = {'):]; blk=blk[:blk.index('};')]
 font={}
 for m in re.finditer(r"\{\s*(?:'(\\?.)'|(0x[0-9A-Fa-f]+|\d+))\s*,\s*\{([^}]*)\}\s*\}",blk):

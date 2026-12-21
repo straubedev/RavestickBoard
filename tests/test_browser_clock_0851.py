@@ -24,7 +24,7 @@ MOCK = r"""()=>{const m=window.__mock;m.clockData='';m.requests=[];const base=wi
 def rects(page):
     return page.evaluate("""()=>{const r=e=>{const b=e.getBoundingClientRect();return {t:Math.round(b.top+scrollY),b:Math.round(b.bottom+scrollY),h:Math.round(b.height)}};
       return {dock:r(document.getElementById('rbDock')),panel:r(document.getElementById('clkPanel')),last:r(document.getElementById('clkDelete')),
-        info:r(document.getElementById('clkInfo')),fmt:r(document.getElementById('clkFmt')),col2:r(document.getElementById('clkColorRow2')),
+        info:r(document.getElementById('clkInfo')),fmt:r(document.getElementById('clkLead')),col2:r(document.getElementById('clkColorRow2')),
         docH:document.documentElement.scrollHeight,vis:getComputedStyle(document.getElementById('clkColorRow2')).display}}""")
 
 with sync_playwright() as pw:
@@ -68,19 +68,18 @@ with sync_playwright() as pw:
     # ---------------------------------------------------------------- Zeitformat, Stile, Symbole, Dialog
     ctx, page, errs = boot(browser, 390, 844, touch=True); page.evaluate(MOCK)
     page.evaluate("navigate('clock')"); page.wait_for_timeout(300)
-    check(page.input_value('#clkFmt') == '0' and 'Wie dieses' in page.evaluate("clkEl('Fmt').selectedOptions[0].textContent"), 'Zeitformat steht auf „Wie dieses Geraet“')
+    check(page.query_selector('#clkFmt') is None and page.query_selector('#clkHolders [data-ph="{ap}"]') is None, 'kein Zeitformat-Dropdown und kein {ap}-Knopf mehr')
     for h12, want in [(True, 12), (False, 24)]:
         page.evaluate(f"""()=>{{const o=Intl.DateTimeFormat.prototype.resolvedOptions;if(!window.__ro)window.__ro=o;Intl.DateTimeFormat.prototype.resolvedOptions=function(){{const r=window.__ro.call(this);r.hour12={str(h12).lower()};return r;}};}}""")
         page.evaluate("clkRender()")
         r = page.evaluate("""()=>{const d=clkDesign(),t=new Date(2026,11,21,13,5,0);return {eff:clkFmtOf(d),f:d.f,s:clkSubst('{h}:{m} {ap}',t,d),hint:clkEl('FmtHint').textContent}}""")
         want_s = '01:05 PM' if want == 12 else '13:05'
         check(r['f'] == 0 and r['eff'] == want and r['s'] == want_s, f'Wie dieses Geraet ({want} h): {r}')
-        check('Dein Gerät' in r['hint'] and ('AM oder PM' in r['hint'] if want == 12 else 'nichts an' in r['hint']), f'Hinweis erklaert {{ap}}: {r["hint"]}')
-    page.select_option('#clkFmt', '24'); r = page.evaluate("clkSubst('{h}:{m} {ap}',new Date(2026,11,21,13,5,0),clkDesign())")
-    check(r == '13:05', f'fest 24 Stunden unabhaengig vom Geraet: {r}')
-    page.select_option('#clkFmt', '12'); r = page.evaluate("clkSubst('{h}:{m} {ap}',new Date(2026,11,21,13,5,0),clkDesign())")
-    check(r == '01:05 PM', f'fest 12 Stunden: {r}')
-    page.select_option('#clkFmt', '24')
+        check('Dein Gerät zeigt ' + str(want) in r['hint'], f'Hinweis nennt das Geraeteformat: {r["hint"]}')
+    r = page.evaluate("clkSubst('{h}:{m} {ap}',new Date(2026,11,21,13,5,0),Object.assign(clkDesign(),{f:24}))")
+    check(r == '13:05', f'altes Design mit festem 24-Stunden-Format laeuft weiter: {r}')
+    r = page.evaluate("clkSubst('{h}:{m}',new Date(2026,11,21,16,33,0),Object.assign(clkDesign(),{f:12}))")
+    check(r == '04:33', f'12-Stunden-Geraet zeigt 04:33 ohne AM/PM: {r}')
 
     # --- Platzhalter als Einheit farbig, Rest anders
     page.fill('#clkLine1', '{h}:{m}')
