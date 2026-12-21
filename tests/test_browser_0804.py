@@ -11,7 +11,7 @@ ROOT=Path(__file__).resolve().parents[1]
 SHOTS=Path(sys.argv[1]) if len(sys.argv)>1 else None
 html=(ROOT/'web/index.html').read_text(encoding='utf8')
 open_html=html
-ino=next((ROOT/'firmware').glob('RavestickBoard_v0_8_4_1/*.ino')).read_text(encoding='utf8')
+ino=next((ROOT/'firmware').glob('RavestickBoard_v0_8_5/*.ino')).read_text(encoding='utf8')
 blk=ino[ino.index('static const Glyph FONT[] = {'):]; blk=blk[:blk.index('};')]
 font={}
 for m in re.finditer(r"\{\s*(?:'(\\?.)'|(0x[0-9A-Fa-f]+|\d+))\s*,\s*\{([^}]*)\}\s*\}",blk):
@@ -423,9 +423,9 @@ with sync_playwright() as pw:
 
     # 21) Kurzwahl-Dialog: Quellen als Schaltflächen, Beschriftung vorbelegt
     page.evaluate("navigate('home');v42OpenShortcut(1)"); page.wait_for_function("!document.getElementById('v42ShortcutDialog').classList.contains('hidden')")
-    srcs=page.locator('#v42Sources button'); assert srcs.count()==4
-    assert [x.inner_text().strip() for x in srcs.all()]==['Bibliothek','Programme','Ambiente','Animationen']
-    assert srcs.nth(3).is_enabled() and all(srcs.nth(i).get_attribute('aria-pressed')=='false' for i in range(4))
+    srcs=page.locator('#v42Sources button'); assert srcs.count()==5
+    assert [x.inner_text().strip() for x in srcs.all()]==['Bibliothek','Programme','Ambiente','Animationen','Uhr']
+    assert srcs.nth(3).is_enabled() and all(srcs.nth(i).get_attribute('aria-pressed')=='false' for i in range(5))
     assert page.locator('#v42ShortcutTargetWrap').is_hidden() and page.locator('#v42ShortcutSave').is_disabled()
     assert page.evaluate("[...document.querySelectorAll('#v42Sources button')].every(b=>b.querySelector('svg'))"),'Icons aus der Menüführung'
     srcs.nth(0).click(); assert srcs.nth(0).get_attribute('aria-pressed')=='true' and page.locator('#v42ShortcutTargetWrap').is_visible()
@@ -659,7 +659,7 @@ with sync_playwright() as pw:
     shot(page,'05_tafelverwaltung.png')
     # 0.6.0.0: Animationstest in den Einstellungen
     page.evaluate("navigate('settings')"); page.wait_for_timeout(200)
-    assert page.locator('#rbAnimTestSection button[data-anim]').count()==4
+    assert page.locator('#rbAnimTestSection button[data-anim]').count()==5
     page.evaluate("window.__mock.requests.length=0")
     page.locator('#rbAnimTestSection button[data-anim=colors]').click(); page.wait_for_timeout(150)
     page.fill('#rbAnimMs','50')

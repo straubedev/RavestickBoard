@@ -40,7 +40,7 @@
 
 ## 3. Kurzwahl
 
-Acht frei belegbare Kacheln (4 × 2 am Laptop) für schnellen Zugriff bei einer Veranstaltung. Belegbar mit Bibliothekseinträgen (Lauftext, Blocktext), Programmen, Animationen und Ambiente-Farben. Zuweisen über den Stift auf der Kurzwahl. Beschädigte Einträge stehen ausgegraut mit „(beschädigt)“ und sind nicht wählbar; fehlt ein Ziel, zeigt die Kachel „Animation fehlt“ und sendet nichts.
+Acht frei belegbare Kacheln (4 × 2 am Laptop) für schnellen Zugriff bei einer Veranstaltung. Belegbar mit Bibliothekseinträgen (Lauftext, Blocktext), Programmen, Animationen, Ambiente-Farben und Uhr-Designs (Quelle „Uhr“; startet nur aus der Oberfläche). Zuweisen über den Stift auf der Kurzwahl. Beschädigte Einträge stehen ausgegraut mit „(beschädigt)“ und sind nicht wählbar; fehlt ein Ziel, zeigt die Kachel „Animation fehlt“ und sendet nichts.
 
 ## 4. Lauftext
 
@@ -72,7 +72,8 @@ Ein eigener Bereich, getrennt von Lauftext, Blocktext und Programmen. Die Tafel 
 - **Speichern und senden:** bis zu **40 Animationen** im ESP32, je höchstens **79 Bilder** (80 lehnt die Tafel ab). Senden aus der Datei, auch „Nur senden“ ohne Speichern; „Speichern“ überschreibt unter derselben Nummer (Kurzwahlen bleiben gültig), „Als Kopie speichern“ legt eine neue an. Dateien tragen eine CRC-32-Prüfsumme; beim Ersetzen bleibt die alte Datei erhalten, bis die neue vollständig ist. Neue Animationen bekommen die kleinste freie Nummer, Löschen lässt Kurzwahlen unberührt.
 - **Oberfläche:** Das **Raster** ist die Standardansicht und ein Schnellmenü: Kachel markieren (lädt nichts), oben **Senden** oder **Stift**. Der Stift öffnet die **Liste als Editor** (große Vorschau, Leiste mit Plus für den Import, Senden, Bearbeiten, Umbenennen, Löschen; Sortieren mit Pfeilen, die Reihenfolge liegt im ESP32). Die Liste ist schlank; Vorschaubilder werden einzeln nachgeladen und im Browser gemerkt. Während eine Animation lädt, sind alle Schaltflächen gesperrt. **Seit 0.6.1.11** lädt das Antippen einer Zeile in der Liste nichts: die Vorschau zeigt das Standbild, die **Play-Taste** daneben lädt die Animation einmal und spielt sie, bis eine andere Zeile gewählt wird.
 - **Verhalten auf der Tafel:** Tempo-Regler und Anzeigemodus wirken bei Animationen nicht (die Geschwindigkeit steckt in der Zeit je Bild). Das Senden dauert je nach Länge bis etwa eine Minute (79 Bilder: 52 s). Nach einer Animation setzt der erste Text-, Block- oder Ambiente-Auftrag den Modus hinter den Daten noch einmal.
-- **Animationstest** (Einstellungen): sendet eingebaute Testmuster (Frame-Nummern, Vollbildfarben, Balken) als gespeicherte Animation und zeigt die Antwortcodes der Tafel in der Diagnose.
+- **Uhrzeit** (eigener Menüpunkt): Text mit Platzhaltern `{h}`, `{m}`, `{ap}`; Schrift, Ausrichtung und Farben wie im Blocktext (einzeilig oder „Mini · Zweizeilig“), 24 oder 12 Stunden, führende Null wählbar, Laufzeit 2 bis 79 Minuten. Das Handy baut ein Bild je Minute (60 s je Bild) und wartet vor dem Senden bis zur vollen Minute; die Pille zeigt „Übertragung mit Wartezeit“. Danach beginnt die Tafel wieder beim ersten Bild. Bis zu 12 Designs lassen sich speichern und einer Kurzwahl zuweisen. Die Uhr ist nicht im Backup und läuft nicht in Programmen.
+- **Animationstest** (Einstellungen): sendet eingebaute Testmuster (Frame-Nummern, Vollbildfarben, Balken) als gespeicherte Animation und zeigt die Antwortcodes der Tafel in der Diagnose. „Vortest Uhr“ zeigt zwei Bilder zu je 60 Sekunden.
 
 ## 8. Ambiente und Tafelsteuerung
 

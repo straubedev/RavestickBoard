@@ -16,7 +16,7 @@ SHOTS = Path(sys.argv[1]) if len(sys.argv) > 1 else None
 html = (ROOT / 'web/index.html').read_text(encoding='utf8')
 src = (ROOT / 'tests/test_browser_0804.py').read_text(encoding='utf8')
 MOCK = src[src.index("MOCK=r'''") + 9:src.index("</script>'''") + 9]
-ino = next((ROOT / 'firmware').glob('RavestickBoard_v0_8_4_1/*.ino')).read_text(encoding='utf8')
+ino = next((ROOT / 'firmware').glob('RavestickBoard_v0_8_5/*.ino')).read_text(encoding='utf8')
 blk = ino[ino.index('static const Glyph FONT[] = {'):]; blk = blk[:blk.index('};')]
 font = {}
 for m in re.finditer(r"\{\s*(?:'(\\?.)'|(0x[0-9A-Fa-f]+|\d+))\s*,\s*\{([^}]*)\}\s*\}", blk):

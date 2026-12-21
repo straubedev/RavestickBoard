@@ -12,7 +12,7 @@ SHOTS = Path(sys.argv[1]) if len(sys.argv) > 1 else None
 html = (ROOT / 'web/index.html').read_text(encoding='utf8')
 src = (ROOT / 'tests/test_browser_0804.py').read_text(encoding='utf8')
 # Schrift und Basis-Mock aus dem Haupt-Browsertest uebernehmen (dort ebenfalls aus dem Sketch gelesen)
-ino = next((ROOT / 'firmware').glob('RavestickBoard_v0_8_4_1/*.ino')).read_text(encoding='utf8')
+ino = next((ROOT / 'firmware').glob('RavestickBoard_v0_8_5/*.ino')).read_text(encoding='utf8')
 blk = ino[ino.index('static const Glyph FONT[] = {'):]; blk = blk[:blk.index('};')]
 font = {}
 for m in re.finditer(r"\{\s*(?:'(\\?.)'|(0x[0-9A-Fa-f]+|\d+))\s*,\s*\{([^}]*)\}\s*\}", blk):
@@ -126,7 +126,7 @@ with sync_playwright() as pw:
 
     # 1) Menue
     labels = page.evaluate("[...document.querySelectorAll('#mainMenu [data-nav],#v42ReloadMenu')].map(b=>b.textContent.trim())")
-    check(labels == ['Kurzwahl', 'Texteditor', 'Bibliothek', 'Programme', 'Animationen', 'Ambiente', 'Diagnose', 'Einstellungen', 'Webinterface neu laden'], f'Menü {labels}')
+    check(labels == ['Kurzwahl', 'Texteditor', 'Bibliothek', 'Programme', 'Animationen', 'Uhrzeit', 'Ambiente', 'Diagnose', 'Einstellungen', 'Webinterface neu laden'], f'Menü {labels}')
     check(page.evaluate("[...document.querySelectorAll('#mainMenu button')].every(b=>b.querySelector('svg.rb-lucide'))"), 'jeder Menüpunkt hat ein Icon')
     page.evaluate("showMenu(true)"); page.locator('#mainMenu [data-nav=animations]').click()
     check(page.locator('#view-animations').is_visible() and page.locator('#view-library').is_hidden(), 'Ansicht Animationen')

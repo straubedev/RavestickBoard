@@ -89,7 +89,7 @@ with sync_playwright() as pw:
     check('3 Bibliothekseinträge' in t and '1 Programme' in t and '2 Animationen' in t and 'Vollständig' not in t, f'Meldung nennt, was drin ist: {t!r}')
     backup_txt = page.evaluate("window.__blobs.at(-1).text()")
     bk = json.loads(backup_txt)
-    check(bk['schema'] == 3 and len(bk['animations']) == 2 and bk['firmware'].startswith('0.8.4'), f"Schema 3, 2 Animationen, Version {bk.get('firmware')}")
+    check(bk['schema'] == 3 and len(bk['animations']) == 2 and bk['firmware'].startswith('0.8'), f"Schema 3, 2 Animationen, Version {bk.get('firmware')}")
     same = page.evaluate("""(an)=>an.every(a=>{const x=window.__anim.items.find(y=>y.id===a.id);const d=RbAnim.b64uDec(a.data);
       return x&&d.length===x.payload.length&&d.every((v,i)=>v===x.payload[i])&&a.frames===x.frames&&a.ms===x.ms&&a.name===x.name&&a.crc===(x.crc>>>0).toString(16).padStart(8,'0')})""", bk['animations'])
     check(same, 'Nutzlast, Name, Bilder, Zeit und Prüfsumme jeder Animation stimmen')

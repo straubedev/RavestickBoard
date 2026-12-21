@@ -4,14 +4,14 @@
 <p align="center"><strong>Offline-Webcontroller für die 64 × 16-Pixel-LED-Tafel CoolLEDX / CoolLED1248 mit ESP32-C3.</strong><br>
 Entstanden aus einer Festival-Banane und dem Wunsch, mehr aus der ursprünglichen CoolLED1248-App herauszuholen.</p>
 <p align="center">
-<img alt="Version" src="https://img.shields.io/badge/version-v0.8.4.1--dev-7056d8">
+<img alt="Version" src="https://img.shields.io/badge/version-v0.8.5--dev-7056d8">
 <img alt="Hardware" src="https://img.shields.io/badge/hardware-ESP32--C3-007c91">
 <img alt="Status" src="https://img.shields.io/badge/status-dev%20hardware%20test%20pending-f3b653">
 <img alt="Lizenz" src="https://img.shields.io/badge/license-MIT-brightgreen">
 <img alt="Mission" src="https://img.shields.io/badge/mission-hugs%20and%20love-ff69b4">
 </p>
 
-> **Aktueller Entwicklungskandidat: v0.8.4.1-dev (20.12.2026).** Korrekturbuild nach dem Hardwaretest von 0.8.4: Zeichensatz (Dollar, kleines k, gerade Anführungszeichen und Apostroph, Gedankenstriche wie Minus, g/y/p/q in Engschrift auf Höhe der Kleinbuchstaben), Textfenster im Editor mit Symbolknöpfen und Schriftliste, rote Knöpfe für Löschen und Leeren, einheitlicher Hinweis bei Ambiente, Fingerbewegung im Editor am iPhone. Nicht kompiliert, noch nicht auf der Hardware getestet. **Rückfallversion ist v0.8.4** (am 20.12.2026 getestet: Lauf von 1 h 27 min ohne ungeplante Neustarts, Host-/Origin-Prüfung bestätigt). Einzelheiten: [CHANGELOG](CHANGELOG.md).
+> **Aktueller Entwicklungskandidat: v0.8.5-dev (20.12.2026).** Neu: die Uhrzeit als Animation, dazu 60 Sekunden je Bild und ein Vortest dafür. Nicht kompiliert, noch nicht auf der Hardware getestet. **Rückfallversion ist v0.8.4.1** (am 20.12.2026 getestet, 25 von 28 Schritten in Ordnung, keiner nicht in Ordnung). Einzelheiten: [CHANGELOG](CHANGELOG.md).
 
 ## Was ist RavestickBoard?
 
@@ -36,10 +36,11 @@ Die Hersteller-App bleibt daneben nutzbar, darf aber nicht gleichzeitig mit der 
 
 Ausführlich nach Themen: **[docs/FUNKTIONEN.md](docs/FUNKTIONEN.md)**.
 
-- **Kurzwahl:** acht Kacheln für Texte, Programme, Animationen und Ambiente.
+- **Kurzwahl:** acht Kacheln für Texte, Programme, Animationen, Ambiente und Uhr-Designs.
 - **Lauftext:** Schriften, Zeichen gestalten, Symbole, Vorschau, Datenbudget.
 - **Blocktext:** bis zu 40 Seiten mit Ausrichtung und Anzeigedauer.
 - **Animationen:** Import, Schwenk, Zeichen-Editor mit Textwerkzeug, Ausschnitt-Rahmen, Raster als Schnellmenü, Liste als Editor, bis zu 40 Animationen à 79 Bilder.
+- **Uhrzeit:** Text mit Platzhaltern für Stunde, Minute und AM/PM wird zur Animation, ein Bild je Minute, mit wählbarer Laufzeit; Designs lassen sich speichern und einer Kurzwahl zuweisen.
 - **Bibliothek und Programme:** speichern, sortieren, Mehrfachauswahl am Laptop, Vorschau.
 - **Tafelverwaltung:** „Meine Tafel“, Suche mit Signalstärke, fremde Tafel mit Rückweg, Vor-Scan.
 - **Tafelsteuerung:** Helligkeit, Tempo, an/aus, Anzeigeverhalten; Sperre aller Geräte während einer Übertragung.
@@ -47,19 +48,10 @@ Ausführlich nach Themen: **[docs/FUNKTIONEN.md](docs/FUNKTIONEN.md)**.
 - **Einstellungen:** WLAN-Passwort ändern (Zurücksetzen per BOOT-Taste), WLAN-Puffer und WPA2/WPA3, JSON-Backup mit Auswahl (Bibliothek, Programme, Animationen, Kurzwahlen).
 - **Kurzbefehle:** Lauftext, Kurzwahl oder Animation ohne Browser auslösen, mit der Kurzbefehle-App/Siri am iPhone oder einer App unter Android ([docs/KURZBEFEHLE.md](docs/KURZBEFEHLE.md)).
 
-## Aktuell: v0.8.4.1-dev
+## Aktuell: v0.8.5-dev
 
-- **Zeichensatz:** $ in beiden Original-Schnitten mit durchgehendem Strich; kleines k in „Original · Normal“ auf der Höhe von n und v; Anführungszeichen („ “ ” und ") und Apostroph (' ’ ‘ ´ `) je ein gerader Strich bzw. zwei in allen vier Schriften; – — − und Verwandte zeigen das Minus; g, y, p, q in Engschrift ohne Überstand nach oben.
-- **Editor:** Textfenster mit Symbolknöpfen (Symbol, Abbrechen, Einsetzen) und Schriftliste statt Kacheln; „Löschen“ und „Leeren“ sind rot; Tipps auf die Werkzeugleiste gehen am iPhone auch bei leichtem Verrutschen durch.
-- **Ambiente:** ein Hinweis über den Kacheln, Basis- und Mischfarben gleich groß. **Firmware:** Text der 403-Antwort nennt Adresse und Ursache. **Nicht kompiliert, noch nicht auf der Hardware getestet.**
-
-## Davor: v0.8.4-dev
-
-- **Handy:** Schwenk-Maske verschiebt den Rahmen, nicht die Seite; Symbolfenster mit automatischer Höhe (niedrig bei Kategorien, hoch bei „Alle Symbole“/Suche) und ziehbarem Griff mit gemerkter Höhe; Editor-Zoom bis 40 %; „Verschieben“ verschwindet, wenn der Editor „Bitte Querformat“ zeigt.
-- **Zeichensatz:** kleines k in „Original · Normal“ korrigiert; neu in allen Schriften $, ç/Ç, Ş/ş, Ğ/ğ, İ, ı (€ auch in Engschrift und Mini); ’ ‘ ´ und Verwandte werden zu einem Apostroph.
-- **Ambiente:** Umschalter **Basisfarben | Mischfarben** (beim Öffnen immer Basisfarben), Hinweis „Kann auf der Tafel flackern“. UX-Tafeln tragen die Pille „nicht unterstützt“, bleiben aber benutzbar. Tempo-Leiste einheitlich „fest 80“.
-- **Textwerkzeug im Editor:** Text (oder Symbol) in einer der Tafelschriften als schwebender Pixelblock, verschiebbar, mit ✓ festsetzen oder ✗ verwerfen; die Schriftliste ist dieselbe wie beim Lauftext, später importierte Schriften erscheinen von selbst.
-- **Firmware:** Host-/Origin-Prüfung (fremder Host oder fremder Origin-Kopf: 403, Zähler in der Diagnose); neue Glyphen in `RavestickBoard_Assets.h` und in der Tabelle des Sketches. **Nicht kompiliert, noch nicht auf der Hardware getestet.** Tests: Endung `0804`; für Reviews: [docs/AUDIT_HINWEISE.md](docs/AUDIT_HINWEISE.md).
+- **Uhrzeit** (eigener Menüpunkt): Das Handy erzeugt die Bilder, jede Minute ein Bild zu 60 Sekunden, und wartet vor dem Senden bis zur vollen Minute, damit das erste Bild stimmt. Ein-/zweizeilig wie im Blocktext, 24 oder 12 Stunden, führende Null wählbar, Laufzeit 2 bis 79 Minuten. Designs speichern und als Kurzwahl-Quelle „Uhr“ belegen; die Uhr startet nur aus der Oberfläche (nicht per Kurzbefehl, nicht in Programmen).
+- **Firmware:** Zeit je Bild bis 60.000 ms (vorher 2.000), Speicher für Uhr-Designs, Kurzwahl-Typ 5; `-Wvolatile`-Warnungen behoben. **Einstellungen:** „Vortest Uhr“ zeigt zwei Bilder zu je 60 s. **Nicht kompiliert, noch nicht auf der Hardware getestet.**
 
 ## Davor: v0.8.3-dev
 
@@ -77,8 +69,9 @@ Vollständige Tabelle: [VERSIONSGESCHICHTE.md](VERSIONSGESCHICHTE.md) · Einzelh
 
 | Version | Datum | Stichworte |
 |---|---|---|
-| 0.8.4 | 02.12. | Handy-Bedienung, neue Zeichen, Basisfarben/Mischfarben, Textwerkzeug im Editor, Host-/Origin-Prüfung in der Firmware; kompiliert, am 20.12. getestet (Rückfallversion) |
-| 0.8.4.1 | 20.12. | Korrekturen: Zeichensatz, Textfenster, Knopffarben, Ambiente-Hinweis, iPhone-Fingerbewegung; nicht kompiliert, Hardwaretest steht aus |
+| 0.8.4 | 02.12. | Handy-Bedienung, neue Zeichen, Basisfarben/Mischfarben, Textwerkzeug im Editor, Host-/Origin-Prüfung in der Firmware; kompiliert, am 20.12. getestet |
+| 0.8.4.1 | 20.12. | Korrekturen: Zeichensatz, Textfenster, Knopffarben, Ambiente-Hinweis, iPhone-Fingerbewegung; kompiliert, am 20.12. getestet (Rückfallversion) |
+| 0.8.5 | 20.12. | Uhrzeit als Animation (Platzhalter, 12/24 h, Designs, Kurzwahl), 60 s je Bild mit Vortest; nicht kompiliert, Hardwaretest steht aus |
 | 0.8.3 | 27.11. | Import-Maske: 1:1-Knopf, Rückgängig/Wiederherstellen; Schwenk: Bahn bewegen; Editor: Duplizieren/Neu, Linie, Rechteck, Kreis; Mischfarben unter Ambiente; nur Weboberfläche, kompiliert (77 %), Hardwaretest bestanden (Rückfallversion) |
 | 0.8.2 | 27.11. | Bildart „Pixelgrafik“ (Mehrheitsfarbe, Automatik bei höchstens 16 Farben), Zahlenfelder, Rückfragen beim Quellwechsel, Korrekturen aus zwei Audits; nur Weboberfläche |
 | 0.8.1 | 26.11. | Schwenk mit zwei Rahmen (Start/Ende, Zoom, Anker, Vorlagen, ohne Überlappung), Frame-Editor mit Zeichenwerkzeugen, Rückfrage beim Verwerfen, Importmenü mit vier Kacheln |
@@ -105,7 +98,7 @@ Vollständige Tabelle: [VERSIONSGESCHICHTE.md](VERSIONSGESCHICHTE.md) · Einzelh
 ## Installation und Datensicherheit
 
 1. Vorab ein JSON-Backup aus der aktuell laufenden Firmware erstellen und lokal aufbewahren. Die bisherige Firmware als Rückfallversion sichern.
-2. In der Arduino IDE über **Sketch → Bibliothek einbinden → Bibliotheken verwalten** die Bibliothek **NimBLE-Arduino** (h2zero, Version 2.x; Apache-2.0) installieren und die Versionsnummer notieren (neu seit 0.6.1.10). Dann `firmware/RavestickBoard_v0_8_4_1/RavestickBoard_v0_8_4_1.ino` öffnen. **Alle acht Dateien** im selben Sketch-Ordner belassen: `.ino`, `RavestickBoard_WebUI.h`, `RavestickBoard_Assets.h`, `RavestickBoard_Library.h`, `RavestickBoard_Anim.h` (neu in 0.6.1.0), `RavestickBoard_v042.h`, `RavestickBoard_Icon.h` und `RavestickBoard_Ble.h` (neu in 0.6.1.10).
+2. In der Arduino IDE über **Sketch → Bibliothek einbinden → Bibliotheken verwalten** die Bibliothek **NimBLE-Arduino** (h2zero, Version 2.x; Apache-2.0) installieren und die Versionsnummer notieren (neu seit 0.6.1.10). Dann `firmware/RavestickBoard_v0_8_5/RavestickBoard_v0_8_5.ino` öffnen. **Alle acht Dateien** im selben Sketch-Ordner belassen: `.ino`, `RavestickBoard_WebUI.h`, `RavestickBoard_Assets.h`, `RavestickBoard_Library.h`, `RavestickBoard_Anim.h` (neu in 0.6.1.0), `RavestickBoard_v042.h`, `RavestickBoard_Icon.h` und `RavestickBoard_Ble.h` (neu in 0.6.1.10).
 3. Arduino IDE: **ESP32C3 Dev Module**, Espressif **3.3.12**, **USB CDC On Boot: Enabled**, **No OTA (2MB APP/2MB SPIFFS)**. Bestehendes Partitionsschema **nicht ändern**, **Erase All Flash deaktiviert** lassen.
 4. Nach dem Flashen mit WLAN `RavestickBoard` verbinden (seit 0.6.1.5; bis 0.6.1.4 `CoolLED1248`). Das Standardpasswort steht im Sketch (`WIFI_PASSWORD`) und ist damit öffentlich; es lässt sich unter **Einstellungen → WLAN-Passwort** ändern, die BOOT-Taste (im Betrieb 5 s halten) stellt das Standardpasswort und WPA2 wieder her. Dann `http://192.168.4.1` aufrufen. Bibliothek nicht neu formatieren; das Bibliotheksformat ist unverändert. Ausnahme seit 0.6.1.6: Blocktexte werden beim nächsten Speichern mit 40 Seitenplätzen abgelegt und sind danach für 0.6.1.5 und älter nicht mehr lesbar (JSON-Backup!). Für Animationen muss das Dateisystem eingerichtet sein (wie für die Bibliothek); der Ordner `/rb-anim` wird beim Start angelegt. Falls das Homescreen-Icon nicht übernommen wird, die Verknüpfung über Safari erneut hinzufügen.
 5. Nach Änderungen an `web/index.html`: `python tools/sync_web.py` erzeugt den gzip-Webheader neu.
@@ -115,11 +108,11 @@ Vollständige Tabelle: [VERSIONSGESCHICHTE.md](VERSIONSGESCHICHTE.md) · Einzelh
 - **Funktionen nach Themen:** [docs/FUNKTIONEN.md](docs/FUNKTIONEN.md)
 - **Technik und Formate:** [docs/TECHNIK.md](docs/TECHNIK.md) · **Diagnose:** [docs/DIAGNOSE.md](docs/DIAGNOSE.md) · **Entscheidungen:** [docs/ENTSCHEIDUNGEN.md](docs/ENTSCHEIDUNGEN.md)
 - **Roadmap und Themenspeicher:** [docs/ROADMAP.md](docs/ROADMAP.md), [docs/THEMENSPEICHER.md](docs/THEMENSPEICHER.md) · **Quellen und Lizenzen:** [docs/QUELLEN_UND_LIZENZEN.md](docs/QUELLEN_UND_LIZENZEN.md)
-- **Hardwaretest 0.8.4.1:** [Testplan](docs/TESTPLAN_v0.8.4.1.md) (dieselben Schritte als Excel-Datei); [Hinweise für Audits](docs/AUDIT_HINWEISE.md); ältere Pläne in [docs/archive/](docs/archive/)
+- **Hardwaretest 0.8.5:** [Testplan](docs/TESTPLAN_v0.8.5.md) (dieselben Schritte als Excel-Datei); [Hinweise für Audits](docs/AUDIT_HINWEISE.md); ältere Pläne in [docs/archive/](docs/archive/)
 - **Kurzbefehle (iPhone, Android):** [docs/KURZBEFEHLE.md](docs/KURZBEFEHLE.md)
 - **Älter:** [Bibliotheksformat](docs/archive/BIBLIOTHEK_v0.4.1.md), [letzte ausführliche Installationsanleitung](docs/archive/INSTALLATION_v0.4.2.4.1.md)
 
-**Teststand v0.8.4.1 (Tests mit Endung `0804`):** alle Tests am Rechner grün (Host-Tests und Browser-Tests mit Chromium und nachgebildeter Firmware-Schnittstelle); Einzelheiten in [tests/README.md](tests/README.md).
+**Teststand v0.8.5 (Tests mit Endung `0804`, dazu `test_browser_clock_085.py`):** alle Tests am Rechner grün (Host-Tests und Browser-Tests mit Chromium und nachgebildeter Firmware-Schnittstelle); Einzelheiten in [tests/README.md](tests/README.md).
 
 ## Mitmachen und Sicherheit
 

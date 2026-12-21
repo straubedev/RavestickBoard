@@ -2,6 +2,17 @@
 
 # RavestickBoard · Versionsgeschichte / Changelog
 
+## v0.8.5-dev – Uhrzeit als Animation, 60 Sekunden je Bild, Vortest (20.12.2026)
+
+- **Anlass:** Hardwaretest 0.8.4.1 am 20.12.2026 (28 Schritte: 25 in Ordnung, 0 nicht in Ordnung, 3 nicht getestet; kompiliert mit 1.630.681 Byte, 77 %, globale Variablen 79.496 Byte; Lauf von 16 min 38 s ohne ungeplante Neustarts) und der Plan `Plan_0.8.5_Uhr` (Projekt).
+- **Uhrzeit (Oberfläche):** neuer Menüpunkt mit Editor im Stil des Blocktexts (Schrift, Ausrichtung, Farben, einzeilig oder „Mini · Zweizeilig“). Platzhalter `{h}` (Stunde), `{m}` (Minute), `{ap}` (AM/PM, bei 24 Stunden leer); 24 oder 12 Stunden, führende Null wählbar; Laufzeit 2 bis 79 Minuten. Die Bilder entstehen im Browser aus derselben Zeichenfunktion wie die Blocktext-Seiten (`drawPage`, mit einem Aufzeichner statt der Zeichenfläche), ein Bild je Minute zu 60.000 ms.
+- **Start zur vollen Minute:** Hochladen als „Nur senden“ (`temp`), Warten bis (volle Minute − Schätzung der Übertragung), dann `/api/anim/send`. Schätzung `2,4 s + 0,65 s je Bild` aus den Messungen von 0.8.4.1. Die Pille zeigt „Übertragung mit Wartezeit“ mit Countdown; Abbrechen auf der Seite oder durch erneutes Antippen der Kurzwahl. Wird die Wartezeit verpasst (zum Beispiel Bildschirm aus), beginnt der Ablauf mit der nächsten vollen Minute neu.
+- **Designs:** bis zu 12 Vorlagen (Text, Schrift, Farben, Format, Laufzeit), gespeichert im ESP32 (`/rb-clock.txt`, höchstens 3.000 Byte; `GET /api/clock`, `POST /api/clock/save`). Kurzwahl-Quelle „Uhr“ (Typ 5, Nummer des Designs); `/api/shortcuts/run` antwortet für Typ 5 mit 409, die Uhr startet nur aus der Oberfläche.
+- **Firmware:** Zeit je Bild bis 60.000 ms (`ANIM_MAX_MS`; Kopfprüfung, Upload, Testroute; vorher 1 bis 2.000). Die vier `-Wvolatile`-Warnungen (`notifyCount`, `scanAnyAdv`, `signHeardAll`, `signHitCount`) sind behoben.
+- **Einstellungen:** „Vortest Uhr (2 × 60 s)“ im Animationstest (Muster Grenztest mit zwei Bildern und 60.000 ms); das Feld „Zeit je Frame“ geht bis 60.000.
+- **Grenzen:** höchstens 79 Bilder, also 79 Minuten; danach beginnt die Tafel wieder beim ersten Bild. Bei zentrierter Ausrichtung springt der Text, wenn sich die Breite der Ziffern ändert (die Seite zeigt die Schwankung an). Die Uhr ist nicht im JSON-Backup. Ob die Tafel 60 s je Bild abspielt, ist an der Hardware noch ungeprüft.
+- **Geprüft (am Rechner):** alle bisherigen Host-Tests; neu `tests/test_browser_clock_085.py` (Platzhalter und Formate, Pixel gleich Zeichenfläche, Nutzlast, Sendezeitpunkt und Inhalt des ersten Bildes, Abbruch, Designs, Kurzwahl-Quelle). **Nicht geprüft:** Compile, Tafel, iPhone/Safari.
+
 ## v0.8.4.1-dev – Korrekturen nach dem Hardwaretest 0.8.4: Schrift, Textfenster, Knopffarben, iPhone (20.12.2026)
 
 - **Anlass:** Hardwaretest 0.8.4 am 20.12.2026 (kompiliert mit 1.630.163 Byte Programmspeicher, 77 %, globale Variablen 79.496 Byte; Lauf von 1 h 27 min ohne ungeplante Neustarts, 944 BLE-Schreibvorgänge ohne Fehler; Host-/Origin-Prüfung bestätigt) und die Zeichentabelle, die Felix am selben Tag gemeinsam durchgegangen ist (Go am 20.12.2026). Eigener Korrekturbuild, damit die Uhr-Animation (0.8.5) auf einem getesteten Stand aufsetzt.

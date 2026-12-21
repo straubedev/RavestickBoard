@@ -161,7 +161,7 @@
 
 | Bereich | Größe | Inhalt |
 |---|---|---|
-| Kopf `Rb61AnimHeader` | 448 Byte (`static_assert`) | Kennung `RBA1`, Bildzahl (u16, 2–79), Zeit je Bild (u16, 1–2000 ms), Länge der Nutzlast (u32 = 27 + Bilder × 384), Flags (Bit 0 = Prüfsumme vorhanden, seit 0.6.1.3; andere Bits machen den Kopf ungültig), Namenslänge (1–40), Name (UTF-8, mit 0 abgeschlossen), Prüfsumme (CRC-32 der Nutzlast, 4 Byte little endian, Bytes 55–58, nur mit Flag), Füllbytes bis 64, Vorschaubild 384 Byte (erstes Bild, Ebenen R, G, B zu je 128 Byte) |
+| Kopf `Rb61AnimHeader` | 448 Byte (`static_assert`) | Kennung `RBA1`, Bildzahl (u16, 2–79), Zeit je Bild (u16, 1–60000 ms), Länge der Nutzlast (u32 = 27 + Bilder × 384), Flags (Bit 0 = Prüfsumme vorhanden, seit 0.6.1.3; andere Bits machen den Kopf ungültig), Namenslänge (1–40), Name (UTF-8, mit 0 abgeschlossen), Prüfsumme (CRC-32 der Nutzlast, 4 Byte little endian, Bytes 55–58, nur mit Flag), Füllbytes bis 64, Vorschaubild 384 Byte (erstes Bild, Ebenen R, G, B zu je 128 Byte) |
 | Nutzlast | 27 + Bilder × 384 | genau die Bytes, die an die Tafel gehen |
 
 Eine Datei gilt nur, wenn Kennung, Wertebereiche, Länge der Nutzlast und Dateigröße (448 + Nutzlast) zusammenpassen. Sonst erscheint sie in der Liste mit `broken` (zählt zu den 40 und lässt sich löschen, nicht senden).
@@ -180,6 +180,8 @@ Eine Datei gilt nur, wenn Kennung, Wertebereiche, Länge der Nutzlast und Dateig
 | `POST /api/anim/put` mit `temp=1` (0.6.1.2) | wie `put`, aber das Ziel ist `/rb-anim/send.rba` (ID 60000): kein Listeneintrag, kein 40er-Limit; nur `POST /api/anim/send` mit `temp=1` sendet sie; `rb61DropTemp()` löscht sie nach dem Auftrag und vor jedem neuen Upload, `up.tmp` wird beim Start entfernt |
 
 Urlencodierte POST-Körper mit Base64-URL (`-` und `_`, ohne Füllzeichen), weil der Arduino-`WebServer` einfach, aber nicht für große Binärkörper gebaut ist; ein Stück ist etwa 1,6 KB. Der Webserver ist einfädig; während eines BLE-Auftrags (`rb61Busy`) lehnen die Schreibrouten mit 409 ab.
+
+**Uhr (0.8.5):** Zeit je Bild bis `ANIM_MAX_MS` = 60000. Die Oberfläche erzeugt die Frames (Platzhalter `{h}`, `{m}`, `{ap}`) und sendet sie als „Nur senden“ (`/api/anim/put` mit `temp=1`, dann `/api/anim/send`). Designs liegen als Text (höchstens 3000 Byte, JSON der Oberfläche) in `/rb-clock.txt`: `GET /api/clock`, `POST /api/clock/save` (`data`). Kurzwahl Typ 5 trägt die Design-Nummer (1 bis 99); `/api/shortcuts/run` lehnt sie mit 409 ab.
 
 **Kurzwahl Typ 4 (0.6.1.2):** `RB42Shortcuts` speichert Typ 4 und die Animations-ID (keine Namenskopie: die Kachel zeigt den aktuellen Namen). `/api/shortcuts/set` prüft mit `rb61AnimExists(id)`, `v042RunShortcut` ruft `rb61QueueAnim(id)` (setzt `rb61PendingAnimId`, Modus 0, Auftrag `ANIM`, Zustand `queued`). Beide Funktionen stehen in `RavestickBoard_Anim.h`, `RavestickBoard_v042.h` kommt davor; deshalb stehen die Vorwärtsdeklarationen im Sketch.
 
