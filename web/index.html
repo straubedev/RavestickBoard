@@ -6,7 +6,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" name="viewport"/>
 <meta content="#11141c" name="theme-color"/>
-<title>RavestickBoard · v0.8.5-dev</title>
+<title>RavestickBoard · v0.8.5.1-dev</title>
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"/><link rel="icon" type="image/png" href="/favicon.ico"/>
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-title" content="RavestickBoard"/>
@@ -350,7 +350,7 @@ body.home-active #rbDock{flex:0 0 auto;margin:8px auto 0!important}
 .swatch-more{width:clamp(26px,7.5vw,39px);height:clamp(26px,7.5vw,39px);padding:0;border-radius:50%;border:3px solid #303948;background:var(--rb-btn);color:var(--rb-ink);display:inline-flex;align-items:center;justify-content:center;justify-self:center}
 .swatch-more svg{width:62%;height:62%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 @media(min-width:760px){.swatch-more svg{width:84%;height:84%}}
-#view-editor button.swatch-more,#rbz button.swatch-more{padding:0!important}   /* am Laptop saß das Palettensymbol im Polster der kompakten Knöpfe fest (11 px) */
+#view-editor button.swatch-more,#view-clock button.swatch-more,#rbz button.swatch-more{padding:0!important}   /* am Laptop saß das Palettensymbol im Polster der kompakten Knöpfe fest (11 px) */
 /* Fenster „Zeichen gestalten“ */
 .rbz{position:fixed;inset:0;z-index:120;background:#04070cb8;display:flex;align-items:flex-end;justify-content:center}
 .rbz.hidden{display:none}
@@ -456,7 +456,7 @@ body[data-rb-view='home'] .rb-dock-modes .v43-force-btn:not([data-mode='scroll']
 @media(prefers-reduced-motion:reduce){.rb-ble[data-state=busy]{animation:none}}
 *,*::before,*::after{touch-action:manipulation}   /* kein Doppeltipp-Zoom (iOS); gezielte Regeln (pan-y, none) sind spezifischer und gewinnen */
 input,select,textarea{font-size:16px}              /* iOS zoomt sonst beim Fokussieren kleiner Felder */
-#pageColors1{grid-template-columns:repeat(8,minmax(0,1fr))}   /* Palettentaste in derselben Zeile wie beim Lauftext */
+#pageColors1,#clkColors1{grid-template-columns:repeat(8,minmax(0,1fr))}   /* Palettentaste in derselben Zeile wie beim Lauftext */
 #view-programs #v43ProgListPane:not(.hidden){height:calc(100dvh - 255px)!important;min-height:360px!important;overflow:hidden!important;display:flex!important;flex-direction:column;padding-bottom:10px!important}
 #view-programs #v43ProgListPane:not(.hidden) .library-list{flex:1;min-height:140px;max-height:none;overflow-y:auto}
 .rb-sign-now{display:flex;gap:10px;align-items:center;padding:10px;border:1px solid #4d596d;border-radius:10px;background:var(--rb-field);margin:6px 0 10px}
@@ -736,6 +736,9 @@ body.rb-no-dock #rbDock{display:none!important}
 }
 
 .rb-tx-pill span{max-width:calc(100% - 20px);text-align:center;line-height:1.25}
+.rb-tx-pill .rb-tx-text{display:block;text-wrap:balance}.rb-tx-pill .rb-tx-text>span{display:block;max-width:none;padding:0;border:0;background:none;box-shadow:none;border-radius:0;font-size:inherit;color:inherit}
+/* Uhrzeit: lange Seite im Dokumentfluss wie der Texteditor; das Bedienfeld steht am Ende der Seite */
+#view-clock .inner-panel{max-height:none!important;min-height:0!important;height:auto!important;overflow:visible!important;padding-bottom:16px}
 
 /* Frame-Editor (Vollbild, Querformat) und Schwenk */
 html.ad-lock,html.ad-lock body{overflow:hidden!important;overscroll-behavior:none}
@@ -802,7 +805,7 @@ html.ad-lock,html.ad-lock body{overflow:hidden!important;overscroll-behavior:non
 @media(min-width:1000px){html{overflow-y:scroll;scrollbar-gutter:stable}}
 </style></head>
 <body class="home-active" data-rb-view="home"><div id="rbBootScreen" class="rb-initial-loading" role="status" aria-live="polite"><span class="rb-boot-mark" aria-hidden="true"><svg aria-hidden="true" class="rb-lucide" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M4 13c3.5-2 8-2 10 2a5.5 5.5 0 0 1 8 5"></path><path d="M5.15 17.89c5.52-1.52 8.65-6.89 7-12C11.55 4 11.5 2 13 2c3.22 0 5 5.5 5 8 0 6.5-4.2 12-10.49 12C5.11 22 2 22 2 20c0-1.5 1.14-1.55 3.15-2.11Z"></path></svg></span><span>RavestickBoard wird geladen …</span></div><main id="appShell">
-<header class="app-header"><button aria-controls="mainMenu" aria-expanded="false" aria-label="Menü öffnen" class="logo" id="bananaMenu" type="button" data-rb-icon="banana" data-rb-painted="banana"><svg class="rb-lucide" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13c3.5-2 8-2 10 2a5.5 5.5 0 0 1 8 5"/><path d="M5.15 17.89c5.52-1.52 8.65-6.89 7-12C11.55 4 11.5 2 13 2c3.22 0 5 5.5 5 8 0 6.5-4.2 12-10.49 12C5.11 22 2 22 2 20c0-1.5 1.14-1.55 3.15-2.11Z"/></svg></button><div><h1>RavestickBoard <span class="version">v0.8.5-dev</span></h1><div class="sub">CoolLEDX · ESP32-C3 <span class="rb-ble" id="rbBle" data-state="idle" data-rb-icon="bluetooth" role="img" aria-label="LED-Tafel: noch kein Verbindungsversuch seit dem Start" title="LED-Tafel: noch kein Verbindungsversuch seit dem Start"></span><span id="rbConnectionStatus" hidden>WLAN-Verbindung prüfen</span></div></div></header>
+<header class="app-header"><button aria-controls="mainMenu" aria-expanded="false" aria-label="Menü öffnen" class="logo" id="bananaMenu" type="button" data-rb-icon="banana" data-rb-painted="banana"><svg class="rb-lucide" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13c3.5-2 8-2 10 2a5.5 5.5 0 0 1 8 5"/><path d="M5.15 17.89c5.52-1.52 8.65-6.89 7-12C11.55 4 11.5 2 13 2c3.22 0 5 5.5 5 8 0 6.5-4.2 12-10.49 12C5.11 22 2 22 2 20c0-1.5 1.14-1.55 3.15-2.11Z"/></svg></button><div><h1>RavestickBoard <span class="version">v0.8.5.1-dev</span></h1><div class="sub">CoolLEDX · ESP32-C3 <span class="rb-ble" id="rbBle" data-state="idle" data-rb-icon="bluetooth" role="img" aria-label="LED-Tafel: noch kein Verbindungsversuch seit dem Start" title="LED-Tafel: noch kein Verbindungsversuch seit dem Start"></span><span id="rbConnectionStatus" hidden>WLAN-Verbindung prüfen</span></div></div></header>
 
 
 
@@ -1005,16 +1008,17 @@ html.ad-lock,html.ad-lock body{overflow:hidden!important;overscroll-behavior:non
 <div class="panel inner-panel" id="clkPanel">
 <canvas id="clkCanvas" class="anim-screen" width="768" height="192" role="img" aria-label="Vorschau der Uhr"></canvas>
 <div class="stack">
-<div class="field"><label for="clkLine1">Text · Zeile 1</label><input id="clkLine1" type="text" autocomplete="off" spellcheck="false" maxlength="40" value="{h}:{m}"/></div>
-<div class="field" id="clkRow2"><label for="clkLine2">Text · Zeile 2</label><input id="clkLine2" type="text" autocomplete="off" spellcheck="false" maxlength="40" value=""/></div>
+<div class="field"><label for="clkLine1">Text · Zeile 1</label><div class="picker-input"><input id="clkLine1" type="text" autocomplete="off" spellcheck="false" maxlength="40" value="{h}:{m}"/><button aria-label="Symbol für Zeile 1 auswählen" class="symbol-open" data-symbol-target="clkLine1" title="Symbole einfügen" type="button" data-rb-icon="heart-plus" data-rb-only="1"></button></div></div>
+<div class="field" id="clkRow2"><label for="clkLine2">Text · Zeile 2</label><div class="picker-input"><input id="clkLine2" type="text" autocomplete="off" spellcheck="false" maxlength="40" value=""/><button aria-label="Symbol für Zeile 2 auswählen" class="symbol-open" data-symbol-target="clkLine2" title="Symbole einfügen" type="button" data-rb-icon="heart-plus" data-rb-only="1"></button></div></div>
 <div class="actions" id="clkHolders"><button type="button" class="secondary" data-ph="{h}">Stunde {h}</button><button type="button" class="secondary" data-ph="{m}">Minute {m}</button><button type="button" class="secondary" data-ph="{ap}">AM/PM {ap}</button></div>
-<p class="tiny muted">Die Platzhalter werden in jeder Minute durch die Uhrzeit ersetzt. Alles andere bleibt, wie du es schreibst. {ap} zeigt nur bei 12 Stunden etwas an.</p>
+<p class="tiny muted">Die Platzhalter werden in jeder Minute durch die Uhrzeit ersetzt: {h} Stunde, {m} Minute, {ap} AM oder PM. Alles andere bleibt, wie du es schreibst. Symbole gehen über den Herzknopf am Textfeld, Farbe und Schrift einzelner Zeichen über die Palette bei den Farben (ein Platzhalter wird dort als Ganzes gefärbt).</p>
 <div class="grid2"><div class="field"><label for="clkLayout">Schriftdarstellung</label><select id="clkLayout"><option value="3">Original - Normal</option><option value="4">Original - Bold</option><option value="0">Engschrift</option><option value="2">Mini - Einzeilig</option><option value="1">Mini - Zweizeilig</option></select></div>
 <div class="field"><label for="clkAlign">Ausrichtung</label><select id="clkAlign"><option value="0">Linksbündig</option><option value="1" selected>Zentriert</option><option value="2">Rechtsbündig</option></select></div></div>
 <div class="field"><label>Farbe · Zeile 1</label><div class="swatches" id="clkColors1"></div></div>
 <div class="field" id="clkColorRow2"><label>Farbe · Zeile 2</label><div class="swatches" id="clkColors2"></div></div>
-<div class="grid2"><div class="field"><label for="clkFmt">Zeitformat</label><select id="clkFmt"><option value="24">24 Stunden</option><option value="12">12 Stunden mit AM/PM</option></select></div>
+<div class="grid2"><div class="field"><label for="clkFmt">Zeitformat</label><select id="clkFmt"><option value="0" selected>Wie dieses Gerät</option><option value="24">24 Stunden</option><option value="12">12 Stunden mit AM/PM</option></select></div>
 <div class="field"><label for="clkLead">Stunde</label><select id="clkLead"><option value="1">mit führender Null (07)</option><option value="0">ohne führende Null (7)</option></select></div></div>
+<p class="tiny muted" id="clkFmtHint"></p>
 <div class="field"><label for="clkMinutes">Laufzeit in Minuten (2 bis 79)</label><input id="clkMinutes" type="number" min="2" max="79" step="1" inputmode="numeric" value="30"/></div>
 </div>
 <div class="warning hidden" id="clkWarn"></div>
@@ -1073,7 +1077,7 @@ html.ad-lock,html.ad-lock body{overflow:hidden!important;overscroll-behavior:non
 <p class="tiny muted">Jedes Frame zeigt seine Nummer (01, 02, 03 …) in der Mitte, so sieht man, wie viele Frames ankommen und wo die Schleife endet. Der Balken wandert von links nach rechts, oben links leuchtet ein roter und unten rechts ein blauer Eckpixel. Standardzeiten: Farben 700 ms, Balken 60 ms, Grenze 300 ms. Zum bequemen Lesen der Nummer reichen 300 ms oder mehr. Die 80-Frames-Probe ist absichtlich zu groß: Die Tafel soll sie mit einem Fehlercode ablehnen, der danach im Diagnoseprotokoll steht.</p>
 </div>
 <p class="tiny muted">Vortest Uhr: zeigt zwei Bilder (01 und 02) mit je 60 Sekunden. Zeigt die Tafel 01 etwa eine Minute lang, danach 02 und beginnt dann wieder bei 01, kann die Uhr mit einer Minute je Bild laufen. Die Zeit je Frame lässt sich hier bis 60000 ms eintragen.</p>
-<p class="tiny muted" style="margin-top:20px">RavestickBoard · v0.8.5-dev</p></div>
+<p class="tiny muted" style="margin-top:20px">RavestickBoard · v0.8.5.1-dev</p></div>
 </section><aside id="rbDock" class="rb-dock" aria-label="Tafelsteuerung">
  <div class="pixel-range" role="group" aria-label="Globale Helligkeit"><span class="rb-range-icon" data-rb-icon="sunset" aria-hidden="true" data-rb-painted="sunset"><svg class="rb-lucide" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 10V2"/><path d="m4.93 10.93 1.41 1.41"/><path d="M2 18h2"/><path d="M20 18h2"/><path d="m19.07 10.93-1.41 1.41"/><path d="M22 22H2"/><path d="m16 6-4 4-4-4"/><path d="M16 18a4 4 0 0 0-8 0"/></svg></span><input aria-label="Helligkeit" data-global="brightness" id="dockBrightness" min="1" max="100" type="range" value="75"/><b data-global-label="brightness">75 %</b><span class="rb-range-icon" data-rb-icon="sunrise" aria-hidden="true" data-rb-painted="sunrise"><svg class="rb-lucide" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v8"/><path d="m4.93 10.93 1.41 1.41"/><path d="M2 18h2"/><path d="M20 18h2"/><path d="m19.07 10.93-1.41 1.41"/><path d="M22 22H2"/><path d="m8 6 4-4 4 4"/><path d="M16 18a4 4 0 0 0-8 0"/></svg></span></div>
  <div class="pixel-range rb-dock-speed" role="group" aria-label="Globale Geschwindigkeit"><span class="rb-range-icon" data-rb-icon="snail" aria-hidden="true" data-rb-painted="snail"><svg class="rb-lucide" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 13a6 6 0 1 0 12 0 4 4 0 1 0-8 0 2 2 0 0 0 4 0"/><circle cx="10" cy="13" r="8"/><path d="M2 21h12c4.4 0 8-3.6 8-8V7a2 2 0 1 0-4 0v6"/><path d="M18 3 19.1 5.2"/><path d="M22 3 20.9 5.2"/></svg></span><input aria-label="Geschwindigkeit" data-global="speed" id="dockSpeed" min="1" max="100" type="range" value="80"/><b data-global-label="speed">80 / 100</b><span class="rb-range-icon" data-rb-icon="rabbit" aria-hidden="true" data-rb-painted="rabbit"><svg class="rb-lucide" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 16a3 3 0 0 1 2.24 5"/><path d="M18 12h.01"/><path d="M18 21h-8a4 4 0 0 1-4-4 7 7 0 0 1 7-7h.2L9.6 6.4a1 1 0 1 1 2.8-2.8L15.8 7h.2c3.3 0 6 2.7 6 6v1a2 2 0 0 1-2 2h-1a3 3 0 0 0-3 3"/><path d="M20 8.54V4a2 2 0 1 0-4 0v3"/><path d="M7.612 12.524a3 3 0 1 0-1.6 4.3"/></svg></span></div>
@@ -2333,23 +2337,36 @@ rbAmbMode('base');
 const RB_CLK_MS=60000,RB_CLK_MAX=12;
 const clkEl=id=>$('clk'+id);
 const clkCtx=clkEl('Canvas').getContext('2d');
-function clkValid(d){return !!d&&Number.isInteger(d.id)&&d.id>=1&&d.id<=99&&typeof d.n==='string'&&typeof d.a==='string'&&typeof d.b==='string'&&[0,1,2,3,4].includes(d.l)&&[0,1,2].includes(d.g)&&d.c>=1&&d.c<=7&&d.d>=1&&d.d<=7&&(d.f===12||d.f===24)&&(d.z===0||d.z===1)&&Number.isInteger(d.m)&&d.m>=2&&d.m<=79;}
+function clkValid(d){return !!d&&Number.isInteger(d.id)&&d.id>=1&&d.id<=99&&typeof d.n==='string'&&typeof d.a==='string'&&typeof d.b==='string'&&[0,1,2,3,4].includes(d.l)&&[0,1,2].includes(d.g)&&d.c>=1&&d.c<=7&&d.d>=1&&d.d<=7&&(d.f===0||d.f===12||d.f===24)&&(d.z===0||d.z===1)&&Number.isInteger(d.m)&&d.m>=2&&d.m<=79;}
+const clkDev12=()=>{try{return !!new Intl.DateTimeFormat(undefined,{hour:'numeric'}).resolvedOptions().hour12;}catch(e){return false;}};
+const clkFmtOf=d=>d.f===0?(clkDev12()?12:24):d.f;
+function clkFmtValue(){const v=Number(clkEl('Fmt').value);return v===12||v===24?v:0;}
 function clkDesign(){
  const layout=Number(clkEl('Layout').value),m=Math.max(2,Math.min(79,Math.round(Number(clkEl('Minutes').value))||30));
- return {a:clkEl('Line1').value,b:layout===1?clkEl('Line2').value:'',l:layout,g:Number(clkEl('Align').value),c:RB_CLK.c1,d:RB_CLK.c2,f:clkEl('Fmt').value==='12'?12:24,z:clkEl('Lead').value==='1'?1:0,m};
+ return {a:rbInClock(()=>rbEncode('a')),b:layout===1?rbInClock(()=>rbEncode('b')):'',l:layout,g:Number(clkEl('Align').value),c:RB_CLK.c1,d:RB_CLK.c2,f:clkFmtValue(),z:clkEl('Lead').value==='1'?1:0,m};
 }
 function clkApply(d){
- clkEl('Line1').value=d.a;clkEl('Line2').value=d.b;clkEl('Layout').value=String(d.l);clkEl('Align').value=String(d.g);
+ clkEl('Layout').value=String(d.l);clkEl('Align').value=String(d.g);
+ rbInClock(()=>{const da=rbDecode(d.a,d.l),db=rbDecode(d.b||'',d.l);clkEl('Line1').value=da.text;clkEl('Line2').value=db.text;rbApplyDecoded('a',da);rbApplyDecoded('b',db);});
  RB_CLK.c1=d.c;RB_CLK.c2=d.d;clkEl('Fmt').value=String(d.f);clkEl('Lead').value=String(d.z);clkEl('Minutes').value=d.m;
- clkSwatches();clkRender();
+ clkSwatches();clkRender();rbInClock(()=>rbHReset());
 }
 function clkSwatches(){
- makeSwatches(clkEl('Colors1'),RB_CLK.c1,c=>{RB_CLK.c1=c;clkSwatches();clkRender();});
- makeSwatches(clkEl('Colors2'),RB_CLK.c2,c=>{RB_CLK.c2=c;clkSwatches();clkRender();});
+ makeSwatches(clkEl('Colors1'),RB_CLK.c1,c=>clkSetColor('a',c));
+ makeSwatches(clkEl('Colors2'),RB_CLK.c2,c=>clkSetColor('b',c));
+ clkEl('Colors1').append(rbPaletteButton('clkzOpen'));
 }
+/* Zeilenfarbe wählen: einzeln gesetzte Zeichenfarben fallen weg (gesetzte Symbolfarben bleiben), wie im Blocktext */
+function clkSetColor(k,code){rbInClock(()=>{
+ if(RBS[k].c.some(Boolean))rbSnapshot();
+ RBS[k].c=RBS[k].c.map((v,i)=>rbSymColorable(RBS[k].chars[i]||'')?v:0);
+ if(k==='a')RB_CLK.c1=code;else RB_CLK.c2=code;
+ clkSwatches();clkRender();rbHCommit();
+});}
+function clkLayoutChanged(){rbInClock(()=>{if(RBS.a.f.some(x=>x>=0)||RBS.b.f.some(x=>x>=0))rbSnapshot();RBS.a.f.fill(-1);RBS.b.f.fill(-1);rbHCommit();});}
 function clkSubst(text,date,d){
  let h=date.getHours(),ap='';
- if(d.f===12){ap=h<12?'AM':'PM';h=h%12||12;}
+ if(clkFmtOf(d)===12){ap=h<12?'AM':'PM';h=h%12||12;}
  const hs=d.z?String(h).padStart(2,'0'):String(h),ms=String(date.getMinutes()).padStart(2,'0');
  return String(text||'').replace(/\{(h|m|ap)\}/gi,(x,k)=>{k=k.toLowerCase();return k==='h'?hs:k==='m'?ms:ap;}).trim();
 }
@@ -2364,7 +2381,7 @@ function clkMinute(ms){return new Date(Math.floor(ms/60000)*60000);}
 function clkCheck(d,start){
  let min=1e9,max=0;
  for(let i=0;i<d.m;i++){const p=clkPage(d,new Date(start.getTime()+i*60000));
-  const w=Math.max(linePixels(p.line1,p.layout),p.layout===1?linePixels(p.line2,p.layout):0);min=Math.min(min,w);max=Math.max(max,w);}
+  const w=Math.max(rbPageLinePx(p.line1,p.layout),p.layout===1?rbPageLinePx(p.line2,p.layout):0);min=Math.min(min,w);max=Math.max(max,w);}
  return {min,max};
 }
 const clkEst=n=>Math.round(2.4+0.65*n);   // Sekunden Bluetooth-Übertragung, gemessen (11 Bilder 9,3 s; 72 Bilder 48,9 s)
@@ -2376,16 +2393,17 @@ function clkRender(){
  clkEl('Row2').classList.toggle('hidden',d.l!==1);clkEl('ColorRow2').classList.toggle('hidden',d.l!==1);
  const now=new Date(),start=clkMinute(Date.now());
  drawPage(clkCtx,clkPage(d,now),PITCH);
- const c=clkCheck(d,start),hasText=d.a.trim()||d.b.trim(),over=c.max>W,warn=clkEl('Warn');
+ const c=clkCheck(d,start),hasText=rbHasText(d.a)||rbHasText(d.b),over=c.max>W,warn=clkEl('Warn');
  warn.classList.toggle('hidden',!(over||!hasText));
  warn.textContent=!hasText?'Bitte einen Text eintragen, zum Beispiel {h}:{m}.':over?'Der Text ist in manchen Minuten '+c.max+' Pixel breit, die Tafel hat '+W+'.':'';
  const est=clkEst(d.m);
  clkEl('Info').textContent=d.m+' Bilder zu je 60 Sekunden, also '+d.m+' Minuten Laufzeit. Übertragung etwa '+est+' Sekunden, davor kommt eine Wartezeit von bis zu einer Minute, damit das erste Bild genau zur vollen Minute erscheint.'
   +(c.min!==c.max&&d.g===1?' Die Breite schwankt zwischen '+c.min+' und '+c.max+' Pixeln; bei zentrierter Ausrichtung springt der Text deshalb leicht, links- oder rechtsbündig bleibt eine Kante fest.':'');
+ {const eff=clkFmtOf(d);clkEl('FmtHint').textContent=(d.f===0?'Dein Gerät zeigt die Uhrzeit mit '+(eff===12?'12 Stunden (AM/PM)':'24 Stunden')+' an, genau das nimmt die Tafel. ':'')+'{ap} zeigt '+(eff===12?'AM oder PM.':'bei 24 Stunden nichts an.');}
  clkBtns();
 }
 function clkBtns(){
- const d=clkDesign(),bad=!(d.a.trim()||d.b.trim());
+ const d=clkDesign(),bad=!(rbHasText(d.a)||rbHasText(d.b));
  clkEl('Send').disabled=RB_CLK.busy||bad||!fontReady;clkEl('Cancel').disabled=!RB_CLK.busy;
  const sel=clkEl('Designs').value;clkEl('LoadBtn').disabled=!sel;clkEl('Delete').disabled=!sel;
  clkEl('Save').disabled=!clkEl('Name').value.trim()||bad;
@@ -2396,7 +2414,7 @@ async function clkRun(d,fromShortcut){
  if(RB_CLK.busy){RB_CLK.cancel=true;return;}
  if(!fontReady){notify('Die Schrift ist noch nicht geladen.');return;}
  RB_CLK.busy=true;RB_CLK.cancel=false;clkBtns();
- const n=d.m,est=clkEst(n),hint=fromShortcut?' · zum Abbrechen die Kurzwahl erneut antippen':'';
+ const n=d.m,est=clkEst(n),hint=fromShortcut?'zum Abbrechen die Kurzwahl erneut antippen':'';
  try{
   for(let attempt=0;attempt<3;attempt++){
    const target=Math.ceil((Date.now()+(clkUpEst(n)+est+3)*1000)/60000)*60000,start=new Date(target);
@@ -2409,7 +2427,7 @@ async function clkRun(d,fromShortcut){
    while(Date.now()<sendAt){
     if(RB_CLK.cancel){notify('Uhr abgebrochen.');return;}
     const s=Math.ceil((sendAt-Date.now())/1000);
-    clkWait('Übertragung mit Wartezeit · Start in '+s+' s · die Uhr zeigt ab '+clkHM(start)+hint);
+    clkWait('Übertragung mit Wartezeit\nStart in '+s+'\u00a0s · die Uhr zeigt ab\u00a0'+clkHM(start)+(hint?'\n'+hint:''));
     await clkSleep(Math.min(250,Math.max(20,sendAt-Date.now())));
    }
    if(RB_CLK.cancel){notify('Uhr abgebrochen.');return;}
@@ -2444,15 +2462,17 @@ async function clkStore(list){
  if(new TextEncoder().encode(data).length>2900)throw Error('Zu viele oder zu lange Designs.');
  await api('/api/clock/save',{data});RB_CLK.designs=list;
 }
-function clkEnter(){clkSwatches();clkRender();if(!RB_CLK.loaded)clkLoad();}
-for(const id of ['Line1','Line2','Layout','Align','Fmt','Lead','Minutes'])clkEl(id).addEventListener('input',clkRender);
+function clkEnter(){rbInClock(()=>{rbSync('a');rbSync('b');if(rbHX.clock.idx<0)rbHReset();});clkSwatches();clkRender();if(!RB_CLK.loaded)clkLoad();}
+for(const id of ['Line1','Line2','Layout','Align','Fmt','Lead','Minutes'])clkEl(id).addEventListener('input',()=>{
+ if(id==='Line1')rbInClock(()=>rbSync('a'));if(id==='Line2')rbInClock(()=>rbSync('b'));if(id==='Layout')clkLayoutChanged();
+ clkRender();});
 clkEl('Name').addEventListener('input',clkBtns);
 clkEl('Designs').addEventListener('change',clkBtns);
 let clkLast=clkEl('Line1');
 clkEl('Line1').addEventListener('focus',()=>{clkLast=clkEl('Line1');});clkEl('Line2').addEventListener('focus',()=>{clkLast=clkEl('Line2');});
 document.querySelectorAll('#clkHolders [data-ph]').forEach(b=>b.addEventListener('click',()=>{
  const t=clkLast.id==='clkLine2'&&clkEl('Layout').value!=='1'?clkEl('Line1'):clkLast,a=t.selectionStart??t.value.length,e=t.selectionEnd??a;
- t.value=(t.value.slice(0,a)+b.dataset.ph+t.value.slice(e)).slice(0,40);t.focus();clkRender();}));
+ t.value=(t.value.slice(0,a)+b.dataset.ph+t.value.slice(e)).slice(0,40);t.focus();t.dispatchEvent(new Event('input',{bubbles:true}));}));
 clkEl('Send').onclick=()=>clkRun(clkDesign(),false);
 clkEl('Cancel').onclick=()=>{RB_CLK.cancel=true;};
 clkEl('Save').onclick=async()=>{
@@ -2472,7 +2492,6 @@ clkEl('Delete').onclick=async()=>{
  try{await clkStore(RB_CLK.designs.filter(x=>x.id!==id));clkListPaint();try{libShortcutsDraw();}catch(e){}notify('Design gelöscht.');}catch(e){notify('Uhr-Designs: '+e.message);}
 };
 RB_CLK.c1=7;RB_CLK.c2=7;
-clkApply({a:'{h}:{m}',b:'',l:3,g:1,c:7,d:7,f:24,z:1,m:30});
 setInterval(()=>{if(activeView==='clock'&&!document.hidden)clkRender();},15000);
 (function(){
  const run=async(pattern,n,fixedMs)=>{const data={pattern,mode:'keep'};const ms=fixedMs||$('rbAnimMs').value.trim();if(n)data.n=n;if(ms)data.ms=ms;
@@ -2973,9 +2992,12 @@ function rb43StaticIcons(){
    beim Öffnen aus der Bibliothek wieder in Felder zerlegt. Text ohne Marken bleibt gültig. */
 /* Dasselbe Modell und Fenster auch für Blockseiten. Der Zustand liegt je Bereich getrennt (Lauftext/Seite);
    RBS.a und RBS.b zeigen immer auf den Bereich des gerade sichtbaren Editors (tab). */
-const RBSX={scroll:{a:{chars:[],c:[],f:[]},b:{chars:[],c:[],f:[]}},page:{a:{chars:[],c:[],f:[]},b:{chars:[],c:[],f:[]}}};
+const RBSX={scroll:{a:{chars:[],c:[],f:[]},b:{chars:[],c:[],f:[]}},page:{a:{chars:[],c:[],f:[]},b:{chars:[],c:[],f:[]}},clock:{a:{chars:[],c:[],f:[]},b:{chars:[],c:[],f:[]}}};
 const rbIsPage=()=>tab==='pages';
-const rbCtxName=()=>rbIsPage()?'page':'scroll';
+let rbClockForce=0;
+const rbIsClock=()=>rbClockForce>0||activeView==='clock';
+function rbInClock(fn){rbClockForce++;try{return fn();}finally{rbClockForce--;}}
+const rbCtxName=()=>rbIsClock()?'clock':rbIsPage()?'page':'scroll';
 const RBS={};
 for(const k of ['a','b'])Object.defineProperty(RBS,k,{get:()=>RBSX[rbCtxName()][k],enumerable:true});
 const RB_FONT_NAMES=['Original Normal','Original Fett','Engschrift','Mini'];
@@ -2983,11 +3005,11 @@ const RB_FONT_SHORT=['Normal','Fett','Engschrift','Mini'];
 const RB_FONT_LAYOUT=[3,4,0,2];
 const RB_LAYOUT_FONT={3:0,4:1,0:2,2:3};
 const RB_LIB_TEXT_MAX=1599;
-const rbInput=k=>rbIsPage()?$(k==='a'?'line1':'line2'):$(k==='a'?'scrollText':'scrollLine2');
-const rbBaseLayout=()=>rbIsPage()?Number($('pageLayout').value):Number($('scrollLayout').value);
+const rbInput=k=>rbIsClock()?$(k==='a'?'clkLine1':'clkLine2'):rbIsPage()?$(k==='a'?'line1':'line2'):$(k==='a'?'scrollText':'scrollLine2');
+const rbBaseLayout=()=>rbIsClock()?Number($('clkLayout').value):rbIsPage()?Number($('pageLayout').value):Number($('scrollLayout').value);
 const rbPageColor=k=>{const p=pages[selected];return p?(Number(k==='a'?p.color1:p.color2)||7):7;};
-const rbBaseColor=k=>rbIsPage()?rbPageColor(k):(k==='a'?scrollColor:scrollColor2);
-const rbAlign=()=>rbIsPage()?(rbBaseLayout()===2?1:Number($('pageAlign').value)):1;
+const rbBaseColor=k=>rbIsClock()?(k==='a'?RB_CLK.c1:RB_CLK.c2):rbIsPage()?rbPageColor(k):(k==='a'?scrollColor:scrollColor2);
+const rbAlign=()=>rbIsClock()?(rbBaseLayout()===2?1:Number($('clkAlign').value)):rbIsPage()?(rbBaseLayout()===2?1:Number($('pageAlign').value)):1;
 const rbBaseFont=()=>{const l=rbBaseLayout();return l===1?-1:RB_LAYOUT_FONT[l];};
 const rbTop=l=>l===0?1:l===2?4:0;
 const rbIsIcon=ch=>!!iconFor(ch);
@@ -3049,8 +3071,14 @@ function rbRestoreDraft(){
 }
 
 /* ---- Transport: Felder <-> Text mit Stilmarken ---- */
+/* Uhr: {h}, {m} und {ap} sind eine Einheit. Farbe und Schrift des ersten Zeichens gelten für alle, sonst würden Stilmarken
+   mitten im Platzhalter stehen und die Ersetzung scheitern. */
+const RB_PH=/^\{(h|m|ap)\}$/i;
+function clkUnits(chars){const out=[];for(let i=0;i<chars.length;i++){if(chars[i]!=='{')continue;for(let j=i+2;j<=i+3&&j<chars.length;j++)if(chars[j]==='}'){if(RB_PH.test(chars.slice(i,j+1).join('')))out.push([i,j]);i=j;break;}}return out;}
+function clkUnify(st,spans){for(const [a,b] of clkUnits(spans.map(x=>x.ch)))for(let j=a+1;j<=b;j++){st.c[j]=st.c[a];st.f[j]=st.f[a];}}
 function rbEncode(k){
   const s=rbInput(k).value,spans=rbSpans(s),st=RBS[k],base=rbBaseColor(k),twoLine=rbBaseLayout()===1;
+  if(rbIsClock())clkUnify(st,spans);
   let col=base,fnt=-1,out='';
   for(let i=0;i<spans.length;i++){
     const sp=spans[i],icon=rbIsIcon(sp.ch),space=sp.ch===' ';let m='';
@@ -3121,10 +3149,11 @@ function rbDrawTokens(context,tokens,bl,topBase,left,pitch,sink){
    Ein Schritt = Text beider Zeilen, Farbe/Schrift je Zeichen, Zeilenfarben. Tippen wird nach einer kurzen Pause
    zu einem Schritt zusammengefasst; Aktionen im Fenster, „Text leeren“ usw. sind eigene Schritte. */
 const RB_HIST_MAX=60,RB_HIST_PAUSE=600;
-const rbHX={scroll:{stack:[],idx:-1,sig:'',watch:'',changedAt:0},page:{stack:[],idx:-1,sig:'',watch:'',changedAt:0}};
+const rbHX={scroll:{stack:[],idx:-1,sig:'',watch:'',changedAt:0},page:{stack:[],idx:-1,sig:'',watch:'',changedAt:0},clock:{stack:[],idx:-1,sig:'',watch:'',changedAt:0}};
 const rbH={};
 for(const key of ['stack','idx','sig','watch','changedAt'])Object.defineProperty(rbH,key,{get:()=>rbHX[rbCtxName()][key],set:v=>{rbHX[rbCtxName()][key]=v;}});
 function rbHState(){
+  if(rbIsClock())return {t:[$('clkLine1').value,$('clkLine2').value],a:{c:RBS.a.c.slice(),f:RBS.a.f.slice()},b:{c:RBS.b.c.slice(),f:RBS.b.f.slice()},sc:RB_CLK.c1,sc2:RB_CLK.c2};
   if(rbIsPage()){const p=pages[selected]||{};return {t:[$('line1').value,$('line2').value],a:{c:RBS.a.c.slice(),f:RBS.a.f.slice()},b:{c:RBS.b.c.slice(),f:RBS.b.f.slice()},sc:p.color1,sc2:p.color2};}
   return {t:[$('scrollText').value,$('scrollLine2').value],a:{c:RBS.a.c.slice(),f:RBS.a.f.slice()},b:{c:RBS.b.c.slice(),f:RBS.b.f.slice()},sc:scrollColor,sc2:scrollColor2};}
 function rbHReset(){const s=rbHState();rbH.stack=[s];rbH.idx=0;rbH.sig=JSON.stringify(s);rbH.watch=rbH.sig;rbH.changedAt=0;rbHButtons();}
@@ -3142,13 +3171,21 @@ function rbHButtons(g){
   for(const [id,on] of [['rbUndo',canUndo],['rbzUndo',canUndo],['rbRedo',canRedo],['rbzRedo',canRedo]]){const b=$(id);if(b)b.disabled=!on;}
 }
 function rbHTick(){
-  if(document.hidden||rbH.idx<0||activeView!=='editor')return;   // nur im Editor rechnen
+  if(document.hidden||rbH.idx<0||(activeView!=='editor'&&activeView!=='clock'))return;   // nur im Editor rechnen
   const g=JSON.stringify(rbHState());
   if(g!==rbH.watch){rbH.watch=g;rbH.changedAt=Date.now();}
   if(g!==rbH.sig&&Date.now()-rbH.changedAt>=RB_HIST_PAUSE){rbHCommit();return;}
   rbHButtons(g);
 }
 function rbHRestore(s){
+  if(rbIsClock()){
+    $('clkLine1').value=s.t[0];$('clkLine2').value=s.t[1];
+    for(const k of ['a','b']){RBS[k].chars=codepoints(rbInput(k).value);RBS[k].c=s[k].c.slice();RBS[k].f=s[k].f.slice();}
+    RB_CLK.c1=s.sc;RB_CLK.c2=s.sc2;clkSwatches();clkRender();
+    rbH.sig=JSON.stringify(s);rbH.watch=rbH.sig;
+    if(rbz.open)rbzRefresh();
+    rbHButtons(rbH.sig);return;
+  }
   if(rbIsPage()){
     const p=pages[selected];if(!p)return;
     $('line1').value=s.t[0];$('line2').value=s.t[1];
@@ -3171,11 +3208,13 @@ function rbUndo(){rbHCommit();if(rbH.idx<=0)return;rbH.idx--;rbHRestore(rbH.stac
 function rbRedo(){rbHCommit();if(rbH.idx<0||rbH.idx>=rbH.stack.length-1)return;rbH.idx++;rbHRestore(rbH.stack[rbH.idx]);}
 function rbSnapshot(){rbHCommit();}   /* vor einer Aktion: bisherigen Stand festhalten */
 function rbAfterChange(){
+  if(rbIsClock()){clkRender();rbHCommit();if(rbz.open)rbzRefresh();return;}
   if(rbIsPage()){const p=pages[selected];rbPageStore(p);changed();rbHCommit();if(rbz.open)rbzRefresh();return;}
   rbSaveDraftStyle();updateScrollCapacity();draw();rbHCommit();
   if(rbz.open)rbzRefresh();
 }
 setInterval(rbHTick,250);
+clkApply({a:'{h}:{m}',b:'',l:3,g:1,c:7,d:7,f:0,z:1,m:30});   // erst hier: braucht den Zustand und den Verlauf von „Zeichen gestalten“
 /* ---- Senden/Speichern bleiben inaktiv, solange die Eingabefelder leer sind ---- */
 function rbHasText(t){return String(t||'').replace(/[\u0080-\u009f]/g,'').trim()!=='';}
 function rbScrollHasText(){const mini=Number($('scrollLayout').value)===1;return rbHasText($('scrollText').value)||(mini&&rbHasText($('scrollLine2').value));}
@@ -3365,6 +3404,7 @@ function rbzWordCount(){
 function rbzDrawPreview(){
   const c=$('rbzMatrix');if(!c)return;
   const g=c.getContext('2d');drawDots(g,PITCH);if(!fontReady)return;
+  if(rbIsClock()){drawPage(g,clkPage(clkDesign(),new Date()),PITCH);return;}   // Uhr: die Vorschau zeigt die echte Uhrzeit statt der Platzhalter
   const bl=rbBaseLayout(),lines=rbLines(),info={};
   let maxW=0,minStart=null;
   for(const k of lines){
@@ -3374,7 +3414,7 @@ function rbzDrawPreview(){
   const vx=maxW>W&&minStart!==null?Math.max(0,Math.min(maxW-W,minStart-6)):0;
   for(const k of lines){
     const wk=info[k].width,al=rbAlign();
-    const left=rbIsPage()?(wk<=W?(al===0?0:al===2?W-wk:Math.floor((W-wk)/2)):-vx):(bl===1?-vx:(wk<=W?Math.floor((W-wk)/2):-vx));
+    const left=(rbIsPage()||rbIsClock())?(wk<=W?(al===0?0:al===2?W-wk:Math.floor((W-wk)/2)):-vx):(bl===1?-vx:(wk<=W?Math.floor((W-wk)/2):-vx));
     rbDrawStyled(g,k,PITCH,left);
   }
 }
@@ -3394,7 +3434,7 @@ function rbzOpen(){
 function rbzClose(){
   if(!rbz.open)return;
   rbz.open=false;rbzBarUpdate();$('rbz').classList.add('hidden');document.body.style.overflow='';document.body.classList.remove('rbz-open');
-  updateScrollCapacity();draw();
+  updateScrollCapacity();draw();if(rbIsClock())clkRender();
   try{(rbz.opener&&rbz.opener.isConnected?rbz.opener:$('rbzOpen')).focus();}catch(e){}
 }
 /* Doppeltipp: Zustand des ersten Tipps (an/aus) gilt für das ganze Wort; Satzzeichen am Rand bleiben außen vor. */
@@ -3410,7 +3450,8 @@ function rbzSelectWord(k,i){
   rbzPaint();
 }
 function rbzBarUpdate(){const bar=$('rbzColorBar');if(bar)bar.classList.toggle('show',!!rbz.open&&!rbz.colorVisible&&!rbz.flowOpen);}
-function rbzToggle(k,i){const s=rbz.sel[k];if(s.has(i))s.delete(i);else s.add(i);rbzPaint();}
+function rbzUnitOf(k,i){if(!rbIsClock())return [i];for(const [a,b] of clkUnits(RBS[k].chars))if(i>=a&&i<=b){const r=[];for(let j=a;j<=b;j++)r.push(j);return r;}return [i];}
+function rbzToggle(k,i){const s=rbz.sel[k],on=s.has(i);for(const j of rbzUnitOf(k,i)){if(on)s.delete(j);else s.add(j);}rbzPaint();}
 
 /* Farbe auf eine Liste von Zeichen anwenden. Färbbare Symbole bekommen die Zellenfarbe (Färbekanal des Sprites), andere Symbole werden übersprungen. */
 function rbzColorize(list,pick){
@@ -4990,9 +5031,11 @@ for(const ev of ['click','keydown'])document.addEventListener(ev,e=>{if(ev==='ke
  if(rbTxBlocked(e.target)){e.preventDefault();e.stopImmediatePropagation();}},true);
 function rbLockAria(){const on=document.documentElement.classList.contains('rb-tx');
  document.querySelectorAll(RB_TX_LOCK_SEL+',#animGridSend').forEach(el=>{if(on&&rbTxBlocked(el))el.setAttribute('aria-disabled','true');else if(el.getAttribute('aria-disabled')==='true')el.removeAttribute('aria-disabled');});}
+/* Pillentext: mit Zeilenumbruch (\n) in eigene Zeilen, nur bei geändertem Text neu gesetzt */
+function rbPillText(el,text){if(el.dataset.t===text)return;el.dataset.t=text;const parts=String(text).split('\n');if(parts.length<2){el.textContent=text;return;}el.replaceChildren(...parts.map(x=>{const e=document.createElement('span');e.textContent=x;return e;}));}
 function rbLockPaint(){
  document.documentElement.classList.toggle('rb-tx',rbTxOn||rbDown||!!rbClockWait);document.documentElement.classList.toggle('rb-down',rbDown);
- const t=document.querySelector('.rb-tx-pill .rb-tx-text');if(t)t.textContent=rbDown?rbDownText():rbClockWait?rbClockWait.text:'Übertragung läuft …';
+ const t=document.querySelector('.rb-tx-pill .rb-tx-text');if(t)rbPillText(t,rbDown?rbDownText():rbClockWait?rbClockWait.text:'Übertragung läuft …');
  rbLockAria();
 }
 var rbDownHinted=false;

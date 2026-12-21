@@ -2,6 +2,18 @@
 
 # RavestickBoard · Versionsgeschichte / Changelog
 
+## v0.8.5.1-dev – Uhr-Seite nach dem Hardwaretest 0.8.5: Bedienfeld, Pille, Zeitformat, Zeichen gestalten (21.12.2026)
+
+- **Anlass:** Hardwaretest 0.8.5 und Rückmeldungen vom 21.12.2026 (Screenshot iPhone). Die Firmware ist gegenüber 0.8.5 unverändert (nur Versionszeile und neue Oberfläche `RavestickBoard_WebUI.h`).
+- **Bedienfeld (Dock) überdeckte die Uhr-Seite:** `#view-clock .inner-panel` erbte die Höhenbegrenzung der Panels (`100dvh − 130px`); das Formular lief über den Rand hinaus und das Dock legte sich darüber. Die Uhr-Seite hat jetzt keine Höhenbegrenzung mehr; „Farbe · Zeile 2“ und die Einstellungen sind erreichbar.
+- **Hinweis-Pille:** „Übertragung mit Wartezeit · Start in n s · die Uhr zeigt ab hh:mm“ bricht jetzt in zwei bis drei Zeilen mit festen Umbruchstellen (geschütztes Leerzeichen, ausgewogener Umbruch) statt mitten im Wort.
+- **Zeitformat:** neue Voreinstellung „Wie dieses Gerät“ (24 oder 12 Stunden nach der Geräteeinstellung des Handys/Laptops), dazu „24 Stunden“ und „12 Stunden mit AM/PM“. Ein Hinweis unter der Auswahl nennt, was das Gerät anzeigt und was `{ap}` bewirkt. Alte Designs (Format 24 oder 12) bleiben gültig.
+- **Zeichen gestalten in der Uhr:** der Dialog des Blocktexts steht jetzt auch auf der Uhr-Seite zur Verfügung (Farbe, Schrift, Farbwechsel je Zeichen, Rückgängig/Wiederholen). Die Platzhalter `{h}`, `{m}`, `{ap}` werden dabei als Einheit gestaltet. Die Vorschau im Dialog zeigt die echte Uhrzeit.
+- **Symbole in der Uhr:** Herzknopf an beiden Zeilen (Symbolwahl wie im Blocktext), Symbole zählen in die Breitenprüfung.
+- **Zwei Zeilen:** beide Zeilen haben eigene Farbe (Palette und Mischfarben) und eigene Zeichengestaltung.
+- **Grenzen:** Gestaltungszeichen belegen im gespeicherten Design je 2 Byte; der Speicher für Uhr-Designs (3.000 Byte) füllt sich dadurch schneller. Beim Farbwechsel je Zeichen innerhalb eines Platzhalters gilt die Farbe des ersten Zeichens. Nicht geprüft: Compile, Tafel, iPhone/Safari.
+- **Geprüft (am Rechner):** alle bisherigen Tests (Versionsnamen angepasst); neu `tests/test_browser_clock_0851.py` (Bedienfeld unter dem Formular auf iPhone, SE und Laptop, Pille, Zeitformat mit simuliertem 12/24-h-Gerät, Platzhalter als Einheit, Dialog, Symbole, Zeilenfarben, Speichern und Laden).
+
 ## v0.8.5-dev – Uhrzeit als Animation, 60 Sekunden je Bild, Vortest (20.12.2026)
 
 - **Anlass:** Hardwaretest 0.8.4.1 am 20.12.2026 (28 Schritte: 25 in Ordnung, 0 nicht in Ordnung, 3 nicht getestet; kompiliert mit 1.630.681 Byte, 77 %, globale Variablen 79.496 Byte; Lauf von 16 min 38 s ohne ungeplante Neustarts) und der Plan `Plan_0.8.5_Uhr` (Projekt).

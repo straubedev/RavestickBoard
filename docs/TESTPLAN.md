@@ -1,4 +1,4 @@
-> **Neuester Testplan:** [`TESTPLAN_v0.8.5.md`](TESTPLAN_v0.8.5.md) (Uhrzeit als Animation, Vortest 60 s je Bild; als Excel `RavestickBoard_Hardwaretest_v0.8.5.xlsx`). Frühere Pläne liegen in [`archive/`](archive/), zuletzt [`TESTPLAN_v0.8.4.1.md`](archive/TESTPLAN_v0.8.4.1.md) (am 20.12.2026 durchgeführt: 25 von 28 Schritten in Ordnung).
+> **Neuester Testplan:** [`TESTPLAN_v0.8.5.1.md`](TESTPLAN_v0.8.5.1.md) (Uhr-Seite nach 0.8.5; als Excel `RavestickBoard_Hardwaretest_v0.8.5.1.xlsx`). Frühere Pläne liegen in [`archive/`](archive/), zuletzt [`TESTPLAN_v0.8.5.md`](archive/TESTPLAN_v0.8.5.md) und [`TESTPLAN_v0.8.4.1.md`](archive/TESTPLAN_v0.8.4.1.md) (am 20.12.2026 durchgeführt: 25 von 28 Schritten in Ordnung).
 
 ## Ergänzung v0.3.5
 
