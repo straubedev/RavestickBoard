@@ -135,7 +135,7 @@ with sync_playwright() as pw:
     check(len(j['d']) == 1 and j['d'][0]['n'] == 'Test 24' and j['d'][0]['id'] == 1 and j['d'][0]['a'] == '{h}:{m}', f'Gespeichert: {j["d"]}')
     page.fill('#clkName', 'Test 12'); page.fill('#clkLine1', '{h}:{m} {ap}'); page.click('#clkSave'); page.wait_for_timeout(300)
     j = json.loads(reqs(page, '/api/clock/save')[-1]['data'])
-    check([d['id'] for d in j['d']] == [1, 2] and j['d'][1]['f'] == 0, f'Zweites Design bekommt Nummer 2: {[d["id"] for d in j["d"]]}')
+    check([d['id'] for d in j['d']] == [1, 2] and j['d'][1]['f'] in (12, 24), f'Zweites Design bekommt Nummer 2: {[d["id"] for d in j["d"]]}')
     page.fill('#clkName', 'Test 24'); page.fill('#clkLine1', '{h}.{m}'); page.click('#clkSave'); page.wait_for_timeout(300)
     j = json.loads(reqs(page, '/api/clock/save')[-1]['data'])
     check(len(j['d']) == 2 and j['d'][0]['a'] == '{h}.{m}', 'Gleicher Name ersetzt das Design (gleiche Nummer)')

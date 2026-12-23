@@ -6,7 +6,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" name="viewport"/>
 <meta content="#11141c" name="theme-color"/>
-<title>RavestickBoard · v0.8.5.2-dev</title>
+<title>RavestickBoard · v0.8.5.3-dev</title>
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"/><link rel="icon" type="image/png" href="/favicon.ico"/>
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-title" content="RavestickBoard"/>
@@ -334,8 +334,15 @@ body.home-active #rbDock{flex:0 0 auto;margin:8px auto 0!important}
 
 /* Senden überall gleich: eigene Farbe, die sonst nirgends vorkommt */
 #sendScroll,#libSend,#v42SendDraftBand,#v42RunProgram,#pageShow,#clkSend,#animSend,#animSaveSend,#animSendOnly,#rbAnimTestSection button[data-anim]{background:var(--rb-send)!important;color:var(--rb-send-ink)!important}
-#view-clock .clk-sticky{position:sticky;top:calc(var(--rb-header-height,0px) + 5px);z-index:15;background:#1d222e;padding:0 0 8px;margin:0 0 4px}
-#view-clock .clk-sticky canvas{display:block;width:100%}
+/* Uhr: Vorschau als eigene Box, angeheftet; der Rahmen in Seitenfarbe deckt den Spalt bis zur Kopfzeile ab */
+#view-clock .clk-sticky{position:sticky;top:var(--rb-header-height,0px);z-index:15;background:var(--rb-page-bg,#11141c);margin:-12px 0 4px;padding:12px 0 6px}
+#view-clock .clk-sticky .panel{margin:0;padding:11px 10px;box-shadow:none}
+#view-clock .clk-sticky canvas{display:block;width:100%;max-width:none;margin:0 auto;transition:width .18s ease}
+#view-clock .clk-sticky.rb-compact canvas{width:62%}
+#view-clock .clk-sticky.rb-compact h2{display:none}
+#clkFmtBtns{grid-template-columns:repeat(2,minmax(0,1fr))}
+#clkFmtBtns button{font-size:14px;font-weight:700}
+#view-diagnostics .inner-panel{max-height:none!important;min-height:0!important;height:auto!important;overflow:visible!important}
 #diagnostics{background:none;border:0;padding:0;box-shadow:none;margin:0}
 .shortcut.rb-clk-cancel{background:#522f35!important;border-color:#a85a66!important;color:#ffccd2!important}.shortcut.rb-clk-cancel .shortcut-icon,.shortcut.rb-clk-cancel small{color:#ffccd2!important}
 html.rb-tx.rb-tx #shortcutGrid .shortcut.shortcut.rb-clk-cancel{opacity:1!important;filter:none!important;pointer-events:auto!important}
@@ -559,6 +566,8 @@ input,select,textarea{font-size:16px}              /* iOS zoomt sonst beim Fokus
  .app-header .logo{pointer-events:none;cursor:default}
  #rbConnectionStatus{display:block;margin:3px 0 0}
  #view-editor .preview-sticky{top:8px!important}
+ #view-clock .clk-sticky{top:0!important;padding-top:20px!important;margin-top:-20px!important}
+ #view-clock .clk-sticky .panel{padding:14px 18px}
  .shortcut-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;grid-template-rows:repeat(2,minmax(130px,auto))!important}
  .shortcut{min-height:130px!important;font-size:15px}
  #status.toast{left:calc(256px + (100vw - 256px)/2)}
@@ -810,7 +819,7 @@ html.ad-lock,html.ad-lock body{overflow:hidden!important;overscroll-behavior:non
 @media(min-width:1000px){html{overflow-y:scroll;scrollbar-gutter:stable}}
 </style></head>
 <body class="home-active" data-rb-view="home"><div id="rbBootScreen" class="rb-initial-loading" role="status" aria-live="polite"><span class="rb-boot-mark" aria-hidden="true"><svg aria-hidden="true" class="rb-lucide" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M4 13c3.5-2 8-2 10 2a5.5 5.5 0 0 1 8 5"></path><path d="M5.15 17.89c5.52-1.52 8.65-6.89 7-12C11.55 4 11.5 2 13 2c3.22 0 5 5.5 5 8 0 6.5-4.2 12-10.49 12C5.11 22 2 22 2 20c0-1.5 1.14-1.55 3.15-2.11Z"></path></svg></span><span>RavestickBoard wird geladen …</span></div><main id="appShell">
-<header class="app-header"><button aria-controls="mainMenu" aria-expanded="false" aria-label="Menü öffnen" class="logo" id="bananaMenu" type="button" data-rb-icon="banana" data-rb-painted="banana"><svg class="rb-lucide" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13c3.5-2 8-2 10 2a5.5 5.5 0 0 1 8 5"/><path d="M5.15 17.89c5.52-1.52 8.65-6.89 7-12C11.55 4 11.5 2 13 2c3.22 0 5 5.5 5 8 0 6.5-4.2 12-10.49 12C5.11 22 2 22 2 20c0-1.5 1.14-1.55 3.15-2.11Z"/></svg></button><div><h1>RavestickBoard <span class="version">v0.8.5.2-dev</span></h1><div class="sub">CoolLEDX · ESP32-C3 <span class="rb-ble" id="rbBle" data-state="idle" data-rb-icon="bluetooth" role="img" aria-label="LED-Tafel: noch kein Verbindungsversuch seit dem Start" title="LED-Tafel: noch kein Verbindungsversuch seit dem Start"></span><span id="rbConnectionStatus" hidden>WLAN-Verbindung prüfen</span></div></div></header>
+<header class="app-header"><button aria-controls="mainMenu" aria-expanded="false" aria-label="Menü öffnen" class="logo" id="bananaMenu" type="button" data-rb-icon="banana" data-rb-painted="banana"><svg class="rb-lucide" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13c3.5-2 8-2 10 2a5.5 5.5 0 0 1 8 5"/><path d="M5.15 17.89c5.52-1.52 8.65-6.89 7-12C11.55 4 11.5 2 13 2c3.22 0 5 5.5 5 8 0 6.5-4.2 12-10.49 12C5.11 22 2 22 2 20c0-1.5 1.14-1.55 3.15-2.11Z"/></svg></button><div><h1>RavestickBoard <span class="version">v0.8.5.3-dev</span></h1><div class="sub">CoolLEDX · ESP32-C3 <span class="rb-ble" id="rbBle" data-state="idle" data-rb-icon="bluetooth" role="img" aria-label="LED-Tafel: noch kein Verbindungsversuch seit dem Start" title="LED-Tafel: noch kein Verbindungsversuch seit dem Start"></span><span id="rbConnectionStatus" hidden>WLAN-Verbindung prüfen</span></div></div></header>
 
 
 
@@ -1010,27 +1019,26 @@ html.ad-lock,html.ad-lock body{overflow:hidden!important;overscroll-behavior:non
 <div aria-label="LED-Farben" class="ambience-colors" id="ambienceColors"></div>
 
 </div></section><section aria-label="Uhrzeit" class="app-view inner-view hidden" id="view-clock">
-<div class="panel inner-panel" id="clkPanel"><h2>Uhrzeit</h2>
-<div class="clk-sticky"><canvas id="clkCanvas" class="anim-screen" width="768" height="192" role="img" aria-label="Vorschau der Uhr"></canvas></div>
+<div class="clk-sticky"><div class="panel"><h2>Uhrzeit</h2><canvas id="clkCanvas" class="anim-screen" width="768" height="192" role="img" aria-label="Vorschau der Uhr"></canvas></div></div>
+<div class="panel inner-panel" id="clkPanel">
 <div class="stack">
 <div class="field"><label for="clkLine1">Text · Zeile 1</label><div class="picker-input"><input id="clkLine1" type="text" autocomplete="off" spellcheck="false" maxlength="40" value="{h}:{m}"/><button aria-label="Symbol für Zeile 1 auswählen" class="symbol-open" data-symbol-target="clkLine1" title="Symbole einfügen" type="button" data-rb-icon="heart-plus" data-rb-only="1"></button></div></div>
 <div class="field" id="clkRow2"><label for="clkLine2">Text · Zeile 2</label><div class="picker-input"><input id="clkLine2" type="text" autocomplete="off" spellcheck="false" maxlength="40" value=""/><button aria-label="Symbol für Zeile 2 auswählen" class="symbol-open" data-symbol-target="clkLine2" title="Symbole einfügen" type="button" data-rb-icon="heart-plus" data-rb-only="1"></button></div></div>
-<div class="actions" id="clkHolders"><button type="button" class="secondary" data-ph="{h}" data-rb-icon="clock">Stunde {h}</button><button type="button" class="secondary" data-ph="{m}" data-rb-icon="hourglass">Minute {m}</button></div>
-<p class="tiny muted">Die Platzhalter werden in jeder Minute durch die Uhrzeit ersetzt: {h} Stunde, {m} Minute. Alles andere bleibt, wie du es schreibst. Symbole gehen über den Herzknopf am Textfeld, Farbe und Schrift einzelner Zeichen über die Palette bei den Farben (ein Platzhalter wird dort als Ganzes gefärbt).</p>
+<div class="actions" id="clkHolders"><button type="button" class="secondary" data-ph="{h}" data-rb-icon="list-clock">Stunde</button><button type="button" class="secondary" data-ph="{m}" data-rb-icon="list-clock">Minute</button></div>
+<p class="tiny muted">{h} und {m} werden jede Minute durch die Uhrzeit ersetzt.</p>
 <div class="grid2"><div class="field"><label for="clkLayout">Schriftdarstellung</label><select id="clkLayout"><option value="3">Original - Normal</option><option value="4">Original - Bold</option><option value="0">Engschrift</option><option value="2">Mini - Einzeilig</option><option value="1">Mini - Zweizeilig</option></select></div>
 <div class="field"><label>Ausrichtung</label><input type="hidden" id="clkAlign" value="1"/><div class="page-alignment" role="group" aria-label="Textausrichtung"><button type="button" class="small-btn" data-clk-align="0" data-rb-icon="text-align-start" title="Linksbündig" aria-label="Linksbündig"><svg class="rb-lucide" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 5H3"/><path d="M15 12H3"/><path d="M17 19H3"/></svg></button><button type="button" class="small-btn" data-clk-align="1" data-rb-icon="text-align-center" title="Zentriert" aria-label="Zentriert"><svg class="rb-lucide" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 5H3"/><path d="M17 12H7"/><path d="M19 19H5"/></svg></button><button type="button" class="small-btn" data-clk-align="2" data-rb-icon="text-align-end" title="Rechtsbündig" aria-label="Rechtsbündig"><svg class="rb-lucide" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 5H3"/><path d="M21 12H9"/><path d="M21 19H7"/></svg></button></div></div></div>
 <div class="field"><label>Farbe · Zeile 1</label><div class="swatches" id="clkColors1"></div></div>
 <div class="field" id="clkColorRow2"><label>Farbe · Zeile 2</label><div class="swatches" id="clkColors2"></div></div>
-<div class="field"><label for="clkLead">Stunde</label><select id="clkLead"><option value="1">mit führender Null (07)</option><option value="0">ohne führende Null (7)</option></select></div>
-<p class="tiny muted" id="clkFmtHint"></p>
+<div class="field"><label>Zeitformat</label><input type="hidden" id="clkFmt" value="24"/><div class="page-alignment" id="clkFmtBtns" role="group" aria-label="Zeitformat"><button type="button" class="small-btn" data-clk-fmt="24">24 h</button><button type="button" class="small-btn" data-clk-fmt="12">12 h</button></div></div>
+<div class="field"><label for="clkLead">Stunde</label><select id="clkLead"><option value="1">mit führender Null</option><option value="0">ohne führende Null</option></select></div>
 <div class="field"><label for="clkMinutes">Laufzeit in Minuten (2 bis 79)</label><input id="clkMinutes" type="number" min="2" max="79" step="1" inputmode="numeric" value="30"/></div>
 </div>
 <div class="warning hidden" id="clkWarn"></div>
 <p class="tiny muted" id="clkInfo"></p>
-<p class="tiny muted">Die Zeit stammt von diesem Gerät. Bitte den Bildschirm während der Wartezeit anlassen. Nach der letzten Minute beginnt die Tafel wieder mit dem ersten Bild. Ob die Tafel 60 Sekunden je Bild abspielt, prüft der Vortest unter Einstellungen.</p>
 <div class="actions"><button type="button" class="primary" id="clkSend" data-rb-icon="plane-takeoff">Uhr senden</button><button type="button" class="secondary" id="clkCancel" data-rb-icon="x" disabled>Abbrechen</button></div>
 <div class="field" style="margin-top:16px"><label for="clkName">Design speichern unter</label><input id="clkName" type="text" autocomplete="off" spellcheck="false" maxlength="40" placeholder="Name"/></div>
-<div class="actions"><button type="button" class="secondary" id="clkSave" data-rb-icon="save" disabled>Design speichern</button></div>
+<div class="actions"><button type="button" class="primary" id="clkSave" data-rb-icon="save" disabled>Design speichern</button></div>
 <div class="field" style="margin-top:12px"><label for="clkDesigns">Gespeicherte Designs</label><select id="clkDesigns"><option value="">Noch keine Designs gespeichert</option></select></div>
 <div class="actions"><button type="button" class="secondary" id="clkLoadBtn" data-rb-icon="folder-open" disabled>Laden</button><button type="button" class="secondary danger" id="clkDelete" data-rb-icon="trash" disabled>Löschen</button></div>
 <p class="tiny muted">Gespeicherte Designs lassen sich als Quelle „Uhr“ einer Kurzwahl zuweisen. Sie starten nur aus dieser Oberfläche, nicht per Kurzbefehl und nicht in Programmen.</p>
@@ -1081,7 +1089,7 @@ html.ad-lock,html.ad-lock body{overflow:hidden!important;overscroll-behavior:non
 <p class="tiny muted">Jedes Frame zeigt seine Nummer (01, 02, 03 …) in der Mitte, so sieht man, wie viele Frames ankommen und wo die Schleife endet. Der Balken wandert von links nach rechts, oben links leuchtet ein roter und unten rechts ein blauer Eckpixel. Standardzeiten: Farben 700 ms, Balken 60 ms, Grenze 300 ms. Zum bequemen Lesen der Nummer reichen 300 ms oder mehr. Die 80-Frames-Probe ist absichtlich zu groß: Die Tafel soll sie mit einem Fehlercode ablehnen, der danach im Diagnoseprotokoll steht.</p>
 </div>
 <p class="tiny muted">Vortest Uhr: zeigt zwei Bilder (01 und 02) mit je 60 Sekunden. Zeigt die Tafel 01 etwa eine Minute lang, danach 02 und beginnt dann wieder bei 01, kann die Uhr mit einer Minute je Bild laufen. Die Zeit je Frame lässt sich hier bis 60000 ms eintragen.</p>
-<p class="tiny muted" style="margin-top:20px">RavestickBoard · v0.8.5.2-dev</p></div>
+<p class="tiny muted" style="margin-top:20px">RavestickBoard · v0.8.5.3-dev</p></div>
 </section><aside id="rbDock" class="rb-dock" aria-label="Tafelsteuerung">
  <div class="pixel-range" role="group" aria-label="Globale Helligkeit"><span class="rb-range-icon" data-rb-icon="sunset" aria-hidden="true" data-rb-painted="sunset"><svg class="rb-lucide" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 10V2"/><path d="m4.93 10.93 1.41 1.41"/><path d="M2 18h2"/><path d="M20 18h2"/><path d="m19.07 10.93-1.41 1.41"/><path d="M22 22H2"/><path d="m16 6-4 4-4-4"/><path d="M16 18a4 4 0 0 0-8 0"/></svg></span><input aria-label="Helligkeit" data-global="brightness" id="dockBrightness" min="1" max="100" type="range" value="75"/><b data-global-label="brightness">75 %</b><span class="rb-range-icon" data-rb-icon="sunrise" aria-hidden="true" data-rb-painted="sunrise"><svg class="rb-lucide" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v8"/><path d="m4.93 10.93 1.41 1.41"/><path d="M2 18h2"/><path d="M20 18h2"/><path d="m19.07 10.93-1.41 1.41"/><path d="M22 22H2"/><path d="m8 6 4-4 4 4"/><path d="M16 18a4 4 0 0 0-8 0"/></svg></span></div>
  <div class="pixel-range rb-dock-speed" role="group" aria-label="Globale Geschwindigkeit"><span class="rb-range-icon" data-rb-icon="snail" aria-hidden="true" data-rb-painted="snail"><svg class="rb-lucide" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 13a6 6 0 1 0 12 0 4 4 0 1 0-8 0 2 2 0 0 0 4 0"/><circle cx="10" cy="13" r="8"/><path d="M2 21h12c4.4 0 8-3.6 8-8V7a2 2 0 1 0-4 0v6"/><path d="M18 3 19.1 5.2"/><path d="M22 3 20.9 5.2"/></svg></span><input aria-label="Geschwindigkeit" data-global="speed" id="dockSpeed" min="1" max="100" type="range" value="80"/><b data-global-label="speed">80 / 100</b><span class="rb-range-icon" data-rb-icon="rabbit" aria-hidden="true" data-rb-painted="rabbit"><svg class="rb-lucide" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 16a3 3 0 0 1 2.24 5"/><path d="M18 12h.01"/><path d="M18 21h-8a4 4 0 0 1-4-4 7 7 0 0 1 7-7h.2L9.6 6.4a1 1 0 1 1 2.8-2.8L15.8 7h.2c3.3 0 6 2.7 6 6v1a2 2 0 0 1-2 2h-1a3 3 0 0 0-3 3"/><path d="M20 8.54V4a2 2 0 1 0-4 0v3"/><path d="M7.612 12.524a3 3 0 1 0-1.6 4.3"/></svg></span></div>
@@ -2063,10 +2071,12 @@ function rbOnTag(el,kind,id){
 }
 function rbOnApply(){document.querySelectorAll('[data-on-kind]').forEach(rbOnMark);}
 var rbClockOn=0,rbClockXfer=false,rbClockSnap=null;   // Uhr: die Firmware kennt sie nicht (temporäre Animation), die Oberfläche merkt sich die Kurzwahl
-function rbClockMark(id){rbClockOn=id||0;rbClockXfer=true;rbClockSnap={kind:rbOn.kind,id:rbOn.id};if(rbClockOn){rbOn={kind:5,id:rbClockOn};rbOnApply();}}
+var rbClockUntil=0;   // danach hat der ESP32 die Tafel ausgeschaltet
+function rbClockMark(id,min){rbClockOn=id||0;rbClockUntil=min?Date.now()+(clkEst(min)+min*60)*1000:0;rbClockXfer=true;rbClockSnap={kind:rbOn.kind,id:rbOn.id};if(rbClockOn){rbOn={kind:5,id:rbClockOn};rbOnApply();}}
 function rbOnFromStatus(d){
  if(d.onKind===undefined)return;
  const k=Number(d.onKind)||0,i=Number(d.onId)||0;
+ if(rbClockOn&&rbClockUntil&&Date.now()>rbClockUntil){rbClockOn=0;rbOn={kind:0,id:0};rbOnApply();}
  if(rbClockOn){if(k===0||(rbClockSnap&&k===rbClockSnap.kind&&i===rbClockSnap.id)){if(rbOn.kind!==5||rbOn.id!==rbClockOn){rbOn={kind:5,id:rbClockOn};rbOnApply();}return;}rbClockOn=0;}
  if(k!==rbOn.kind||i!==rbOn.id){rbOn={kind:k,id:i};rbOnApply();}
 }
@@ -2347,13 +2357,13 @@ const clkCtx=clkEl('Canvas').getContext('2d');
 function clkValid(d){return !!d&&Number.isInteger(d.id)&&d.id>=1&&d.id<=99&&typeof d.n==='string'&&typeof d.a==='string'&&typeof d.b==='string'&&[0,1,2,3,4].includes(d.l)&&[0,1,2].includes(d.g)&&d.c>=1&&d.c<=7&&d.d>=1&&d.d<=7&&(d.f===0||d.f===12||d.f===24)&&(d.z===0||d.z===1)&&Number.isInteger(d.m)&&d.m>=2&&d.m<=79;}
 const clkDev12=()=>{try{return !!new Intl.DateTimeFormat(undefined,{hour:'numeric'}).resolvedOptions().hour12;}catch(e){return false;}};
 const clkFmtOf=d=>d.f===0?(clkDev12()?12:24):d.f;
-function clkFmtValue(){return 0;}   // das Eingabegerät bestimmt 12 oder 24 Stunden; alte Designs mit festem Format laufen unverändert
+function clkFmtValue(){return clkEl('Fmt').value==='12'?12:24;}   // Wahl gehört zum Design; f=0 in alten Designs folgt der Region, Safari kennt den Schalter des iPhones nicht
 function clkDesign(){
  const layout=Number(clkEl('Layout').value),m=Math.max(2,Math.min(79,Math.round(Number(clkEl('Minutes').value))||30));
  return {a:rbInClock(()=>rbEncode('a')),b:layout===1?rbInClock(()=>rbEncode('b')):'',l:layout,g:Number(clkEl('Align').value),c:RB_CLK.c1,d:RB_CLK.c2,f:clkFmtValue(),z:clkEl('Lead').value==='1'?1:0,m};
 }
 function clkApply(d){
- clkEl('Layout').value=String(d.l);clkEl('Align').value=String(d.g);clkPaintAlign();
+ clkEl('Layout').value=String(d.l);clkEl('Align').value=String(d.g);clkEl('Fmt').value=String(clkFmtOf(d));clkPaintAlign();
  rbInClock(()=>{const da=rbDecode(d.a,d.l),db=rbDecode(d.b||'',d.l);clkEl('Line1').value=da.text;clkEl('Line2').value=db.text;rbApplyDecoded('a',da);rbApplyDecoded('b',db);});
  RB_CLK.c1=d.c;RB_CLK.c2=d.d;clkEl('Lead').value=String(d.z);clkEl('Minutes').value=d.m;
  clkSwatches();clkRender();rbInClock(()=>rbHReset());
@@ -2404,52 +2414,57 @@ function clkRender(){
  warn.classList.toggle('hidden',!(over||!hasText));
  warn.textContent=!hasText?'Bitte einen Text eintragen, zum Beispiel {h}:{m}.':over?'Der Text ist in manchen Minuten '+c.max+' Pixel breit, die Tafel hat '+W+'.':'';
  const est=clkEst(d.m);
- clkEl('Info').textContent=d.m+' Bilder zu je 60 Sekunden, also '+d.m+' Minuten Laufzeit. Übertragung etwa '+est+' Sekunden, davor kommt eine Wartezeit von bis zu einer Minute, damit das erste Bild genau zur vollen Minute erscheint.'
-  +(c.min!==c.max&&d.g===1?' Die Breite schwankt zwischen '+c.min+' und '+c.max+' Pixeln; bei zentrierter Ausrichtung springt der Text deshalb leicht, links- oder rechtsbündig bleibt eine Kante fest.':'');
- {const eff=clkFmtOf(d);clkEl('FmtHint').textContent='Die Uhrzeit folgt diesem Gerät: '+(eff===12?'Dein Gerät zeigt 12 Stunden, die Tafel zeigt die Stunden genauso, ohne AM/PM.':'Dein Gerät zeigt 24 Stunden, die Tafel genauso.');}
+ clkEl('Info').textContent='Übertragung etwa '+est+'\u00a0s, Start zur vollen Minute. Bildschirm bis dahin anlassen. Nach '+d.m+' Minuten schaltet sich die Tafel aus.'+(c.min!==c.max&&d.g===1?' Zentriert springt der Text leicht.':'');
  clkBtns();
 }
-function clkPaintAlign(){const v=Number(clkEl('Align').value);document.querySelectorAll('[data-clk-align]').forEach(b=>{const a=Number(b.dataset.clkAlign)===v;b.classList.toggle('active',a);b.setAttribute('aria-pressed',String(a));});}
+function clkPaintAlign(){for(const [attr,id] of [['clkAlign','Align'],['clkFmt','Fmt']]){const v=clkEl(id).value;document.querySelectorAll(attr==='clkFmt'?'[data-clk-fmt]':'[data-clk-align]').forEach(b=>{const a=b.dataset[attr]===v;b.classList.toggle('active',a);b.setAttribute('aria-pressed',String(a));});}}
+document.querySelectorAll('[data-clk-fmt]').forEach(b=>b.onclick=()=>{clkEl('Fmt').value=b.dataset.clkFmt;clkPaintAlign();clkRender();});
 document.querySelectorAll('[data-clk-align]').forEach(b=>b.onclick=()=>{clkEl('Align').value=b.dataset.clkAlign;clkEl('Align').dispatchEvent(new Event('input'));clkPaintAlign();});
 function clkBtns(){
  const d=clkDesign(),bad=!(rbHasText(d.a)||rbHasText(d.b));
- clkEl('Send').disabled=RB_CLK.busy||bad||!fontReady;clkEl('Cancel').disabled=!RB_CLK.busy;
+ clkEl('Send').disabled=RB_CLK.busy||bad||!fontReady;clkEl('Cancel').disabled=!(RB_CLK.busy&&RB_CLK.waiting);
  const sel=clkEl('Designs').value;clkEl('LoadBtn').disabled=!sel;clkEl('Delete').disabled=!sel;
  clkEl('Save').disabled=!clkEl('Name').value.trim()||bad;
 }
-function clkWait(text,slot){rbClockWait=text?{text,slot:slot||(rbClockWait&&rbClockWait.slot)||0}:null;rbLockPaint();}
+function clkWait(text,slot){rbClockWait=text?{text,slot:slot||0}:null;rbLockPaint();}
 const clkSleep=ms=>new Promise(r=>setTimeout(r,ms));
+/* Nach „Uhr senden“ weich zum Bedienfeld, damit die Hinweis-Pille zu sehen ist; nur wenn sie nicht schon ganz sichtbar ist */
+function clkShowPill(){const p=document.querySelector('.rb-tx-pill span'),k=$('rbDock');if(!p||!k)return;const r=p.getBoundingClientRect();
+ if(r.top>=0&&r.bottom<=window.innerHeight)return;
+ k.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'end'});}
 async function clkRun(d,fromShortcut){
- if(RB_CLK.busy){RB_CLK.cancel=true;return;}
+ if(RB_CLK.busy){if(RB_CLK.waiting)RB_CLK.cancel=true;return;}
  if(!fontReady){notify('Die Schrift ist noch nicht geladen.');return;}
  RB_CLK.busy=true;RB_CLK.cancel=false;clkBtns();
- const n=d.m,est=clkEst(n),hint='',slot=fromShortcut&&d.id?(v42Shortcuts.findIndex(x=>x&&x.type===5&&x.id===d.id)+1):0;
+ const n=d.m,est=clkEst(n),slot=fromShortcut&&d.id?(v42Shortcuts.findIndex(x=>x&&x.type===5&&x.id===d.id)+1):0;
  try{
   for(let attempt=0;attempt<3;attempt++){
    const target=Math.ceil((Date.now()+(clkUpEst(n)+est+3)*1000)/60000)*60000,start=new Date(target);
    const c=clkCheck(d,start);if(c.max>W)throw Error('Der Text ist zu breit ('+c.max+' Pixel).');
    const frames=[];for(let i=0;i<n;i++)frames.push(clkRaster(clkPage(d,new Date(target+i*60000))));
    const payload=RbAnim.buildPayload(frames,RB_CLK_MS);
-   clkWait('Uhr wird vorbereitet …',slot);
+   RB_CLK.waiting=false;clkBtns();clkWait('Uhr wird vorbereitet …');   // Abbrechen (Knopf, rote Kachel) erst in der Wartezeit
+   if(!fromShortcut&&attempt===0)clkShowPill();
    await animUploadPayload(payload,{name:'Uhr',frames:n,ms:RB_CLK_MS,temp:true});
    const sendAt=target-est*1000;
+   RB_CLK.waiting=true;clkBtns();
    while(Date.now()<sendAt){
     if(RB_CLK.cancel){notify('Uhr abgebrochen.');return;}
     const s=Math.ceil((sendAt-Date.now())/1000);
-    clkWait('Übertragung mit Wartezeit\nStart in '+s+'\u00a0s · die Uhr zeigt ab\u00a0'+clkHM(start)+(slot?'\nZum Abbrechen die rote Kurzwahl antippen':''),slot);
+    clkWait('Übertragung mit Wartezeit\nStart in '+s+'\u00a0s · die Uhr zeigt ab\u00a0'+clkHM(start),slot);
     await clkSleep(Math.min(250,Math.max(20,sendAt-Date.now())));
    }
    if(RB_CLK.cancel){notify('Uhr abgebrochen.');return;}
    if(Date.now()>sendAt+3000&&attempt<2){continue;}   // zu spät (zum Beispiel Bildschirm war aus): mit der nächsten vollen Minute neu
    clkWait('');
-   const j=await api('/api/anim/send',{temp:'1'});rbClockMark(d.id);notify(j.message||'Uhr wird übertragen.');return;
+   const j=await api('/api/anim/send',{temp:'1',off:String(n*60)});rbClockMark(d.id,n);notify(j.message||'Uhr wird übertragen.');return;
   }
   notify('Uhr: Die Wartezeit wurde mehrfach verpasst. Bitte den Bildschirm anlassen und noch einmal senden.');
  }catch(e){notify('Uhr: '+e.message);}
- finally{RB_CLK.busy=false;clkWait('');clkBtns();}
+ finally{RB_CLK.busy=false;RB_CLK.waiting=false;clkWait('');clkBtns();}
 }
 async function clkRunDesignId(id){
- if(RB_CLK.busy){RB_CLK.cancel=true;return;}
+ if(RB_CLK.busy){if(RB_CLK.waiting)RB_CLK.cancel=true;return;}
  if(!RB_CLK.loaded)await clkLoad();
  const d=RB_CLK.designs.find(x=>x.id===id);
  if(!d){notify('Uhr: Das Design für diese Kurzwahl fehlt.');return;}
@@ -2501,7 +2516,8 @@ clkEl('Delete').onclick=async()=>{
  try{await clkStore(RB_CLK.designs.filter(x=>x.id!==id));clkListPaint();try{libShortcutsDraw();}catch(e){}notify('Design gelöscht.');}catch(e){notify('Uhr-Designs: '+e.message);}
 };
 RB_CLK.c1=7;RB_CLK.c2=7;
-setInterval(()=>{if(activeView==='clock'&&!document.hidden)clkRender();},15000);
+let clkMinShown=0;   // Vorschau wechselt zur vollen Minute
+setInterval(()=>{const m=Math.floor(Date.now()/60000);if(activeView==='clock'&&!document.hidden&&m!==clkMinShown){clkMinShown=m;clkRender();}},500);
 (function(){
  const run=async(pattern,n,fixedMs)=>{const data={pattern,mode:'keep'};const ms=fixedMs||$('rbAnimMs').value.trim();if(n)data.n=n;if(ms)data.ms=ms;
   try{const r=await api('/api/anim/test',data);notify(r.message||'Animationstest gestartet.');}catch(e){notify('Animationstest: '+e.message);}};
@@ -2906,7 +2922,7 @@ const RB43_LUCIDE={
 'move-right':'<path d="M18 8L22 12L18 16"/><path d="M2 12H22"/>',
 'eraser':'<path d="M21 21H8a2 2 0 0 1-1.42-.587l-3.994-3.999a2 2 0 0 1 0-2.828l10-10a2 2 0 0 1 2.829 0l5.999 6a2 2 0 0 1 0 2.828L12.834 21"/><path d="m5.082 11.09 8.828 8.828"/>',
 'folder-open':'<path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/>',
-'hourglass':'<path d="M5 22h14"/><path d="M5 2h14"/><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"/><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"/>',
+'list-clock':'<path d="M17 13.5v1.7l1 .625"/><path d="M3 12h5.341"/><path d="M3 19h5.462"/><path d="M3 5h18"/><circle cx="17" cy="15" r="5"/>',
 'folder-plus':'<path d="M12 10v6"/><path d="M9 13h6"/><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/>',
 'clipboard-copy':'<rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/><path d="M16 4h2a2 2 0 0 1 2 2v4"/><path d="M21 14H11"/><path d="m15 10-4 4 4 4"/>',
 'database-backup':'<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 12a9 3 0 0 0 5 2.69"/><path d="M21 9.3V5"/><path d="M3 5v14a9 3 0 0 0 6.47 2.88"/><path d="M12 12v4h4"/><path d="M13 20a5 5 0 0 0 9-3 4.5 4.5 0 0 0-4.5-4.5c-1.33 0-2.54.54-3.41 1.41L12 16"/>',
@@ -3598,11 +3614,11 @@ async function rbzApplyFlow(){
 })();
 
 async function init(){try{rb43StaticIcons();parseAssets();buildSymbolPicker();try{const draft=localStorage.getItem('rb03-scroll-draft');if(draft!==null)$('scrollText').value=draft;try{$('scrollLine2').value=localStorage.getItem('rb032-scroll-line2')||'';}catch(e){}rbRestoreDraft();rbWireFields();rbGrowAll();rbHReset();}catch(e){}await rbFontInit();await refreshPages();try{if(localStorage.getItem('rb03-tab')==='pages')setTab('pages');}catch(e){}$('scrollText').dispatchEvent(new Event('input'));restartPreview();}catch(e){notify('Fehler beim Start: '+e.message);}finally{document.documentElement.classList.remove('rb-booting');}poll();setTimeout(rbLoadLists,150);requestAnimationFrame(tick);}
-(function rbPreviewCompact(){
-  const pv=document.querySelector('#view-editor .preview-sticky');if(!pv)return;let compact=false;
+for(const [sel,view] of [['#view-editor .preview-sticky','editor'],['#view-clock .clk-sticky','clock']])(function rbPreviewCompact(){
+  const pv=document.querySelector(sel);if(!pv)return;let compact=false;
   function tick(){
     const y=window.scrollY||document.documentElement.scrollTop||0;
-    if(typeof activeView!=='undefined'&&activeView!=='editor'){if(compact){compact=false;pv.classList.remove('rb-compact');}return;}
+    if(typeof activeView!=='undefined'&&activeView!==view){if(compact){compact=false;pv.classList.remove('rb-compact');}return;}
     // Nur wenn die Seite danach noch genug zum Scrollen hat (sonst koennte das Schrumpfen selbst das Scrollen aufheben).
     if(!compact&&y>60&&document.documentElement.scrollHeight-window.innerHeight>260){compact=true;pv.classList.add('rb-compact');}
     else if(compact&&y<8){compact=false;pv.classList.remove('rb-compact');}

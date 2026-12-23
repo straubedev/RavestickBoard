@@ -12,7 +12,7 @@ SHOTS = Path(sys.argv[1]) if len(sys.argv) > 1 else None
 html = (ROOT / 'web/index.html').read_text(encoding='utf8')
 src = (ROOT / 'tests/test_browser_0804.py').read_text(encoding='utf8')
 # Schrift und Basis-Mock aus dem Haupt-Browsertest uebernehmen (dort ebenfalls aus dem Sketch gelesen)
-ino = next((ROOT / 'firmware').glob('RavestickBoard_v0_8_5_2/*.ino')).read_text(encoding='utf8')
+ino = next((ROOT / 'firmware').glob('RavestickBoard_v0_8_5_3/*.ino')).read_text(encoding='utf8')
 blk = ino[ino.index('static const Glyph FONT[] = {'):]; blk = blk[:blk.index('};')]
 font = {}
 for m in re.finditer(r"\{\s*(?:'(\\?.)'|(0x[0-9A-Fa-f]+|\d+))\s*,\s*\{([^}]*)\}\s*\}", blk):

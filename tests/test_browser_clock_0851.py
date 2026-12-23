@@ -59,23 +59,17 @@ with sync_playwright() as pw:
     check(all(x == 1 for x in pill['lines']), f'Pille: jede Zeile bricht nicht weiter um {pill["lines"]}')
     if SHOTS: page.screenshot(path=str(SHOTS / 'pille_iPhone.png'))
     page.evaluate("clkWait('')"); page.wait_for_timeout(500)
-    page.evaluate("clkWait('Übertragung mit Wartezeit\\nStart in 12\\u00a0s · die Uhr zeigt ab\\u00a008:19\\nzum Abbrechen die Kurzwahl erneut antippen')"); page.wait_for_timeout(500)
-    pill = page.evaluate("""()=>{const s=document.querySelector('.rb-tx-pill>span'),d=document.getElementById('rbDock').getBoundingClientRect(),b=s.getBoundingClientRect();return {inside:b.top>=d.top-1&&b.bottom<=d.bottom+1,h:Math.round(b.height),dh:Math.round(d.height)}}""")
-    check(pill['inside'], f'Pille mit Kurzwahl-Hinweis (drei Zeilen) passt ins Bedienfeld {pill}')
     page.evaluate("clkWait('')")
     ctx.close()
 
     # ---------------------------------------------------------------- Zeitformat, Stile, Symbole, Dialog
     ctx, page, errs = boot(browser, 390, 844, touch=True); page.evaluate(MOCK)
     page.evaluate("navigate('clock')"); page.wait_for_timeout(300)
-    check(page.query_selector('#clkFmt') is None and page.query_selector('#clkHolders [data-ph="{ap}"]') is None, 'kein Zeitformat-Dropdown und kein {ap}-Knopf mehr')
+    check(page.query_selector('#clkHolders [data-ph="{ap}"]') is None, 'kein {ap}-Knopf mehr')
     for h12, want in [(True, 12), (False, 24)]:
         page.evaluate(f"""()=>{{const o=Intl.DateTimeFormat.prototype.resolvedOptions;if(!window.__ro)window.__ro=o;Intl.DateTimeFormat.prototype.resolvedOptions=function(){{const r=window.__ro.call(this);r.hour12={str(h12).lower()};return r;}};}}""")
-        page.evaluate("clkRender()")
-        r = page.evaluate("""()=>{const d=clkDesign(),t=new Date(2026,11,21,13,5,0);return {eff:clkFmtOf(d),f:d.f,s:clkSubst('{h}:{m} {ap}',t,d),hint:clkEl('FmtHint').textContent}}""")
-        want_s = '01:05 PM' if want == 12 else '13:05'
-        check(r['f'] == 0 and r['eff'] == want and r['s'] == want_s, f'Wie dieses Geraet ({want} h): {r}')
-        check('Dein Gerät zeigt ' + str(want) in r['hint'], f'Hinweis nennt das Geraeteformat: {r["hint"]}')
+        r = page.evaluate("""()=>{const d=Object.assign(clkDesign(),{f:0}),t=new Date(2026,11,21,13,5,0);return {eff:clkFmtOf(d),s:clkSubst('{h}:{m} {ap}',t,d)}}""")
+        check(r['eff'] == want and r['s'] == ('01:05 PM' if want == 12 else '13:05'), f'altes Design ohne festes Format folgt der Region ({want} h): {r}')
     r = page.evaluate("clkSubst('{h}:{m} {ap}',new Date(2026,11,21,13,5,0),Object.assign(clkDesign(),{f:24}))")
     check(r == '13:05', f'altes Design mit festem 24-Stunden-Format laeuft weiter: {r}')
     r = page.evaluate("clkSubst('{h}:{m}',new Date(2026,11,21,16,33,0),Object.assign(clkDesign(),{f:12}))")

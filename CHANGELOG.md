@@ -2,6 +2,20 @@
 
 # RavestickBoard · Versionsgeschichte / Changelog
 
+## v0.8.5.3-dev – Uhr geht am Ende aus, Uhr-Seite aufgeräumt, Diagnose im Rahmen (23.12.2026)
+
+- **Anlass:** Hardwaretest 0.8.5.2 (Excel und acht Screenshots vom 23.12.2026) und Entscheidungen vom selben Abend.
+- **Firmware: Tafel aus am Ende der Uhr.** Nach dem letzten Bild fing die Tafel wieder beim ersten an und zeigte falsche Zeiten. Die Oberfläche schickt jetzt die Laufzeit mit (`/api/anim/send`, `off` in Sekunden, 60 bis 4740). Der ESP32 misst sie ab dem letzten Datenpaket und sendet 5 Sekunden vor Ende den vorhandenen Aus-Befehl; bei Fehlschlag bis zu zwölf Versuche im Abstand von 10 Sekunden. Sobald Daten eines anderen Inhalts beginnen, ist die Vormerkung gelöscht, ebenso beim Tafelwechsel. Helligkeit und normale Animationen sind nicht betroffen.
+- **Firmware: Ein/Aus-Anzeige.** Neuer Inhalt schaltet die Tafel von selbst ein; „Letzter Befehl“ blieb trotzdem auf „Aus“. Jetzt steht dort danach „Ein“.
+- **Uhr-Vorschau:** eigene angeheftete Box, schrumpft beim Scrollen wie im Texteditor, nichts scheint mehr über ihr durch; wechselt zur vollen Minute (vorher bis zu 15 Sekunden später).
+- **Zeitformat:** Umschalter „24 h“ / „12 h“ im Stil der Ausrichtung, wird mit dem Design gespeichert. Die Erkennung „wie dieses Gerät“ aus 0.8.5.1/0.8.5.2 ging am iPhone nicht: Safari richtet sich nach der Region, nicht nach dem Schalter „24-Stunden-Uhr“ (WebKit-Fehler 240047). Neue Designs beginnen mit dem Format der Region; Designs aus 0.8.5.1/0.8.5.2 folgen ihr, bis sie neu gespeichert werden.
+- **Bedienung:** „Stunde“ und „Minute“ mit Lucide `list-clock` und ohne Klammern, kürzere Texte, „Design speichern“ gelb, nach „Uhr senden“ gleitet die Seite zur Hinweis-Pille (nur wenn sie nicht zu sehen ist), Pille ohne Hinweis zum Abbrechen.
+- **Diagnose:** Das Log-Feld ragte aus dem Rahmen (Fehler aus 0.8.5.2, geerbte Höhenbegrenzung); behoben.
+- **Abbrechen erst in der Wartezeit:** Während „Uhr wird vorbereitet“ ist die Kachel gesperrt wie alle anderen; rot mit Kreuz wird sie, wenn die Wartezeit läuft. Der Knopf „Abbrechen“ auf der Uhr-Seite verhält sich genauso.
+- **Markierung der Uhr-Kachel** endet mit der Laufzeit.
+- **Grenzen:** Von Hand aus- und wieder eingeschaltet, beginnt der Block bei seiner ersten Zeit. Nach einem Neustart des ESP32 ist das Ausschalten vergessen, die Uhr läuft dann mit falscher Zeit weiter.
+- **Geprüft (am Rechner):** alle bisherigen Tests; neu `tests/test_browser_clock_0853.py` und `tests/host_clockoff_0853.py` (Ausschalt-Logik mit dem echten Sketch-Code). Nicht geprüft: Compile, Tafel, iPhone/Safari.
+
 ## v0.8.5.2-dev – Uhr-Seite in der Designsprache, Uhrzeit vom Gerät, Kurzwahl-Kachel in der Wartezeit (21.12.2026)
 
 - **Anlass:** Hardwaretest 0.8.5.1 (Compile 1.639.219 Byte, 78 %; globale Variablen 79.496 Byte) und Rückmeldungen vom 21.12.2026. Die Firmware ist gegenüber 0.8.5.1 unverändert (nur Versionszeile und neue Oberfläche `RavestickBoard_WebUI.h`).

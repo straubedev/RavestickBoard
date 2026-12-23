@@ -19,6 +19,7 @@ static void rbOnClear() {}   // 0.6.1.9: stehen im Sketch hinter rbPhase, ausser
 static uint8_t rbOnKindT = 0; static uint32_t rbOnIdT = 0;   // 0.6.1.11: Markierung im Test sichtbar (F-004)
 static void rbOnClearIf(uint8_t k, uint32_t i) { if (rbOnKindT == k && rbOnIdT == i) { rbOnKindT = 0; rbOnIdT = 0; } }
 static void rbOnPending(uint8_t, uint32_t) {}
+static void rbClkRequest(long){}
 struct Preferences {
   bool begin(const char *, bool = false) { return false; }
   void end() {}

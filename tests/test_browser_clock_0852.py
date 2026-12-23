@@ -32,7 +32,7 @@ with sync_playwright() as pw:
     browser = pw.chromium.launch(headless=True, args=['--no-sandbox', '--disable-dev-shm-usage'], **({'executable_path': CHROME} if CHROME else {}))
     ctx, page, errs = boot(browser, 390, 844, touch=True); page.evaluate(MOCK)
     page.evaluate("navigate('clock')"); page.wait_for_timeout(400)
-    r = page.evaluate("""()=>{const h=document.querySelector('#view-clock h2');return {inPanel:!!h.closest('.panel'),first:document.querySelector('#clkPanel').firstElementChild===h}}""")
+    r = page.evaluate("""()=>{const h=document.querySelector('#view-clock h2');return {inPanel:!!h.closest('.panel'),first:h.nextElementSibling.id==='clkCanvas'}}""")
     check(r['inPanel'] and r['first'], f'Ueberschrift „Uhrzeit“ steht im Kasten: {r}')
     r = page.evaluate("()=>{const e=document.querySelector('.clk-sticky');return {pos:getComputedStyle(e).position}}")
     check(r['pos'] == 'sticky', f'Vorschau ist angeheftet: {r}')
