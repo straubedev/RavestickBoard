@@ -11,7 +11,7 @@ ROOT=Path(__file__).resolve().parents[1]
 SHOTS=Path(sys.argv[1]) if len(sys.argv)>1 else None
 html=(ROOT/'web/index.html').read_text(encoding='utf8')
 open_html=html
-ino=next((ROOT/'firmware').glob('RavestickBoard_v0_9_0/*.ino')).read_text(encoding='utf8')
+ino=next((ROOT/'firmware').glob('RavestickBoard_v0_9_0_1/*.ino')).read_text(encoding='utf8')
 blk=ino[ino.index('static const Glyph FONT[] = {'):]; blk=blk[:blk.index('};')]
 font={}
 for m in re.finditer(r"\{\s*(?:'(\\?.)'|(0x[0-9A-Fa-f]+|\d+))\s*,\s*\{([^}]*)\}\s*\}",blk):
@@ -277,7 +277,7 @@ with sync_playwright() as pw:
     assert page.locator('.v42-dialog:not(.hidden)').count()==0
     # Toast liegt bei offenem Fenster über der Fußleiste
     page.fill('#scrollText','Hi'); open_win(page); page.evaluate("notify('Test-Meldung')")
-    tb=page.locator('#status').bounding_box(); fb=page.locator('.rbz-foot').bounding_box(); assert tb['y']+tb['height']<=fb['y']+2,(tb,fb)
+    tb=page.locator('#status').bounding_box(); fb=page.locator('.rbz-foot:not(.fe-foot)').bounding_box(); assert tb['y']+tb['height']<=fb['y']+2,(tb,fb)
     close_win(page)
     # 16) Eingabefeld (nur Lauftext): wächst mit, Enter schließt statt umzubrechen, Griff zieht größer
     page.fill('#scrollText',''); page.evaluate("rbGrowAll()")

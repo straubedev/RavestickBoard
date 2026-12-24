@@ -130,7 +130,7 @@ Menü → Diagnose, Export als Textdatei: Ereignisprotokoll (Aufträge, Bluetoot
 ## Eigene Schriften
 
 - **Importieren:** Einstellungen → Eigene Schriften → „Schrift importieren“, BDF-Datei wählen, Namen und Vorauswahl festlegen, speichern. Höchstens 16 Pixel hoch, zehn Schriften, je 255 Zeichen.
-- **Übersicht:** Rot umrandet wird auf der Tafel abgeschnitten, gelb gestrichelt fehlt. „Nur auffällige zeigen“ blendet den Rest aus.
+- **Übersicht:** Rot umrandet wird auf der Tafel abgeschnitten, gelb gestrichelt fehlt. „Probleme anzeigen“ blendet den Rest aus.
 - **Bearbeiten:** Zeichen antippen, mit Stift und Radierer ändern, verschieben, Breite anpassen. Die BDF-Datei bleibt unverändert.
 - **Zeichen hinzufügen:** Eintippen oder einfügen; steht es in der Datei, wird es übernommen, sonst zeichnest du es selbst.
 - **Eingebaute Schriften erweitern:** fehlende Zeichen für Original Normal, Original Fett sowie Engschrift und Mini zeichnen.

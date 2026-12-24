@@ -4,14 +4,14 @@
 <p align="center"><strong>Offline-Webcontroller für die 64 × 16-Pixel-LED-Tafel CoolLEDX / CoolLED1248 mit ESP32-C3.</strong><br>
 Entstanden aus einer Festival-Banane und dem Wunsch, mehr aus der ursprünglichen CoolLED1248-App herauszuholen.</p>
 <p align="center">
-<img alt="Version" src="https://img.shields.io/badge/version-v0.9.0--dev-7056d8">
+<img alt="Version" src="https://img.shields.io/badge/version-v0.9.0.1--dev-7056d8">
 <img alt="Hardware" src="https://img.shields.io/badge/hardware-ESP32--C3-007c91">
 <img alt="Status" src="https://img.shields.io/badge/status-dev%20hardware%20test%20pending-f3b653">
 <img alt="Lizenz" src="https://img.shields.io/badge/license-MIT-brightgreen">
 <img alt="Mission" src="https://img.shields.io/badge/mission-hugs%20and%20love-ff69b4">
 </p>
 
-> **Aktueller Entwicklungskandidat: v0.9.0-dev (24.12.2026).** Kompiliert, noch nicht auf der Hardware getestet. Letzte getestete Version: **v0.8.5.3-dev**.
+> **Aktueller Entwicklungskandidat: v0.9.0.1-dev (24.12.2026).** Kompiliert, noch nicht auf der Hardware getestet. Letzte getestete Version: **v0.8.5.3-dev**.
 
 ## Was ist RavestickBoard?
 
@@ -33,12 +33,13 @@ Dafür braucht es keine App, kein Internet und keine veränderte Tafel. Die Hers
 
 Ausführlich: [docs/FUNKTIONEN.md](docs/FUNKTIONEN.md)
 
-## Aktuell: v0.9.0-dev
+## Aktuell: v0.9.0.1-dev
 
 - Eigene Schriften im Format BDF importieren, bis zu zehn Stück
 - Zeichen ansehen, ändern und ergänzen, auch in den eingebauten Schriften
 - Schriften sind im Backup enthalten
 - Weiche Kante beim Scrollen, Hochformat-Hinweis am Handy
+- 0.9.0.1 korrigiert Anordnung, Farben und lange Namen im Schriftbereich und die Kurzwahl-Quellen
 
 **Bekannte Grenzen**
 
@@ -51,7 +52,7 @@ Ausführlich: [docs/FUNKTIONEN.md](docs/FUNKTIONEN.md)
 **Du brauchst:** ESP32-C3 Super Mini, Arduino IDE, das Boardpaket **esp32** von Espressif (**3.3.12**) und die Bibliothek **NimBLE-Arduino** von h2zero (**2.x**).
 
 1. **Backup:** In der laufenden Version ein JSON-Backup erstellen.
-2. **Öffnen:** `firmware/RavestickBoard_v0_9_0/RavestickBoard_v0_9_0.ino`. Alle zehn Dateien bleiben im selben Ordner.
+2. **Öffnen:** `firmware/RavestickBoard_v0_9_0_1/RavestickBoard_v0_9_0_1.ino`. Alle zehn Dateien bleiben im selben Ordner.
 3. **Einstellen:** Board **ESP32C3 Dev Module**, **USB CDC On Boot: Enabled**, Partition **No OTA (2MB APP/2MB SPIFFS)**, **Erase All Flash: Disabled**.
 4. **Flashen**, dann mit dem WLAN `RavestickBoard` verbinden und `http://192.168.4.1` öffnen.
 5. **Passwort ändern:** Das Standardpasswort steht im Sketch und ist öffentlich. Ändern unter **Einstellungen → WLAN-Passwort**. Vergessen? BOOT-Taste im Betrieb 5 Sekunden halten.
@@ -64,7 +65,8 @@ Neueste oben. Alle Einzelversionen: [VERSIONSGESCHICHTE.md](VERSIONSGESCHICHTE.m
 
 | Version | Datum (2026) | Neu | Hardwaretest |
 |---|---|---|---|
-| **0.9.0** | 24.12. | Eigene Schriften (BDF), Zeichen-Editor | offen |
+| **0.9.0.1** | 24.12. | Korrekturen der Oberfläche nach einem Design-Review | offen |
+| **0.9.0** | 24.12. | Eigene Schriften (BDF), Zeichen-Editor | nicht getestet, ersetzt durch 0.9.0.1 |
 | **0.8.5.3** | 23.12. | Tafel geht am Ende der Uhr aus, 24 h / 12 h | bestanden, Rückfallversion |
 | **0.8.5** bis **0.8.5.2** | 20. bis 21.12. | Uhrzeit mit Designs und Kurzwahl | bestanden (0.8.5.2) |
 | **0.8.4** bis **0.8.4.1** | 02. bis 20.12. | Bedienung am Handy, neue Zeichen, Text im Frame-Editor | bestanden |
@@ -82,8 +84,8 @@ Neueste oben. Alle Einzelversionen: [VERSIONSGESCHICHTE.md](VERSIONSGESCHICHTE.m
 |---|---|
 | Funktionen | [FUNKTIONEN](docs/FUNKTIONEN.md) · [KURZBEFEHLE](docs/KURZBEFEHLE.md) |
 | Technik | [TECHNIK](docs/TECHNIK.md) · [DIAGNOSE](docs/DIAGNOSE.md) · [ENTSCHEIDUNGEN](docs/ENTSCHEIDUNGEN.md) |
-| Planung | [ROADMAP](docs/ROADMAP.md) · [THEMENSPEICHER](docs/THEMENSPEICHER.md) |
-| Prüfen | [Testplan 0.9.0](docs/TESTPLAN_v0.9.0.md) · [Tests](tests/README.md) · [Hinweise für Audits](docs/AUDIT_HINWEISE.md) |
+| Planung | [ROADMAP](docs/ROADMAP.md) · [UI-FEINSCHLIFF](docs/UI_FEINSCHLIFF.md) · [THEMENSPEICHER](docs/THEMENSPEICHER.md) |
+| Prüfen | [Testplan 0.9.0.1](docs/TESTPLAN_v0.9.0.1.md) · [Tests](tests/README.md) · [Hinweise für Audits](docs/AUDIT_HINWEISE.md) |
 | Rechtliches | [QUELLEN UND LIZENZEN](docs/QUELLEN_UND_LIZENZEN.md) · [THIRD_PARTY_NOTICES](THIRD_PARTY_NOTICES.md) |
 
 ## Mitmachen

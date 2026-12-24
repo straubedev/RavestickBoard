@@ -1,6 +1,6 @@
 # Offline-Tests
 
-**Aktuell: v0.9.0-dev** (Abschnitt „v0.6.0.0-dev bis v0.9.0-dev“ unten). **Die Tests älterer Versionen sind nicht mehr im Repo (sie liegen in der Git-Geschichte); die Abschnitte unten nennen sie nur als Geschichte.** Hauptprüfung: `python tests/test_build_0804.py` (`RB_SKIP_DOCS=1` überspringt die Doku-Prüfung). Browsertests: `python tests/test_browser_<name>_0804.py` (Playwright mit Chromium); Hosttests: `python tests/host_<name>_0804.py` (g++). `decl_order.py` und `arduino_prototypes.py` erwarten den Pfad der `.ino` als Argument.
+**Aktuell: v0.9.0.1-dev** (Abschnitt „v0.6.0.0-dev bis v0.9.0.1-dev“ unten). **Die Tests älterer Versionen sind nicht mehr im Repo (sie liegen in der Git-Geschichte); die Abschnitte unten nennen sie nur als Geschichte.** Hauptprüfung: `python tests/test_build_0804.py` (`RB_SKIP_DOCS=1` überspringt die Doku-Prüfung). Browsertests: `python tests/test_browser_<name>_0804.py` (Playwright mit Chromium); Hosttests: `python tests/host_<name>_0804.py` (g++). `decl_order.py` und `arduino_prototypes.py` erwarten den Pfad der `.ino` als Argument.
 
 - `python tests/test_build_4253.py`: prüft Version, Schema-Konstanten, gzip/ETag, JavaScript/C++-Syntax und JSON-Chunks. Enthält Regressionen auf die sieben `<span>`-Menülabels, bereits gerenderte Kurzwahl-SVGs und den initialen Home-Zustand.
 - `python tests/browser_hotfix_smoke.py`: prüft mit einem headless Chromium und simulierten lokalen APIs die sichtbare Startansicht, den Ladezustand, das Hauptmenü und den Wechsel Home ↔ Texteditor.
@@ -23,9 +23,11 @@ Der Browser-Test erfordert Playwright und Chromium; Arduino-Boardpaket und reale
 
 `python tests/test_0431.py` prüft die JavaScript-Syntax, HTML/gzip-/ETag-Konsistenz, die korrigierte Versionskennung, den entkoppelten Diagnose-TXT-Download und die interaktive Darstellung in drei Chromium-Mobilgrößen. Der Stream-Puffer wurde außerdem separat mit einem Host-C++-Test kompiliert. Dies ersetzt **keinen Arduino-Gesamtcompile** und keinen Heap-/BLE-Test auf dem ESP32.
 
-## v0.6.0.0-dev bis v0.9.0-dev (3.11.2026 bis 24.12.2026)
+## v0.6.0.0-dev bis v0.9.0.1-dev (3.11.2026 bis 24.12.2026)
 
-- **Neu in 0.9.0:** Ordner `firmware/RavestickBoard_v0_9_0`; `test_browser_fonts_0900.py` importiert erzeugte BDF-Schriften über die Oberfläche, bearbeitet Zeichen, ergänzt eingebaute Schriften, sichert und stellt wieder her und vergleicht die Vorschau Pixel für Pixel mit dem Firmware-Code. Weitere Dateien: `RB_BDF=<Pfad>:<Pfad>`. Die Host-Attrappe (`tests/host/stubs.h`, `drv.h`) liest Schriften aus dem Ordner in `RB_FONTS`.
+- **Neu in 0.9.0.1:** Ordner `firmware/RavestickBoard_v0_9_0_1`; `test_browser_fonts_0900.py` misst zusätzlich bei vier Breiten Reihenfolge und Filter der Zeichenübersicht, Zeichenfeld, Fußleiste, lange Schriftnamen, Löschfarbe und das Raster der Kurzwahl-Quellen.
+
+- **Neu in 0.9.0:** Schriften; `test_browser_fonts_0900.py` importiert erzeugte BDF-Schriften über die Oberfläche, bearbeitet Zeichen, ergänzt eingebaute Schriften, sichert und stellt wieder her und vergleicht die Vorschau Pixel für Pixel mit dem Firmware-Code. Weitere Dateien: `RB_BDF=<Pfad>:<Pfad>`. Die Host-Attrappe (`tests/host/stubs.h`, `drv.h`) liest Schriften aus dem Ordner in `RB_FONTS`.
 - **Neu in 0.8.5.3:** Ordner `firmware/RavestickBoard_v0_8_5_3`; `host_clockoff_0853.py` prüft das Ausschalten am Ende der Uhr mit dem echten Sketch-Code (Zeitpunkt, Abbruch durch neuen Inhalt, Vorrang, Wiederholung, `millis()`-Überlauf); `test_browser_clock_0853.py` prüft Vorschau-Box (schrumpft, nichts scheint durch), Umschalter, Texte, Scrollen zur Pille, `off` in Sekunden, Ende der Markierung und das Diagnose-Log im Rahmen. Angepasst: 085, 0851, 0852 (Zeitformat, Überschrift).
 - **Neu in 0.8.5.2:** Ordner `firmware/RavestickBoard_v0_8_5_2`; `test_browser_clock_0852.py` prüft Überschrift im Kasten, angeheftete Vorschau, Ausrichtungsknöpfe, Icons, Mint, Zeitformat vom Gerät, Kurzwahl-Kachel (rot, bedienbar, Markierung „auf der Tafel“), Diagnose und Animationstest.
 - **Neu in 0.8.5.1:** Ordner `firmware/RavestickBoard_v0_8_5_1`; `test_browser_clock_0851.py` prüft die Uhr-Seite (Bedienfeld unter dem Formular auf drei Bildschirmgrößen, Pille, Zeitformat „Wie dieses Gerät“, Zeichen gestalten mit Platzhaltern als Einheit, Symbole, Zeilenfarben, Speichern/Laden).

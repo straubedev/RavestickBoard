@@ -2,6 +2,17 @@
 
 # RavestickBoard · Versionsgeschichte / Changelog
 
+## v0.9.0.1-dev – Korrekturen der Oberfläche nach dem Design-Review (24.12.2026)
+
+- **Anlass:** unabhängiges Review des Quelltexts von 0.9.0 (35 Punkte), im Browser nachgemessen. Umgesetzt sind nur die bestätigten Fehler; der Rest steht in `docs/UI_FEINSCHLIFF.md`. 0.9.0 wurde nicht geflasht.
+- **Schriftenliste:** Löschen ist rot wie überall; lange Namen brechen um, statt abgeschnitten zu werden.
+- **Zeichenübersicht:** „Zeichen hinzufügen“, Anzahl und Legende stehen vor dem Raster. Der Filter heißt „Probleme anzeigen“ mit Anzahl und fehlt, wenn es keine gibt.
+- **Zeichen-Editor:** Das Zeichenfeld ragt bei breiten Zeichen nicht mehr über seine Box (bei 390 Pixel Breite waren es 9 Pixel). Fußleiste mit Trennlinie wie in „Zeichen gestalten“.
+- **Kurzwahl belegen:** fünf gleich große Quellen, am Handy drei oben und zwei mittig darunter, auf breiten Bildschirmen nebeneinander. „Programme“ und „Animationen“ passen auch bei 320 Pixel in den Knopf.
+- **Einstellungen:** Der Hinweis zum Import steht im Abschnitt zur Datensicherung.
+- **Firmware:** unverändert bis auf Versionsnummer und eingebettete Oberfläche.
+- **Geprüft (am Rechner):** Compile (1.673.035 Byte, 79 %; globale Variablen 79.768 Byte); alle Tests, die Punkte oben bei 320, 375, 390 und 1280 Pixel Breite. Nicht geprüft: Tafel, iPhone/Safari.
+
 ## v0.9.0-dev – Eigene Schriften (BDF), Zeichen-Editor, weiche Scrollkante (24.12.2026)
 
 - **Anlass:** Schriftimport aus der Roadmap, besprochen am 23.12.2026. 0.8.5.3 ist getestet und Rückfallversion.

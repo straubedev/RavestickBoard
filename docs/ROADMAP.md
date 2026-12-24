@@ -1,4 +1,4 @@
-> Stand v0.9.0-dev (24.12.2026): **0.8.5.3 ist am 23.12.2026 getestet (Rückfallversion). 0.9.0 (eigene Schriften, Zeichen-Editor) ist gebaut, kompiliert und am Rechner geprüft, der Hardwaretest steht aus.** **Danach bis 1.0.0: Deutsch/Englisch (Oberfläche und Repo), Feinschliff, 1.0.0.** Die Uhr bleibt bei einem Block je Start; „Weg B“ wird nicht gebaut (entschieden 23.12.2026). Frühere Stände: [CHANGELOG](../CHANGELOG.md).
+> Stand v0.9.0.1-dev (24.12.2026): **0.8.5.3 ist getestet (Rückfallversion). 0.9.0.1 (eigene Schriften, Korrekturen nach dem Design-Review) ist gebaut, kompiliert und am Rechner geprüft, der Hardwaretest steht aus.** **Danach bis 1.0.0: Texte und Einstellungen aufräumen, Deutsch/Englisch, UI-Feinschliff mit CSS-Konsolidierung, 1.0.0.** Einzelheiten: [UI_FEINSCHLIFF](UI_FEINSCHLIFF.md). Die Uhr bleibt bei einem Block je Start; „Weg B“ wird nicht gebaut (entschieden 23.12.2026). Frühere Stände: [CHANGELOG](../CHANGELOG.md).
 
 > Stand v0.6.1.11-dev (17.11.2026): 0.6.1.10 ist kompiliert und am 16.11.2026 auf der Hardware getestet (keine ungeplanten Fehler; NimBLE-Arduino 2.5.2; Bluetooth-Start rund 9 KB sparsamer; System-Minimum mit zwei Geräten bis 2.012 Byte). **0.6.1.11 ist gebaut und am Rechner geprüft, Compile und Hardware stehen aus:** Stabilität (gebündelte Antworten, Seitenband nur bei Bedarf, Heap-Schutz mit Blockprüfung, keine doppelten Listenabrufe), Korrekturen aus zwei Code-Reviews, Animationen im JSON-Backup, WLAN-Passwort änderbar (BOOT-Taste zum Zurücksetzen), Play-Taste, Reste aus 0.6.1.9, Freigabe-Schalter `RB_RELEASE`. **Als Nächstes:** Hardwaretest nach dem Zwei-Szenarien-Kriterium (unten, Produktfragen); danach ein Build mit der Vereinheitlichung der Oberfläche (Farb- und Schrift-Tokens, Eingaberand `#66748a`, beide Grüntöne `#3ddc97`, kein Zoom, keine 44-px-Flächen; Entscheidungen von Felix vom 16.11.2026) plus Anpassungen aus dem Test. 0.6.1.10 bleibt die Rückfallversion.
 
@@ -125,8 +125,10 @@ Entschieden (Absprache vom 3.11.2026): Animationen sind GIFs und „gezeichnete�
 | **0.8.4** (**gebaut 02.12.2026; kompiliert; Hardwaretest 20.12.2026**) | Handy-Bedienung (Schwenk, Symbolfenster, Zoom), Zeichensatz ($ ç Ç Ş ş Ğ ğ İ ı, Apostroph, kleines k), Ambiente Basis-/Mischfarben, Pille bei UX-Tafeln, Textwerkzeug im Editor, Host-/Origin-Prüfung; F-009/F-010 neu bewertet; die übrigen Audit-Punkte (RB-006, RB-008, RB-012, RB-018 bis RB-020) und die 40er-Grenze bleiben offen | Hardwaretest 0.8.3 |
 | **0.8.4.1** (**gebaut 20.12.2026; kompiliert; Hardwaretest 20.12.2026; Rückfallversion**) | Korrekturen aus dem Hardwaretest 0.8.4 und der Zeichentabelle: Zeichensatz, Textfenster, Knopffarben, Ambiente-Hinweis, iPhone-Fingerbewegung, Text der 403-Antwort | Hardwaretest 0.8.4 |
 | **0.8.5 bis 0.8.5.3** (**0.8.5.3 getestet 23.12.2026, Rückfallversion**) | Uhr-Animation: Platzhalter, 12/24 Stunden, Designs, Kurzwahl, Start zur vollen Minute; 60 s je Bild mit Vortest | 0.8.4.1 |
-| **0.9.0** (**gebaut 24.12.2026; kompiliert; Hardware offen**) | Eigene Schriften: BDF-Import, Zeichen-Editor, Zusatzzeichen, Backup Format 4; weiche Scrollkante, Hochformat-Hinweis | 0.8.5.3 |
-| **0.9.x** | Deutsch/Englisch in Oberfläche und Repo | 0.9.0 |
+| **0.9.0 bis 0.9.0.1** (**gebaut 24.12.2026; kompiliert; Hardware offen**) | Eigene Schriften: BDF-Import, Zeichen-Editor, Zusatzzeichen, Backup Format 4; weiche Scrollkante, Hochformat-Hinweis | 0.8.5.3 |
+| **0.9.1** | Texte und Einstellungen aufräumen, „Frame“ einheitlich (Paket 2 in [UI_FEINSCHLIFF](UI_FEINSCHLIFF.md)) | bestandener Hardwaretest 0.9.0.1 |
+| **0.9.2** | Deutsch/Englisch in Oberfläche und Repo | 0.9.1 |
+| **0.9.3** | UI-Feinschliff: CSS konsolidieren ohne sichtbare Änderung (Paket 3), Fehler, Doku-Check, Gesamttest | 0.9.2 |
 | **0.6.2.0** (wird 0.8.0) | Zeichen-Editor: Stift, Frames, Füllen, Linie, Rechteck, Pipette, Rückgängig; Eingabe per Zeigerereignisse (iPad mit Apple Pencil), eigenes Zoomen/Verschieben, Bildstreifen der Frames | 0.6.1.0 |
 | **0.6.3.0** | Komfort: Auswahl verschieben, Spiegeln, Zwiebelschicht (Vorbild-Frame), lokale Ablage im Browser | 0.6.2.0 |
 
@@ -137,9 +139,10 @@ Ziel ist, fertig zu werden. Frame-Editor, BDF-Import und Deutsch/Englisch gehör
 1. **0.7.2 – Stabilisieren (erledigt):** 0.7.2 ist getestet (26.11.2026). Offen aus 0.7.1: D5, F4, L2, L3, L5. Tag `archiv-bis-0.6.1.11` ist noch zu setzen.
 2. **0.8.x – Schwenk und Frame-Editor (ANM-06):** 0.8.0 bis 0.8.3 gebaut, 0.8.3 getestet (Rückfallversion). **0.8.4** bringt Handy-Bedienung, Zeichensatz, Textwerkzeug und Host-/Origin-Prüfung (gebaut 02.12.2026; Compile und Hardwaretest offen). **0.8.5** ist die Uhr-Animation (Grundlage `Sammlung_Uhr_Animation` im Projekt).
 3. **0.9.0 – BDF-Import (nach der Uhr):** Grundlage `Sammlung_Schriftimport_BDF` (im Projekt); importierte Schriften erscheinen automatisch in Lauftext, Blocktext und Textwerkzeug.
-4. **0.9.x – Deutsch/Englisch:** Grundlage `Sammlung_Mehrsprachigkeit_DE_EN` (im Projekt); dabei die rund 75 englischen Kommentare im Code übersetzen bzw. vereinheitlichen.
-5. **0.9.y – Feinschliff:** nur Fehler, Doku-Check, Gesamttest.
-6. **1.0.0 – Release:** Feature-Freeze, letzter Hardwaretest, Doku vollständig.
+4. **0.9.1 – Texte und Einstellungen:** Paket 2 aus [UI_FEINSCHLIFF](UI_FEINSCHLIFF.md), nach bestandenem Hardwaretest von 0.9.0.1.
+5. **0.9.2 – Deutsch/Englisch:** Grundlage `Sammlung_Mehrsprachigkeit_DE_EN` (im Projekt); dabei die rund 75 englischen Kommentare im Code übersetzen bzw. vereinheitlichen.
+6. **0.9.3 – Feinschliff:** CSS-Konsolidierung (Paket 3), Fehler, Doku-Check, Gesamttest.
+7. **1.0.0 – Release:** Feature-Freeze, letzter Hardwaretest, Doku vollständig.
 
 Entscheidungen dazu: Arduino-ESP32 bleibt bei **3.3.12** (ein Wechsel auf 4.x nicht mit einem Hardwaretest mischen, spätestens nach 0.9.0 neu bewerten, nicht kurz vor 1.0.0). Der Chip bleibt vorerst **ESP32-C3** (Kriterium: `Entscheidung_Messkriterium_ESP32-C3` im Projekt); nach der Messung mit dem Frame-Editor (0.8.0) neu bewerten. **Der Editor ist keine Kernfunktion**: Für ihn werden keine anderen Funktionen geopfert (Felix am 26.11.2026); lässt er sich nur mit einem größeren Chip oder weniger Animationen halten, geht die Abwägung zu Lasten des Editors.
 

@@ -1,4 +1,4 @@
-> **Neuester Testplan:** [`TESTPLAN_v0.9.0.md`](TESTPLAN_v0.9.0.md) (eigene Schriften; als Excel `RavestickBoard_Hardwaretest_v0.9.0.xlsx`). Frühere Pläne liegen in [`archive/`](archive/), zuletzt [`TESTPLAN_v0.8.5.2.md`](archive/TESTPLAN_v0.8.5.2.md), [`TESTPLAN_v0.8.5.1.md`](archive/TESTPLAN_v0.8.5.1.md), [`TESTPLAN_v0.8.5.md`](archive/TESTPLAN_v0.8.5.md) und [`TESTPLAN_v0.8.4.1.md`](archive/TESTPLAN_v0.8.4.1.md) (am 20.12.2026 durchgeführt: 25 von 28 Schritten in Ordnung).
+> **Neuester Testplan:** [`TESTPLAN_v0.9.0.1.md`](TESTPLAN_v0.9.0.1.md) (eigene Schriften; als Excel `RavestickBoard_Hardwaretest_v0.9.0.1.xlsx`). Frühere Pläne liegen in [`archive/`](archive/), zuletzt [`TESTPLAN_v0.8.5.2.md`](archive/TESTPLAN_v0.8.5.2.md), [`TESTPLAN_v0.8.5.1.md`](archive/TESTPLAN_v0.8.5.1.md), [`TESTPLAN_v0.8.5.md`](archive/TESTPLAN_v0.8.5.md) und [`TESTPLAN_v0.8.4.1.md`](archive/TESTPLAN_v0.8.4.1.md) (am 20.12.2026 durchgeführt: 25 von 28 Schritten in Ordnung).
 
 ## Ergänzung v0.3.5
 

@@ -6,7 +6,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" name="viewport"/>
 <meta content="#11141c" name="theme-color"/>
-<title>RavestickBoard · v0.9.0-dev</title>
+<title>RavestickBoard · v0.9.0.1-dev</title>
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"/><link rel="icon" type="image/png" href="/favicon.ico"/>
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-title" content="RavestickBoard"/>
@@ -402,8 +402,8 @@ html.rb-tx.rb-tx #shortcutGrid .shortcut.shortcut.rb-clk-cancel{opacity:1!import
 .rbz-wide{justify-content:space-between;padding:13px 14px;background:var(--rb-btn);color:var(--rb-ink);width:100%}
 .rbz-wide>span{display:inline-flex;align-items:center;gap:10px}
 .rbz-chips{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-.rbz-chips .chip{background:var(--rb-bg);border:1px solid var(--rb-panel-line);color:#bbc6d5;font-size:12px;padding:9px 4px;border-radius:9px;text-align:center}
-.rbz-chips .chip.on{background:var(--rb-accent);border-color:var(--rb-accent);color:var(--rb-accent-ink)}
+.rbz-chips .chip,.fe-info .chip{background:var(--rb-bg);border:1px solid var(--rb-panel-line);color:#bbc6d5;font-size:12px;padding:9px 4px;border-radius:9px;text-align:center}
+.rbz-chips .chip.on,.fe-info .chip.on{background:var(--rb-accent);border-color:var(--rb-accent);color:var(--rb-accent-ink)}
 .rbz-flowhead{display:flex;align-items:center;justify-content:space-between;background:transparent;color:var(--rb-ink);padding:0;width:100%;font-weight:750}
 .rbz-flowhead>span{display:inline-flex;align-items:center;gap:10px}
 .rbz-flowdots{display:flex;align-items:center;flex-wrap:wrap;gap:6px;color:var(--rb-label);min-height:24px}
@@ -430,7 +430,7 @@ textarea.rb-ta:focus{border-color:var(--rb-accent)}
 .undo-tools .rb-histbtn{padding:9px 11px}
 .undo-tools .rb-histbtn svg{width:18px;height:18px}
 .undo-tools .rb-histbtn:disabled{opacity:.4;cursor:not-allowed}
-.rbz-chips button.chip{font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.rbz-chips button.chip,.fe-info button.chip{font:inherit;font-size:12px;font-weight:700;cursor:pointer}
 .rbz-chips button.chip:disabled{opacity:.45;cursor:not-allowed}
 body[data-rb-view='home'] .rb-dock-modes .v43-force-btn:not([data-mode='scroll']):not([data-mode='static']){display:none}
 .library-row.rb-moved{animation:rbMoved .7s ease-out}
@@ -440,7 +440,8 @@ body[data-rb-view='home'] .rb-dock-modes .v43-force-btn:not([data-mode='scroll']
 @media(max-width:440px){.actions .rb-btnlink{flex:1 1 120px}}
 .settings-actions .library-import[data-rb-icon]{font-size:12px;line-height:1.2}
 .rb-btnlink .rb-lucide,.library-import .rb-lucide{width:18px;height:18px;flex:none}
-.v42-sources{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:5px 0 12px}
+.v42-sources{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;margin:5px 0 12px}.v42-sources button{grid-column:span 2}.v42-sources button:nth-child(4){grid-column:2/span 2}
+@media(min-width:560px){.v42-sources{grid-template-columns:repeat(5,minmax(0,1fr))}.v42-sources button,.v42-sources button:nth-child(4){grid-column:auto}}
 .v42-sources button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:62px;padding:8px 2px;font-size:11px;font-weight:750;line-height:1.1;background:#283345;border:1px solid #41516a;border-radius:9px;color:var(--rb-ink);cursor:pointer}
 .v42-sources button .rb-lucide{width:22px;height:22px}
 .v42-sources button[aria-pressed="true"]{background:var(--rb-accent);border-color:var(--rb-accent);color:var(--rb-accent-ink)}
@@ -824,21 +825,23 @@ html.ad-lock,html.ad-lock body{overflow:hidden!important;overscroll-behavior:non
 .rbz-ownlist .chip{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .library-row.rb-font-gone{border-color:#c0645f}.library-row.rb-font-gone small{color:#f09a94}
 .rb-font-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:8px}.settings-section .rb-font-sub{margin:18px 0 4px}
-#rbFontExtra{margin-top:8px}#rbFontSection .library-row button{background:var(--rb-btn);color:var(--rb-ink);width:38px;height:38px;border-radius:9px;display:grid;place-items:center}
+#rbFontExtra{margin-top:8px}.rb-font-item{border:1px solid #4c5568;border-radius:9px;padding:8px 8px 8px 12px;margin-bottom:5px;display:flex;align-items:center;gap:6px;min-height:50px}
+.rb-font-item>div{flex:1;min-width:0}.rb-font-item strong{display:block;font-size:13px;line-height:1.25;overflow-wrap:anywhere}.rb-font-item small{display:block;font-size:10px;color:var(--rb-label);margin-top:2px}
+.rb-font-item button{flex:none;width:38px;height:38px;padding:0;display:grid;place-items:center}
 .rb-font-btn{display:inline-flex;align-items:center;gap:8px;background:var(--rb-accent);color:var(--rb-accent-ink);font-weight:800;font-size:13px;padding:11px 15px;border-radius:10px;cursor:pointer}
 .rb-font-btn svg{width:18px;height:18px}.rb-font-btn.is-disabled{opacity:.45;pointer-events:none}.rb-font-btn:focus-within{outline:2px solid var(--rb-accent);outline-offset:2px}
-#fontDlg{position:fixed;inset:0;z-index:120;background:var(--rb-page-bg,#11141c);display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+#fontDlg{position:fixed;inset:0;z-index:120;background:var(--rb-page-bg,#11141c);display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
 #fontDlg.hidden,#fontDlg .hidden{display:none}
 #fontDlg>*{width:100%;max-width:640px;margin:0 auto;box-sizing:border-box}
 .fe-head{display:flex;align-items:center;gap:12px;padding:10px 14px}.fe-head button{flex:none;width:42px;height:42px;padding:0;display:grid;place-items:center}
 .fe-head strong{display:block;font-size:17px}.fe-head small{display:block;color:var(--rb-hint);font-size:12px;line-height:1.35}
 .fe-body{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:4px 14px 18px}
-#feList,#feGlyph{display:grid;gap:12px}
+#feList,#feGlyph{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
 #feSample,#feSample2{display:block;width:100%;height:auto;border-radius:10px}
 .fe-seg{display:grid;grid-template-columns:1fr 1fr;gap:6px}.fe-seg button{background:var(--rb-btn);color:var(--rb-ink);font-size:13px;padding:10px 4px}
 .fe-seg button.on,.fe-tools button.on{background:var(--rb-accent);color:var(--rb-accent-ink)}
 .fe-info{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--rb-label);font-size:12px}
-#feOnly{flex:none;padding:8px 11px;background:var(--rb-btn);color:var(--rb-ink)}#feOnly.on{background:var(--rb-accent);border-color:var(--rb-accent);color:var(--rb-accent-ink)}
+#feOnly{flex:none;padding:9px 12px}
 .fe-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(50px,1fr));gap:5px}.fe-grid .empty-state{grid-column:1/-1}
 .fe-cell{min-width:0;min-height:54px;padding:3px;background:var(--rb-field);border:2px solid var(--rb-panel-line);border-radius:9px;display:grid;place-items:center;font-size:20px;color:var(--rb-hint)}
 .fe-cell canvas{display:block;max-width:100%}.fe-cell.cut{border-color:var(--rb-danger)}.fe-cell.miss{border:2px dashed var(--rb-accent)}
@@ -849,7 +852,7 @@ html.ad-lock,html.ad-lock body{overflow:hidden!important;overscroll-behavior:non
 #feCanvas{display:block;touch-action:none;cursor:crosshair}
 .fe-tools{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.fe-tools button{padding:0;height:44px;display:grid;place-items:center;background:var(--rb-btn);color:var(--rb-ink)}
 .fe-width{display:flex;gap:8px;align-items:center}.fe-width span{flex:1;text-align:center;font-size:13px;color:var(--rb-label)}.fe-width button{min-width:52px;min-height:42px}#feReset{flex:1}
-.fe-foot{display:grid;grid-template-columns:1fr 1.5fr;gap:8px;padding:10px 14px 12px}.fe-foot button{min-height:46px}
+.fe-foot{display:grid;grid-template-columns:1fr 1.5fr}
 
 /* ---- Hochformat am Handy. Webseiten können das Drehen auf dem iPhone nicht sperren, deshalb ein Hinweis über allem.
    Höhe bis 500 und Breite 560 bis 960 trifft nur quer gehaltene Handys: kein Tablet, kein Laptop und kein Hochformat mit
@@ -874,7 +877,7 @@ body[data-rb-view='clock'] .app-header::after,body[data-rb-view='editor'] .app-h
 @media(min-width:1000px){.app-header::after{display:none}}
 </style></head>
 <body class="home-active" data-rb-view="home"><div id="rbBootScreen" class="rb-initial-loading" role="status" aria-live="polite"><span class="rb-boot-mark" aria-hidden="true"><svg aria-hidden="true" class="rb-lucide" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M4 13c3.5-2 8-2 10 2a5.5 5.5 0 0 1 8 5"></path><path d="M5.15 17.89c5.52-1.52 8.65-6.89 7-12C11.55 4 11.5 2 13 2c3.22 0 5 5.5 5 8 0 6.5-4.2 12-10.49 12C5.11 22 2 22 2 20c0-1.5 1.14-1.55 3.15-2.11Z"></path></svg></span><span>RavestickBoard wird geladen …</span></div><main id="appShell">
-<header class="app-header"><button aria-controls="mainMenu" aria-expanded="false" aria-label="Menü öffnen" class="logo" id="bananaMenu" type="button" data-rb-icon="banana" data-rb-painted="banana"><svg class="rb-lucide" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13c3.5-2 8-2 10 2a5.5 5.5 0 0 1 8 5"/><path d="M5.15 17.89c5.52-1.52 8.65-6.89 7-12C11.55 4 11.5 2 13 2c3.22 0 5 5.5 5 8 0 6.5-4.2 12-10.49 12C5.11 22 2 22 2 20c0-1.5 1.14-1.55 3.15-2.11Z"/></svg></button><div><h1>RavestickBoard <span class="version">v0.9.0-dev</span></h1><div class="sub">CoolLEDX · ESP32-C3 <span class="rb-ble" id="rbBle" data-state="idle" data-rb-icon="bluetooth" role="img" aria-label="LED-Tafel: noch kein Verbindungsversuch seit dem Start" title="LED-Tafel: noch kein Verbindungsversuch seit dem Start"></span><span id="rbConnectionStatus" hidden>WLAN-Verbindung prüfen</span></div></div></header>
+<header class="app-header"><button aria-controls="mainMenu" aria-expanded="false" aria-label="Menü öffnen" class="logo" id="bananaMenu" type="button" data-rb-icon="banana" data-rb-painted="banana"><svg class="rb-lucide" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13c3.5-2 8-2 10 2a5.5 5.5 0 0 1 8 5"/><path d="M5.15 17.89c5.52-1.52 8.65-6.89 7-12C11.55 4 11.5 2 13 2c3.22 0 5 5.5 5 8 0 6.5-4.2 12-10.49 12C5.11 22 2 22 2 20c0-1.5 1.14-1.55 3.15-2.11Z"/></svg></button><div><h1>RavestickBoard <span class="version">v0.9.0.1-dev</span></h1><div class="sub">CoolLEDX · ESP32-C3 <span class="rb-ble" id="rbBle" data-state="idle" data-rb-icon="bluetooth" role="img" aria-label="LED-Tafel: noch kein Verbindungsversuch seit dem Start" title="LED-Tafel: noch kein Verbindungsversuch seit dem Start"></span><span id="rbConnectionStatus" hidden>WLAN-Verbindung prüfen</span></div></div></header>
 
 
 
@@ -1103,8 +1106,8 @@ body[data-rb-view='clock'] .app-header::after,body[data-rb-view='editor'] .app-h
 <div class="settings-section" id="v42SettingsBackup">
 <div class="label">Bibliothek &amp; Datensicherung</div>
 <p class="hint">Texte, Blocktexte, Programme, Animationen, Kurzwahlen und eigene Schriften als JSON sichern. Das WLAN-Passwort ist nicht enthalten.</p>
-</div>
 <p class="tiny muted">Beim Import werden bestehende Einträge nicht automatisch überschrieben.</p>
+</div>
 <div class="settings-section" id="rbFontSection"><div class="label">Eigene Schriften</div>
 <p class="hint">Pixelschriften im Format BDF importieren, höchstens 16 Pixel hoch. Sie stehen danach unten in jeder Schriftauswahl.</p>
 <div id="rbFontList" role="list"></div>
@@ -1152,7 +1155,7 @@ body[data-rb-view='clock'] .app-header::after,body[data-rb-view='editor'] .app-h
 <p class="tiny muted">Jedes Frame zeigt seine Nummer (01, 02, 03 …) in der Mitte, so sieht man, wie viele Frames ankommen und wo die Schleife endet. Der Balken wandert von links nach rechts, oben links leuchtet ein roter und unten rechts ein blauer Eckpixel. Standardzeiten: Farben 700 ms, Balken 60 ms, Grenze 300 ms. Zum bequemen Lesen der Nummer reichen 300 ms oder mehr. Die 80-Frames-Probe ist absichtlich zu groß: Die Tafel soll sie mit einem Fehlercode ablehnen, der danach im Diagnoseprotokoll steht.</p>
 </div>
 <p class="tiny muted">Vortest Uhr: zeigt zwei Bilder (01 und 02) mit je 60 Sekunden. Zeigt die Tafel 01 etwa eine Minute lang, danach 02 und beginnt dann wieder bei 01, kann die Uhr mit einer Minute je Bild laufen. Die Zeit je Frame lässt sich hier bis 60000 ms eintragen.</p>
-<p class="tiny muted" style="margin-top:20px">RavestickBoard · v0.9.0-dev</p></div>
+<p class="tiny muted" style="margin-top:20px">RavestickBoard · v0.9.0.1-dev</p></div>
 </section><aside id="rbDock" class="rb-dock" aria-label="Tafelsteuerung">
  <div class="pixel-range" role="group" aria-label="Globale Helligkeit"><span class="rb-range-icon" data-rb-icon="sunset" aria-hidden="true" data-rb-painted="sunset"><svg class="rb-lucide" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 10V2"/><path d="m4.93 10.93 1.41 1.41"/><path d="M2 18h2"/><path d="M20 18h2"/><path d="m19.07 10.93-1.41 1.41"/><path d="M22 22H2"/><path d="m16 6-4 4-4-4"/><path d="M16 18a4 4 0 0 0-8 0"/></svg></span><input aria-label="Helligkeit" data-global="brightness" id="dockBrightness" min="1" max="100" type="range" value="75"/><b data-global-label="brightness">75 %</b><span class="rb-range-icon" data-rb-icon="sunrise" aria-hidden="true" data-rb-painted="sunrise"><svg class="rb-lucide" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v8"/><path d="m4.93 10.93 1.41 1.41"/><path d="M2 18h2"/><path d="M20 18h2"/><path d="m19.07 10.93-1.41 1.41"/><path d="M22 22H2"/><path d="m8 6 4-4 4 4"/><path d="M16 18a4 4 0 0 0-8 0"/></svg></span></div>
  <div class="pixel-range rb-dock-speed" role="group" aria-label="Globale Geschwindigkeit"><span class="rb-range-icon" data-rb-icon="snail" aria-hidden="true" data-rb-painted="snail"><svg class="rb-lucide" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 13a6 6 0 1 0 12 0 4 4 0 1 0-8 0 2 2 0 0 0 4 0"/><circle cx="10" cy="13" r="8"/><path d="M2 21h12c4.4 0 8-3.6 8-8V7a2 2 0 1 0-4 0v6"/><path d="M18 3 19.1 5.2"/><path d="M22 3 20.9 5.2"/></svg></span><input aria-label="Geschwindigkeit" data-global="speed" id="dockSpeed" min="1" max="100" type="range" value="80"/><b data-global-label="speed">80 / 100</b><span class="rb-range-icon" data-rb-icon="rabbit" aria-hidden="true" data-rb-painted="rabbit"><svg class="rb-lucide" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 16a3 3 0 0 1 2.24 5"/><path d="M18 12h.01"/><path d="M18 21h-8a4 4 0 0 1-4-4 7 7 0 0 1 7-7h.2L9.6 6.4a1 1 0 1 1 2.8-2.8L15.8 7h.2c3.3 0 6 2.7 6 6v1a2 2 0 0 1-2 2h-1a3 3 0 0 0-3 3"/><path d="M20 8.54V4a2 2 0 1 0-4 0v3"/><path d="M7.612 12.524a3 3 0 1 0-1.6 4.3"/></svg></span></div>
@@ -1214,10 +1217,10 @@ body[data-rb-view='clock'] .app-header::after,body[data-rb-view='editor'] .app-h
 <label class="rb-sign-all" id="feMoreRow"><input type="checkbox" id="feMore"/> <span id="feMoreText"></span></label>
 <canvas id="feSample" width="512" height="128" role="img" aria-label="Vorschau auf der Tafel"></canvas>
 <div class="fe-seg" id="feView" role="group" aria-label="Darstellung"><button type="button" data-view="one">Einzeilig</button><button type="button" data-view="two">Zweizeilig</button></div>
-<div class="fe-info"><span id="feInfo" aria-live="polite"></span><button type="button" class="chip" id="feOnly" aria-pressed="false"></button></div>
-<div class="fe-grid" id="feGrid"></div>
-<div class="fe-legend" id="feLegend"><span><i class="cut"></i>abgeschnitten</span><span><i class="miss"></i>fehlt</span></div>
 <div class="field"><label for="feAdd">Zeichen hinzufügen</label><div class="fe-add"><input id="feAdd" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="z. B. ¥"/><button type="button" id="feAddBtn" class="secondary" data-rb-icon="plus" data-rb-only="1" title="Zeichen hinzufügen" aria-label="Zeichen hinzufügen"></button></div></div>
+<div class="fe-info"><span id="feInfo" aria-live="polite"></span><button type="button" class="chip" id="feOnly" aria-pressed="false"></button></div>
+<div class="fe-legend" id="feLegend"><span><i class="cut"></i>abgeschnitten</span><span><i class="miss"></i>fehlt</span></div>
+<div class="fe-grid" id="feGrid"></div>
 </div>
 <div id="feGlyph" class="hidden">
 <div class="fe-seg" id="feView2" role="group" aria-label="Darstellung"><button type="button" data-view="one">Einzeilig</button><button type="button" data-view="two">Zweizeilig</button></div>
@@ -1228,8 +1231,8 @@ body[data-rb-view='clock'] .app-header::after,body[data-rb-view='editor'] .app-h
 <canvas id="feSample2" width="512" height="128" role="img" aria-label="Vorschau auf der Tafel"></canvas>
 </div>
 </div>
-<div class="fe-foot" id="feFootList"><button type="button" class="secondary" id="feCancel" data-rb-icon="x">Abbrechen</button><button type="button" class="primary" id="feSave" data-rb-icon="save">Speichern</button></div>
-<div class="fe-foot hidden" id="feFootGlyph"><button type="button" class="secondary" id="feDrop" data-rb-icon="x">Verwerfen</button><button type="button" class="primary" id="feTake" data-rb-icon="check">Übernehmen</button></div>
+<div class="rbz-foot fe-foot" id="feFootList"><button type="button" class="secondary" id="feCancel" data-rb-icon="x">Abbrechen</button><button type="button" class="primary" id="feSave" data-rb-icon="save">Speichern</button></div>
+<div class="rbz-foot fe-foot hidden" id="feFootGlyph"><button type="button" class="secondary" id="feDrop" data-rb-icon="x">Verwerfen</button><button type="button" class="primary" id="feTake" data-rb-icon="check">Übernehmen</button></div>
 </div>
 <div id="animDraw" class="hidden" role="dialog" aria-modal="true" aria-label="Bilder zeichnen">
 <div class="ad-top">
@@ -5360,10 +5363,11 @@ function fePaint(){
   const b=document.createElement('button');b.type='button';b.className='fe-cell'+(g?bad?' cut':'':' miss');b.dataset.cp=String(cp);const ch=String.fromCodePoint(cp);
   b.setAttribute('aria-label','Zeichen '+ch+(g?bad?', abgeschnitten':'':', fehlt'));if(g)b.append(feThumb(g,cp));else b.textContent=ch;grid.append(b);}
  if(!grid.children.length){const p=document.createElement('p');p.className='empty-state';p.textContent=extra?'Noch keine eigenen Zeichen. Trage unten eins ein, zum Beispiel ¥.':'Alles in Ordnung: Kein Zeichen fehlt oder wird abgeschnitten.';grid.append(p);}
- const missShown=list.filter(x=>!x[1]).length;
+ const missShown=list.filter(x=>!x[1]).length,problems=cut+missShown;
+ $('feOnly').classList.toggle('hidden',extra||!(problems||FE.only));$('feOnly').classList.toggle('on',FE.only);
  $('feInfo').textContent=have.length+' von 255 Zeichen'+(cut?' · '+cut+' abgeschnitten':'')+(missShown?' · '+missShown+' fehlen':'');
  $('feLegend').classList.toggle('hidden',extra||!(cut||missShown));
- $('feOnly').classList.toggle('hidden',extra);$('feOnly').classList.toggle('on',FE.only);$('feOnly').setAttribute('aria-pressed',String(FE.only));$('feOnly').textContent=FE.only?'Alle zeigen':'Nur auffällige zeigen';
+ $('feOnly').setAttribute('aria-pressed',String(FE.only));$('feOnly').textContent=FE.only?'Alle anzeigen':'Probleme anzeigen ('+problems+')';
  $('feSave').disabled=FE.saving||(!extra&&!FE.name.trim())||(!have.length&&!(extra&&FE.orig.size))||(FE.mode!=='import'&&!FE.dirty);
  feSample($('feSample'),0);rb43PaintIcons();}
 /* Tafelvorschau mit dem Entwurf; bei Zusatzzeichen in der eingebauten Schrift */
@@ -5394,7 +5398,7 @@ function feGlyphOpen(cp){FE.cp=cp;const have=FE.glyphs.get(cp);FE.isNew=!have;FE
 function feBounds(){const set=FE.view==='two'?FE.g.two:FE.g.one,rows=feRows();let x0=0,y0=0,x1=Math.max(FE.id===103?4:7,Math.min(15,FE.g.adv-1)),y1=rows-1;
  if(FE.id===103)x1=4;for(const k of set){const [x,y]=feXY(k);x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);}return {x0,y0,x1,y1,rows,set};}
 function feGlyphPaint(){
- const b=feBounds(),cv=$('feCanvas'),cols=b.x1-b.x0+1,rows=b.y1-b.y0+1,avail=Math.min(420,$('feBody').clientWidth-30),room=Math.max(230,window.innerHeight*.44),s=Math.max(12,Math.floor(Math.min(avail/cols,room/rows,40)));
+ const b=feBounds(),cv=$('feCanvas'),cols=b.x1-b.x0+1,rows=b.y1-b.y0+1,box=cv.parentElement,pad=getComputedStyle(box),avail=Math.min(420,box.clientWidth-parseFloat(pad.paddingLeft)-parseFloat(pad.paddingRight)),room=Math.max(230,window.innerHeight*.44),s=Math.max(6,Math.floor(Math.min(avail/cols,Math.max(12,Math.min(room/rows,40)))));
  FE.cell=s;FE.b=b;const dpr=Math.min(3,window.devicePixelRatio||1);cv.width=cols*s*dpr;cv.height=rows*s*dpr;cv.style.width=cols*s+'px';cv.style.height=rows*s+'px';
  const c=cv.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);
  for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){const x=b.x0+i,y=b.y0+j,out=y<0||y>=b.rows,on=b.set.has(feKey(x,y)),beyond=x<0||x>=FE.g.adv;
@@ -5445,8 +5449,8 @@ function feLeave(){   // Zurück: aus dem Zeichen in die Übersicht, aus der Üb
 /* ---- Schriftenliste in den Einstellungen ---- */
 function rbFontListPaint(){
  const root=$('rbFontList');if(!root)return;root.replaceChildren();
- const row=(name,info,buttons)=>{const r=document.createElement('div');r.className='library-row';r.setAttribute('role','listitem');const p=document.createElement('div');p.className='lib-pick';
-  const t=document.createElement('strong');t.className='lib-name';t.textContent=name;const s=document.createElement('small');s.textContent=info;p.append(t,s);r.append(p,...buttons);return r;};
+ const row=(name,info,buttons)=>{const r=document.createElement('div');r.className='rb-font-item';r.setAttribute('role','listitem');const p=document.createElement('div');
+  const t=document.createElement('strong');t.textContent=name;const s=document.createElement('small');s.textContent=info;p.append(t,s);for(const b of buttons)b.className=b.dataset.rbIcon==='trash'?'secondary danger':'secondary';r.append(p,...buttons);return r;};
  if(!RBF.items.length){const p=document.createElement('p');p.className='empty-state';p.textContent='Noch keine eigenen Schriften.';root.append(p);}
  for(const f of RBF.items)root.append(row(f.name,(f.count-2)+' Zeichen · '+(f.two?'ein- und zweizeilig':'einzeilig'),
   [v43IconBtn('pencil','Schrift bearbeiten',false,()=>feEdit(f.id)),v43IconBtn('trash','Schrift löschen',false,()=>rbFontDelete(f))]));

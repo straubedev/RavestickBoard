@@ -4,7 +4,8 @@ Kurzüberblick über alle Versionen von RavestickBoard (für CoolLEDX / CoolLED1
 
 | Version | Datum | Wichtigste Änderungen | Anmerkungen |
 |---|---|---|---|
-| v0.9.0-dev | 24.12.2026 | Eigene Schriften (BDF-Import, bis zu zehn, ein- und zweizeilig), Zeichen-Editor, Zusatzzeichen für eingebaute Schriften, Markierung „Schrift fehlt“, Backup Format 4, weiche Scrollkante, Hochformat-Hinweis am Handy; kompiliert, Hardwaretest offen |  |
+| v0.9.0.1-dev | 24.12.2026 | Korrekturen nach dem Design-Review: Schriftenliste, Zeichenübersicht, Zeichenfeld, Fußleiste, Kurzwahl-Quellen, Importhinweis; Firmware sonst unverändert | Kompiliert; Hardwaretest offen |
+| v0.9.0-dev | 24.12.2026 | Eigene Schriften (BDF-Import, bis zu zehn, ein- und zweizeilig), Zeichen-Editor, Zusatzzeichen für eingebaute Schriften, Markierung „Schrift fehlt“, Backup Format 4, weiche Scrollkante, Hochformat-Hinweis am Handy; kompiliert, nicht geflasht, ersetzt durch 0.9.0.1 |  |
 | v0.8.5.3-dev | 23.12.2026 | Firmware schaltet die Tafel am Ende der Uhr aus; Ein/Aus-Anzeige stimmt nach neuem Inhalt; Uhr-Vorschau als eigene schrumpfende Box, Umschalter 24 h / 12 h, kürzere Texte, Scrollen zur Pille; Diagnose-Log im Rahmen; kompiliert, am 23.12.2026 getestet (Rückfallversion). |  |
 | v0.8.5.2-dev | 21.12.2026 | Uhr-Seite in der Designsprache des Texteditors, Uhrzeit vom Gerät (ohne `{ap}`), Kurzwahl-Kachel rot mit Kreuz in der Wartezeit und markiert nach dem Senden, Sendeknöpfe im Animationstest mint, Diagnose-Überschrift in der Box; Firmware unverändert; nicht kompiliert. |  |
 | v0.8.5.1-dev | 21.12.2026 | Uhr-Seite nach Hardwaretest 0.8.5: Bedienfeld überdeckt nichts mehr, Pille mit festem Umbruch, Zeitformat „Wie dieses Gerät“, Zeichen gestalten und Symbole in der Uhr, Zeilenfarben; Firmware unverändert; nicht kompiliert. |  |
@@ -76,7 +77,7 @@ Kurzüberblick über alle Versionen von RavestickBoard (für CoolLEDX / CoolLED1
 | v0.1.0 | 22.10.2026 | Erster Webcontroller: eigenes WLAN `CoolLED1248`, Weboberfläche, 7 Farben, Helligkeit, 5×7-Engschrift |  |
 | Experimente (BLE-Bring-up, FirstText) | 22.10.2026 | Erste BLE-Verbindung (`FFF0`/`FFF1`), Helligkeitsbefehl, erster eigener Pixeltext auf der Tafel |  |
 
-**Offene Punkte (Stand v0.9.0-dev):** Hardwaretest von 0.9.0 (Schriften); 0.8.5.3 ist am 23.12.2026 getestet, Rückfallversion; 0.8.4.1 ist getestet und Rückfallversion. Aus 0.8.4.1 offen: H1 bis H3 (Messung mit 40 Animationen, Kurzbefehl, Screenshots), Fenstergröße auf dem iPhone quer, Gitternetz unter 60 % Zoom, lange Export-Dauer; nicht getestet aus 0.7.1: D5, F4, L2, L3, L5; Tag `archiv-bis-0.6.1.11` setzen.
+**Offene Punkte (Stand v0.9.0.1-dev):** Hardwaretest von 0.9.0.1 (Schriften); 0.8.5.3 ist am 23.12.2026 getestet, Rückfallversion; 0.8.4.1 ist getestet und Rückfallversion. Aus 0.8.4.1 offen: H1 bis H3 (Messung mit 40 Animationen, Kurzbefehl, Screenshots), Fenstergröße auf dem iPhone quer, Gitternetz unter 60 % Zoom, lange Export-Dauer; nicht getestet aus 0.7.1: D5, F4, L2, L3, L5; Tag `archiv-bis-0.6.1.11` setzen.
 
 **Offene Punkte (Stand v0.6.1.11-dev):** Arduino-Compile; **Hauptfragen im Hardwaretest:** System-Minimum mit einem Gerät unter Last (Zielwert deutlich über 10 KB) und mit zwei Geräten (kein Neustart, notfalls 503), Blocktexte und Programme mit dem Seitenband auf Abruf, WLAN-Passwort ändern und per BOOT-Taste zurücksetzen, Backup mit Animationen (Export und Import), Play-Taste, Programm stoppt bei Bibliothekstext. Weiter offen: zweite Tafel (C7), Programm-Synchronisation, SYS-15, Vereinheitlichung der Oberfläche (nächster Build).
 

@@ -10,7 +10,7 @@ tmp=Path(tempfile.mkdtemp()); fonts=tmp/'fonts'; fonts.mkdir()
 subprocess.run([sys.executable,str(HOST/'build.py'),str(ROOT),str(tmp/'gen.cpp')],check=True)
 subprocess.run(['g++','-std=c++17','-O1','-w','-I',str(HOST),'-o',str(tmp/'host'),str(tmp/'gen.cpp')],check=True)
 html=(ROOT/'web/index.html').read_text(encoding='utf8')
-ino=next((ROOT/'firmware').glob('RavestickBoard_v0_9_0/*.ino')).read_text(encoding='utf8')
+ino=next((ROOT/'firmware').glob('RavestickBoard_v0_9_0_1/*.ino')).read_text(encoding='utf8')
 blk=ino[ino.index('static const Glyph FONT[] = {'):]; blk=blk[:blk.index('};')]
 base={}
 for m in re.finditer(r"\{\s*(?:'(\\?.)'|(0x[0-9A-Fa-f]+|\d+))\s*,\s*\{([^}]*)\}\s*\}",blk):
@@ -102,6 +102,31 @@ with sync_playwright() as pw:
     assert page.evaluate(f'RBF.items.find(x=>x.id==={gr}).two')==0,'12 px hohe Großbuchstaben: nur einzeilig'
     assert page.evaluate(f'!RBF.data.get({ky}).glyphs.has(65)&&RBF.data.get({ky}).glyphs.has(0x430)'),'Kyrillisch-Auswahl übernimmt kein Latein'
     shot('2_einstellungen')
+    bg=lambda sel: page.evaluate("s=>getComputedStyle(document.querySelector(s)).backgroundColor",sel)
+    assert bg('#rbFontList button[aria-label="Schrift löschen"]')==bg('#clkDelete')!=bg('#rbFontList button[aria-label="Schrift bearbeiten"]'),'Löschen ist rot wie überall'
+    # --- Aufbau der Übersicht, Filter, lange Namen, breite Zeichen, Kurzwahl-Quellen ---
+    for w in (320,375,390,1280):
+        page.set_viewport_size({'width':w,'height':844}); imp('gross.bdf',save=False)
+        assert page.evaluate("['feAdd','feInfo','feLegend','feGrid'].map(i=>$(i).getBoundingClientRect().top).every((v,i,a)=>!i||a[i-1]<=v)"),'Hinzufügen, Anzahl, Legende vor dem Raster'
+        n=page.locator('.fe-cell.cut,.fe-cell.miss').count(); assert page.inner_text('#feOnly')==f'Probleme anzeigen ({n})'
+        page.click('#feOnly'); assert page.locator('.fe-cell').count()==n and page.inner_text('#feOnly')=='Alle anzeigen'; page.click('#feOnly')
+        page.evaluate("FE.glyphs.get(87).adv=32;fePaint()"); page.click('.fe-cell[data-cp="87"]')
+        for k in range(2):
+            assert page.evaluate("(()=>{const b=document.querySelector('.fe-canvas'),s=getComputedStyle(b);return $('feCanvas').offsetWidth<=b.clientWidth-parseFloat(s.paddingLeft)-parseFloat(s.paddingRight)+.5&&b.getBoundingClientRect().right<=innerWidth-13})()"),('Zeichenfeld zu breit',w)
+            page.evaluate("FE.g.one.add('20,5');feGlyphPaint()")
+        assert page.evaluate("getComputedStyle($('feFootGlyph')).borderTopWidth")=='1px'
+        page.click('#feDrop'); page.click('#feCancel')
+        page.evaluate("RBF.items[0].name0=RBF.items[0].name;RBF.items[0].name='Ein ziemlich langer Schriftname 16 Pixel';rbFontListPaint()")
+        assert page.evaluate("(()=>{const n=document.querySelector('#rbFontList strong');return n.scrollWidth<=n.clientWidth&&!document.querySelector('#rbFontSection .lib-name')})()"),'langer Name bricht um'
+        page.evaluate("RBF.items[0].name=RBF.items[0].name0;rbFontListPaint();v42OpenShortcut(1)"); page.wait_for_selector('#v42ShortcutDialog:not(.hidden)')
+        q=page.evaluate("[...document.querySelectorAll('#v42Sources button')].map(b=>{const r=b.getBoundingClientRect();return [Math.round(r.top),Math.round(r.right),b.scrollWidth>b.clientWidth]})")
+        rows=[sum(1 for x in q if x[0]==t) for t in sorted({x[0] for x in q})]; assert rows==([5] if w==1280 else [3,2]) and not any(x[2] for x in q),(w,q)
+        z=page.evaluate("[...document.querySelectorAll('#v42Sources button')].map(b=>{const r=b.getBoundingClientRect();return [r.left,r.right,r.width]})")
+        assert max(x[2] for x in z)-min(x[2] for x in z)<1,('alle Quellen gleich groß',w,z)
+        if w<1280: assert abs((z[3][0]+z[4][1])-(z[0][0]+z[2][1]))<1 and abs((z[4][0]-z[3][1])-(z[1][0]-z[0][1]))<1,('zweite Reihe mittig, gleicher Abstand',w,z)
+        page.evaluate("$('v42ShortcutDialog').classList.add('hidden')")
+    page.set_viewport_size({'width':390,'height':844})
+    assert page.evaluate("$('v42SettingsBackup').textContent.includes('nicht automatisch überschrieben')"),'Importhinweis steht im Abschnitt'
     # --- Zeichen bearbeiten: fehlendes Ä aus A, abgeschnittenes Ö zweizeilig ---
     page.evaluate(f'feEdit({mi})'); page.click('#feView [data-view=two]')
     cut=page.evaluate("[...document.querySelectorAll('.fe-cell.cut')].map(x=>String.fromCodePoint(x.dataset.cp)).join('')")
