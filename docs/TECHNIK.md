@@ -437,3 +437,15 @@ Siehe [`ROADMAP.md`](ROADMAP.md) und [`THEMENSPEICHER.md`](THEMENSPEICHER.md): e
 **Layoutcodes (Speicherschema unverändert):** `0=Engschrift`, `1=Mini Zweizeilig`, `2=Mini Einzeilig`, `3=Standard`, `4=Standard Bold`. Für zweizeiligen Lauftext werden die beiden 7-Pixel-Zeilen auf eine gemeinsame Breite gerendert und synchron horizontal bewegt. Gleiche Farbe, keine neue Blockseitenstruktur.
 
 **Webinterface:** v0.3.1 hatte im HTML des Symbol-Overlays einen fehlenden schließenden `</div>`-Tag. Dadurch wurden Status und Diagnose als weitere Flex-Kinder im Overlay angeordnet, was den schmalen, unlesbaren Dialog sowie überlagernde Statusfelder erklärt. In v0.3.2 ist die Hierarchie korrigiert und mit einem emulierten 375-Pixel-Mobilviewport auf eine 351-Pixel-Dialogbreite geprüft. Dies ist ein Browser-Smoketest, noch kein Test in mobilem Safari. Der Browserentwurf bleibt auf dem Endgerät in `localStorage`, NVS-Blockseiten auf dem ESP32.
+
+## Eigene Schriften (0.9.0)
+
+**Datei:** `/rb-font/f<Nr.>.rbf`, Aufbau im Kopf von `RavestickBoard_Font.h`: 64 Byte Kopf, Zeichencodes aufsteigend (je 2 Byte), je Zeichen 38 Byte (einzeilig) oder 54 Byte (auch zweizeilig). Der Code `0xFFFF` ist das Ersatzzeichen: `DEFAULT_CHAR` oder U+FFFD der BDF, sonst ein Kästchen.
+
+**Nummern:** 1 bis 79 importierte Schriften, 101 bis 103 Zusatzzeichen (Original Normal, Original Fett, 5x7 für Engschrift und Mini). Schriftdarstellung `20 + Nr.` einzeilig, `100 + Nr.` zweizeilig (5 bleibt der Blocktext). Schriftmarke im Text: U+E400 + Nr., 3 Byte. Die zuletzt vergebene Nummer steht in `/rb-font/next.bin`.
+
+**Lage:** Einzeilig steht die ganze Zeilenhöhe mittig in den 16 Zeilen, bei ungeradem Rest kommt die Leerzeile nach unten. Zweizeilig liegt die Grundlinie der ersten Zeile in Zeile 6; die zweite Zeile folgt im Abstand Großbuchstabenhöhe + 2, höchstens 8. Der Abstand zwischen Zeichen steckt in der Laufweite, Symbole behalten ihren eigenen.
+
+**Speicher:** Je benutzter Schrift liegen nur Codes und Laufweiten im RAM (3 Byte je Zeichen, höchstens 771 Byte), dazu ein Zwischenspeicher für 20 Zeichen. Unter 24.000 Byte freiem Heap wird vor dem Laden die am längsten unbenutzte Schrift freigegeben.
+
+**Routen:** `GET /api/fonts` (Liste), `GET /api/font/get?id=` (Datei), `POST /api/font/put` (Stücke zu 1200 Byte in Base64, Prüfsumme über die ganze Datei, `id` = 0 für neu), `POST /api/font/delete`. Ändern geht nur, wenn nichts gesendet wird und kein Programm läuft.

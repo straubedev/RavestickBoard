@@ -1,6 +1,14 @@
 // --- driver ---------------------------------------------------------------------------
 #include <map>
-static uint32_t topFor(uint8_t l){ return l==0?1:l==2?4:0; }
+#include <fstream>
+#include <iterator>
+static uint32_t topFor(uint8_t l){ return rbLineTop(l,false); }
+// Schriften aus einem Ordner (Umgebungsvariable RB_FONTS) in das Dateisystem der Attrappe legen
+static void loadFonts(){ const char *dir=getenv("RB_FONTS"); if(!dir)return;
+  for(int id=1;id<=103;++id){ const std::string n="f"+std::to_string(id)+".rbf"; std::ifstream f(std::string(dir)+"/"+n,std::ios::binary); if(!f)continue;
+    LittleFS.files["/rb-font/"+n]=std::vector<uint8_t>(std::istreambuf_iterator<char>(f),{}); }
+  if(getenv("RB_HEAP"))ESP.heap=atoi(getenv("RB_HEAP"));
+  rbFontScan(); }
 typedef std::vector<std::vector<uint8_t>> Grid;
 static Grid unpack(const uint8_t*planes,uint16_t W){
   Grid g(16,std::vector<uint8_t>(W,0)); const uint16_t plane=W*2;
@@ -11,17 +19,17 @@ static Grid unpack(const uint8_t*planes,uint16_t W){
 // full buffer path (drawInlineUtf8) – as queueText/renderText
 static Grid renderFull(const String&a,const String*b,uint8_t layout,uint8_t c1,uint8_t c2,uint16_t&W){
   pendingLayout=layout;
-  TextMeasure m1=measureText(a,layout), m2=b?measureText(*b,1):TextMeasure{0,0};
+  TextMeasure m1=measureText(a,layout), m2=b?measureText(*b,layout):TextMeasure{0,0};
   uint32_t cols=max(m1.pixels,m2.pixels); W=cols<SIGN_WIDTH?SIGN_WIDTH:(uint16_t)cols;
   std::vector<uint8_t> buf(W*6,0); pixelData=buf.data(); streamDrawingTile=false;
-  if(layout==1){ drawInlineUtf8(a,1,0,0,c1,W); if(b)drawInlineUtf8(*b,1,0,8,c2,W);} 
+  if(rbTwoLine(layout)){ drawInlineUtf8(a,layout,0,0,c1,W); if(b)drawInlineUtf8(*b,layout,0,rbLineTop(layout,true),c2,W);} 
   else drawInlineUtf8(a,layout,1,topFor(layout),c1,W);
   // 0.6.1.9: Umkehren (0.6.1.8) wurde verworfen, nichts mehr nachzuarbeiten
   Grid g=unpack(buf.data(),W); pixelData=nullptr; return g; }
 // streaming path: prepareStreamText + copyPayloadSlice over the whole payload, in odd-sized chunks
 static Grid renderStream(const String&a,const String*b,uint8_t layout,uint8_t c1,uint8_t c2,uint16_t&W,size_t chunk=20){
   pendingLayout=layout;
-  TextMeasure m1=measureText(a,layout), m2=b?measureText(*b,1):TextMeasure{0,0};
+  TextMeasure m1=measureText(a,layout), m2=b?measureText(*b,layout):TextMeasure{0,0};
   uint32_t cols=max(m1.pixels,m2.pixels); W=cols<SIGN_WIDTH?SIGN_WIDTH:(uint16_t)cols;
   size_t total=prepareStreamText(a,b,layout,c1,c2,W,m1.chars,m2.chars,m1.pixels,m2.pixels);
   std::vector<uint8_t> payload(total); for(size_t o=0;o<total;o+=chunk){ size_t n=min(chunk,total-o); copyPayloadSlice(o,n,payload.data()+o);} 
@@ -29,9 +37,9 @@ static Grid renderStream(const String&a,const String*b,uint8_t layout,uint8_t c1
 
 // v0.4.6.0: eine Blockseite (zwei Zeilen) auf 64 Spalten, wie renderBlockPage / rb42RenderPageTile
 static Grid renderPage(const std::string&l1,const std::string&l2,uint8_t layout,uint8_t align,uint8_t c1,uint8_t c2,int&w1,int&w2){
-  w1=rbPageLineWidth(l1.c_str(),layout); w2=layout==1?rbPageLineWidth(l2.c_str(),1):0;
+  w1=rbPageLineWidth(l1.c_str(),layout); w2=rbTwoLine(layout)?rbPageLineWidth(l2.c_str(),layout):0;
   std::vector<uint8_t> buf(64*6,0); pixelData=buf.data(); streamDrawingTile=false;
-  if(layout==1){ rbPageDrawLine(l1.c_str(),1,align,0,c1,64); rbPageDrawLine(l2.c_str(),1,align,8,c2,64); }
+  if(rbTwoLine(layout)){ rbPageDrawLine(l1.c_str(),layout,align,0,c1,64); rbPageDrawLine(l2.c_str(),layout,align,rbLineTop(layout,true),c2,64); }
   else rbPageDrawLine(l1.c_str(),layout,align,topFor(layout),c1,64);
   Grid g=unpack(buf.data(),64); pixelData=nullptr; return g; }
 // Gegenprobe: dieselbe Seite ausschliesslich ueber den Lauftext-Maler (Weg fuer Zeilen mit Stilmarken)
@@ -46,6 +54,7 @@ static void dump(const char*name,const Grid&g,uint16_t W){
 static std::string toUtf8(uint32_t cp){ std::string s; if(cp<0x80)s+=char(cp); else if(cp<0x800){s+=char(0xC0|cp>>6);s+=char(0x80|(cp&63));} else if(cp<0x10000){s+=char(0xE0|cp>>12);s+=char(0x80|((cp>>6)&63));s+=char(0x80|(cp&63));} else {s+=char(0xF0|cp>>18);s+=char(0x80|((cp>>12)&63));s+=char(0x80|((cp>>6)&63));s+=char(0x80|(cp&63));} return s; }
 static std::string M(uint32_t cp){ return toUtf8(cp); }
 int main(int argc,char**argv){
+  loadFonts();
   const char*mode=argc>1?argv[1]:"plain";
   if(!strcmp(mode,"plain")){
     // regression battery: text WITHOUT marks must be identical in old and new code
@@ -61,7 +70,7 @@ int main(int argc,char**argv){
   if(!strcmp(mode,"render")){   // render <layout> <c1> <c2> <hex text1> <hex text2>  -> grid rows (digits), first 64 columns plus width
     auto unhex=[&](const char*h){ std::string o; for(size_t i=0;h[i]&&h[i+1];i+=2){ unsigned v; sscanf(h+i,"%2x",&v); o+=char(v);} return String(o); };
     uint8_t layout=atoi(argv[2]),c1=atoi(argv[3]),c2=atoi(argv[4]); String a=unhex(argv[5]),b=unhex(argv[6]); uint16_t W;
-    Grid g=renderFull(a,layout==1?&b:nullptr,layout,c1,c2,W); Grid h=renderStream(a,layout==1?&b:nullptr,layout,c1,c2,W);
+    const bool two=rbTwoLine(layout); Grid g=renderFull(a,two?&b:nullptr,layout,c1,c2,W); Grid h=renderStream(a,two?&b:nullptr,layout,c1,c2,W);
     if(g!=h){ printf("STREAM-MISMATCH\n"); return 2; }
     printf("W=%u\n",W); for(int y=0;y<16;++y){ for(uint16_t x=0;x<min<uint16_t>(W,64);++x){ uint8_t c=g[y][x]; putchar(c?'0'+c:'.'); } putchar('\n'); }
     return 0; }

@@ -5,7 +5,7 @@ Aufruf: python tests/host_routes_0804.py"""
 import re, sys
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
-FW = ROOT / 'firmware/RavestickBoard_v0_8_5_3'
+FW = ROOT / 'firmware/RavestickBoard_v0_9_0'
 src = '\n'.join(p.read_text(encoding='utf-8') for p in sorted(FW.glob('*.ino')) + sorted(FW.glob('*.h')) if 'WebUI' not in p.name)
 doc = (ROOT / 'docs/KURZBEFEHLE.md').read_text(encoding='utf-8')
 fails = []
@@ -36,7 +36,7 @@ for meth, path, req, opt in rows:
 qt = body('queueText')
 check('web.hasArg("color") ? web.arg("color").toInt() : 7' in qt, 'Lauftext: Farbe fehlt -> 7 (weiß)')
 check('web.hasArg("mode") ? web.arg("mode") : String("scroll")' in qt, 'Lauftext: Modus fehlt -> scroll')
-check('web.hasArg("layout") ? constrain(web.arg("layout").toInt(), 0, 4) : 3' in qt, 'Lauftext: Schrift fehlt -> 3 (Original - Normal)')
+check('constrain(web.arg("layout").toInt(), 0, 4)) : 3;' in qt, 'Lauftext: Schrift fehlt -> 3 (Original - Normal)')
 # Kurzwahl 1..8, Animation-ID 1..9999
 check(re.search(r'RB42_SHORTCUT_COUNT\s*=\s*8\b', src) is not None and 'slot<1||slot>RB42_SHORTCUT_COUNT' in body('v042RunShortcut'), 'Kurzwahl: slot 1 bis 8')
 rid = src[src.index('static uint32_t rb61RequestId()'):][:400]

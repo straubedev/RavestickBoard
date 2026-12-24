@@ -6,7 +6,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" name="viewport"/>
 <meta content="#11141c" name="theme-color"/>
-<title>RavestickBoard · v0.8.5.3-dev</title>
+<title>RavestickBoard · v0.9.0-dev</title>
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"/><link rel="icon" type="image/png" href="/favicon.ico"/>
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-title" content="RavestickBoard"/>
@@ -817,9 +817,64 @@ html.ad-lock,html.ad-lock body{overflow:hidden!important;overscroll-behavior:non
 #animDraw.ad-large .ad-more{bottom:100%;margin-bottom:8px}
 #animDraw.ad-large .ad-tools .tiny{min-width:46px}
 @media(min-width:1000px){html{overflow-y:scroll;scrollbar-gutter:stable}}
+
+/* ---- Eigene Schriften ---- */
+.rbz-chips .rbz-own,.rbz-ownlist{grid-column:1/-1}
+.rbz-ownlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.rbz-ownlist .chip{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.library-row.rb-font-gone{border-color:#c0645f}.library-row.rb-font-gone small{color:#f09a94}
+.rb-font-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:8px}.settings-section .rb-font-sub{margin:18px 0 4px}
+#rbFontExtra{margin-top:8px}#rbFontSection .library-row button{background:var(--rb-btn);color:var(--rb-ink);width:38px;height:38px;border-radius:9px;display:grid;place-items:center}
+.rb-font-btn{display:inline-flex;align-items:center;gap:8px;background:var(--rb-accent);color:var(--rb-accent-ink);font-weight:800;font-size:13px;padding:11px 15px;border-radius:10px;cursor:pointer}
+.rb-font-btn svg{width:18px;height:18px}.rb-font-btn.is-disabled{opacity:.45;pointer-events:none}.rb-font-btn:focus-within{outline:2px solid var(--rb-accent);outline-offset:2px}
+#fontDlg{position:fixed;inset:0;z-index:120;background:var(--rb-page-bg,#11141c);display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+#fontDlg.hidden,#fontDlg .hidden{display:none}
+#fontDlg>*{width:100%;max-width:640px;margin:0 auto;box-sizing:border-box}
+.fe-head{display:flex;align-items:center;gap:12px;padding:10px 14px}.fe-head button{flex:none;width:42px;height:42px;padding:0;display:grid;place-items:center}
+.fe-head strong{display:block;font-size:17px}.fe-head small{display:block;color:var(--rb-hint);font-size:12px;line-height:1.35}
+.fe-body{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:4px 14px 18px}
+#feList,#feGlyph{display:grid;gap:12px}
+#feSample,#feSample2{display:block;width:100%;height:auto;border-radius:10px}
+.fe-seg{display:grid;grid-template-columns:1fr 1fr;gap:6px}.fe-seg button{background:var(--rb-btn);color:var(--rb-ink);font-size:13px;padding:10px 4px}
+.fe-seg button.on,.fe-tools button.on{background:var(--rb-accent);color:var(--rb-accent-ink)}
+.fe-info{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--rb-label);font-size:12px}
+#feOnly{flex:none;padding:8px 11px;background:var(--rb-btn);color:var(--rb-ink)}#feOnly.on{background:var(--rb-accent);border-color:var(--rb-accent);color:var(--rb-accent-ink)}
+.fe-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(50px,1fr));gap:5px}.fe-grid .empty-state{grid-column:1/-1}
+.fe-cell{min-width:0;min-height:54px;padding:3px;background:var(--rb-field);border:2px solid var(--rb-panel-line);border-radius:9px;display:grid;place-items:center;font-size:20px;color:var(--rb-hint)}
+.fe-cell canvas{display:block;max-width:100%}.fe-cell.cut{border-color:var(--rb-danger)}.fe-cell.miss{border:2px dashed var(--rb-accent)}
+.fe-legend{display:flex;gap:16px;font-size:12px;color:var(--rb-label)}.fe-legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+.fe-legend .cut{border:2px solid var(--rb-danger)}.fe-legend .miss{border:2px dashed var(--rb-accent)}
+.fe-add{display:grid;grid-template-columns:1fr 46px;gap:8px}.fe-add button{padding:0;display:grid;place-items:center}
+.fe-canvas{display:grid;place-items:center;background:var(--rb-panel);border:1px solid var(--rb-panel-line);border-radius:14px;padding:12px}
+#feCanvas{display:block;touch-action:none;cursor:crosshair}
+.fe-tools{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.fe-tools button{padding:0;height:44px;display:grid;place-items:center;background:var(--rb-btn);color:var(--rb-ink)}
+.fe-width{display:flex;gap:8px;align-items:center}.fe-width span{flex:1;text-align:center;font-size:13px;color:var(--rb-label)}.fe-width button{min-width:52px;min-height:42px}#feReset{flex:1}
+.fe-foot{display:grid;grid-template-columns:1fr 1.5fr;gap:8px;padding:10px 14px 12px}.fe-foot button{min-height:46px}
+
+/* ---- Hochformat am Handy. Webseiten können das Drehen auf dem iPhone nicht sperren, deshalb ein Hinweis über allem.
+   Höhe bis 500 und Breite 560 bis 960 trifft nur quer gehaltene Handys: kein Tablet, kein Laptop und kein Hochformat mit
+   eingeblendeter Tastatur. Der Frame-Editor braucht das Querformat und bleibt frei. ---- */
+#rbTurn{display:none}
+@media(orientation:landscape) and (max-height:500px) and (min-width:560px) and (max-width:960px) and (pointer:coarse){
+ #rbTurn{position:fixed;inset:0;z-index:400;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;text-align:center;background:var(--rb-page-bg,#11141c)}
+ #rbTurn svg{width:52px;height:52px;color:var(--rb-accent)}#rbTurn strong{font-size:18px}#rbTurn p{margin:0;font-size:13px;color:var(--rb-hint)}
+ body:has(#animDraw:not(.hidden)) #rbTurn{display:none}
+}
+
+/* ---- Weiche Scrollkante ---- */
+.app-header{border-bottom-color:transparent}
+.app-header::after,.clk-sticky::after,#view-editor .preview-sticky::after{content:'';position:absolute;left:-2px;right:-2px;top:100%;height:22px;pointer-events:none;opacity:0;transition:opacity .15s;background:linear-gradient(var(--rb-page-bg,#11141c) 10%,rgba(17,20,28,.7) 45%,rgba(17,20,28,0))}
+body.rb-scrolled .app-header::after,body.rb-scrolled .clk-sticky::after,body.rb-scrolled #view-editor .preview-sticky::after{opacity:1}
+body[data-rb-view='clock'] .app-header::after,body[data-rb-view='editor'] .app-header::after{display:none}
+#view-editor .preview-sticky{box-shadow:0 0 0 6px var(--rb-page-bg,#11141c)}
+#view-editor .preview-sticky::before{content:'';position:absolute;left:-7px;right:-7px;bottom:100%;height:10px;background:var(--rb-page-bg,#11141c)}
+#view-editor .preview-sticky::after{top:calc(100% + 5px)}
+.rb-fade-t{--rb-ft:24px}.rb-fade-b{--rb-fb:24px}
+.rb-fade-t,.rb-fade-b{-webkit-mask-image:linear-gradient(#0000,#000 var(--rb-ft,0px),#000 calc(100% - var(--rb-fb,0px)),#0000);mask-image:linear-gradient(#0000,#000 var(--rb-ft,0px),#000 calc(100% - var(--rb-fb,0px)),#0000)}
+@media(min-width:1000px){.app-header::after{display:none}}
 </style></head>
 <body class="home-active" data-rb-view="home"><div id="rbBootScreen" class="rb-initial-loading" role="status" aria-live="polite"><span class="rb-boot-mark" aria-hidden="true"><svg aria-hidden="true" class="rb-lucide" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M4 13c3.5-2 8-2 10 2a5.5 5.5 0 0 1 8 5"></path><path d="M5.15 17.89c5.52-1.52 8.65-6.89 7-12C11.55 4 11.5 2 13 2c3.22 0 5 5.5 5 8 0 6.5-4.2 12-10.49 12C5.11 22 2 22 2 20c0-1.5 1.14-1.55 3.15-2.11Z"></path></svg></span><span>RavestickBoard wird geladen …</span></div><main id="appShell">
-<header class="app-header"><button aria-controls="mainMenu" aria-expanded="false" aria-label="Menü öffnen" class="logo" id="bananaMenu" type="button" data-rb-icon="banana" data-rb-painted="banana"><svg class="rb-lucide" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13c3.5-2 8-2 10 2a5.5 5.5 0 0 1 8 5"/><path d="M5.15 17.89c5.52-1.52 8.65-6.89 7-12C11.55 4 11.5 2 13 2c3.22 0 5 5.5 5 8 0 6.5-4.2 12-10.49 12C5.11 22 2 22 2 20c0-1.5 1.14-1.55 3.15-2.11Z"/></svg></button><div><h1>RavestickBoard <span class="version">v0.8.5.3-dev</span></h1><div class="sub">CoolLEDX · ESP32-C3 <span class="rb-ble" id="rbBle" data-state="idle" data-rb-icon="bluetooth" role="img" aria-label="LED-Tafel: noch kein Verbindungsversuch seit dem Start" title="LED-Tafel: noch kein Verbindungsversuch seit dem Start"></span><span id="rbConnectionStatus" hidden>WLAN-Verbindung prüfen</span></div></div></header>
+<header class="app-header"><button aria-controls="mainMenu" aria-expanded="false" aria-label="Menü öffnen" class="logo" id="bananaMenu" type="button" data-rb-icon="banana" data-rb-painted="banana"><svg class="rb-lucide" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13c3.5-2 8-2 10 2a5.5 5.5 0 0 1 8 5"/><path d="M5.15 17.89c5.52-1.52 8.65-6.89 7-12C11.55 4 11.5 2 13 2c3.22 0 5 5.5 5 8 0 6.5-4.2 12-10.49 12C5.11 22 2 22 2 20c0-1.5 1.14-1.55 3.15-2.11Z"/></svg></button><div><h1>RavestickBoard <span class="version">v0.9.0-dev</span></h1><div class="sub">CoolLEDX · ESP32-C3 <span class="rb-ble" id="rbBle" data-state="idle" data-rb-icon="bluetooth" role="img" aria-label="LED-Tafel: noch kein Verbindungsversuch seit dem Start" title="LED-Tafel: noch kein Verbindungsversuch seit dem Start"></span><span id="rbConnectionStatus" hidden>WLAN-Verbindung prüfen</span></div></div></header>
 
 
 
@@ -1047,9 +1102,17 @@ html.ad-lock,html.ad-lock body{overflow:hidden!important;overscroll-behavior:non
 <div class="panel"><h2>Einstellungen</h2>
 <div class="settings-section" id="v42SettingsBackup">
 <div class="label">Bibliothek &amp; Datensicherung</div>
-<p class="hint">Texte, Blocktexte, Programme, Animationen und Kurzwahlen als JSON sichern. Das WLAN-Passwort ist nicht enthalten.</p>
+<p class="hint">Texte, Blocktexte, Programme, Animationen, Kurzwahlen und eigene Schriften als JSON sichern. Das WLAN-Passwort ist nicht enthalten.</p>
 </div>
 <p class="tiny muted">Beim Import werden bestehende Einträge nicht automatisch überschrieben.</p>
+<div class="settings-section" id="rbFontSection"><div class="label">Eigene Schriften</div>
+<p class="hint">Pixelschriften im Format BDF importieren, höchstens 16 Pixel hoch. Sie stehen danach unten in jeder Schriftauswahl.</p>
+<div id="rbFontList" role="list"></div>
+<div class="rb-font-row"><label class="rb-font-btn" id="rbFontImport" data-rb-icon="file-up">Schrift importieren<input type="file" id="rbFontFile" class="visually-hidden"/></label><span class="tiny muted" id="rbFontState"></span></div>
+<div class="label rb-font-sub">Eingebaute Schriften erweitern</div>
+<p class="tiny muted">Fehlt dir ein Zeichen, zum Beispiel ¥, kannst du es selbst zeichnen.</p>
+<div id="rbFontExtra" role="list"></div>
+</div>
 <div class="settings-section" id="rbSignSection"><div class="label">LED-Tafel</div>
 <div class="rb-sign-now" id="rbSignNow" data-kind="0"><span id="rbSignNowIcon" data-rb-icon="antenna"></span><div style="min-width:0"><strong id="rbSignName">Tafel wird abgefragt …</strong><div class="tiny muted" id="rbSignSub"></div></div></div>
 <div class="rb-sign-actions"><button type="button" class="primary" id="rbSignScan" data-rb-icon="antenna"><span id="rbSignScanLabel">Tafel suchen</span></button><button type="button" class="secondary" id="rbSignBack" data-rb-icon="arrow-left" hidden><span>Zurück zu meiner Tafel</span></button><button type="button" class="secondary" id="rbSignForget" data-rb-icon="trash" hidden><span>Meine Tafel entfernen</span></button></div>
@@ -1089,7 +1152,7 @@ html.ad-lock,html.ad-lock body{overflow:hidden!important;overscroll-behavior:non
 <p class="tiny muted">Jedes Frame zeigt seine Nummer (01, 02, 03 …) in der Mitte, so sieht man, wie viele Frames ankommen und wo die Schleife endet. Der Balken wandert von links nach rechts, oben links leuchtet ein roter und unten rechts ein blauer Eckpixel. Standardzeiten: Farben 700 ms, Balken 60 ms, Grenze 300 ms. Zum bequemen Lesen der Nummer reichen 300 ms oder mehr. Die 80-Frames-Probe ist absichtlich zu groß: Die Tafel soll sie mit einem Fehlercode ablehnen, der danach im Diagnoseprotokoll steht.</p>
 </div>
 <p class="tiny muted">Vortest Uhr: zeigt zwei Bilder (01 und 02) mit je 60 Sekunden. Zeigt die Tafel 01 etwa eine Minute lang, danach 02 und beginnt dann wieder bei 01, kann die Uhr mit einer Minute je Bild laufen. Die Zeit je Frame lässt sich hier bis 60000 ms eintragen.</p>
-<p class="tiny muted" style="margin-top:20px">RavestickBoard · v0.8.5.3-dev</p></div>
+<p class="tiny muted" style="margin-top:20px">RavestickBoard · v0.9.0-dev</p></div>
 </section><aside id="rbDock" class="rb-dock" aria-label="Tafelsteuerung">
  <div class="pixel-range" role="group" aria-label="Globale Helligkeit"><span class="rb-range-icon" data-rb-icon="sunset" aria-hidden="true" data-rb-painted="sunset"><svg class="rb-lucide" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 10V2"/><path d="m4.93 10.93 1.41 1.41"/><path d="M2 18h2"/><path d="M20 18h2"/><path d="m19.07 10.93-1.41 1.41"/><path d="M22 22H2"/><path d="m16 6-4 4-4-4"/><path d="M16 18a4 4 0 0 0-8 0"/></svg></span><input aria-label="Helligkeit" data-global="brightness" id="dockBrightness" min="1" max="100" type="range" value="75"/><b data-global-label="brightness">75 %</b><span class="rb-range-icon" data-rb-icon="sunrise" aria-hidden="true" data-rb-painted="sunrise"><svg class="rb-lucide" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v8"/><path d="m4.93 10.93 1.41 1.41"/><path d="M2 18h2"/><path d="M20 18h2"/><path d="m19.07 10.93-1.41 1.41"/><path d="M22 22H2"/><path d="m8 6 4-4 4 4"/><path d="M16 18a4 4 0 0 0-8 0"/></svg></span></div>
  <div class="pixel-range rb-dock-speed" role="group" aria-label="Globale Geschwindigkeit"><span class="rb-range-icon" data-rb-icon="snail" aria-hidden="true" data-rb-painted="snail"><svg class="rb-lucide" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 13a6 6 0 1 0 12 0 4 4 0 1 0-8 0 2 2 0 0 0 4 0"/><circle cx="10" cy="13" r="8"/><path d="M2 21h12c4.4 0 8-3.6 8-8V7a2 2 0 1 0-4 0v6"/><path d="M18 3 19.1 5.2"/><path d="M22 3 20.9 5.2"/></svg></span><input aria-label="Geschwindigkeit" data-global="speed" id="dockSpeed" min="1" max="100" type="range" value="80"/><b data-global-label="speed">80 / 100</b><span class="rb-range-icon" data-rb-icon="rabbit" aria-hidden="true" data-rb-painted="rabbit"><svg class="rb-lucide" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 16a3 3 0 0 1 2.24 5"/><path d="M18 12h.01"/><path d="M18 21h-8a4 4 0 0 1-4-4 7 7 0 0 1 7-7h.2L9.6 6.4a1 1 0 1 1 2.8-2.8L15.8 7h.2c3.3 0 6 2.7 6 6v1a2 2 0 0 1-2 2h-1a3 3 0 0 0-3 3"/><path d="M20 8.54V4a2 2 0 1 0-4 0v3"/><path d="M7.612 12.524a3 3 0 1 0-1.6 4.3"/></svg></span></div>
@@ -1112,7 +1175,7 @@ html.ad-lock,html.ad-lock body{overflow:hidden!important;overscroll-behavior:non
 <div class="rbz-block" id="rbzColorBlock"><span class="label">Farbe für die Auswahl</span><div class="rbz-swatches" id="rbzColors"></div><span class="rbz-note" id="rbzColorNote"></span></div>
 <div class="rbz-box" id="rbzFontBox">
 <span class="label" id="rbzFontLabel">Schrift für die Auswahl</span>
-<div class="rbz-chips" id="rbzChips" role="group" aria-label="Schrift für die Auswahl"><button type="button" class="chip" data-font="0" aria-pressed="false">Normal</button><button type="button" class="chip" data-font="1" aria-pressed="false">Fett</button><button type="button" class="chip" data-font="2" aria-pressed="false">Engschrift</button><button type="button" class="chip" data-font="3" aria-pressed="false">Mini</button></div>
+<div class="rbz-chips" id="rbzChips" role="group" aria-label="Schrift für die Auswahl"><button type="button" class="chip" data-font="0" aria-pressed="false">Normal</button><button type="button" class="chip" data-font="1" aria-pressed="false">Fett</button><button type="button" class="chip" data-font="2" aria-pressed="false">Engschrift</button><button type="button" class="chip" data-font="3" aria-pressed="false">Mini</button><button type="button" class="chip rbz-own hidden" id="rbzOwn" aria-expanded="false" aria-controls="rbzOwnList">Eigene</button><div class="rbz-ownlist hidden" id="rbzOwnList" role="group" aria-label="Eigene Schriften"></div></div>
 <span class="rbz-note" id="rbzFontHint"></span>
 </div>
 <div class="rbz-box" id="rbzFlowBox">
@@ -1141,6 +1204,33 @@ html.ad-lock,html.ad-lock body{overflow:hidden!important;overscroll-behavior:non
 <p class="rb-anim-err" id="v42ShortcutMsg" role="alert"></p>
 <div class="v42-row" id="v42ShortcutActions"><button class="secondary danger" id="v42ShortcutDelete" type="button" data-rb-only="1" data-rb-icon="trash" title="Kurzwahl löschen" aria-label="Kurzwahl löschen" data-rb-painted="trash"><svg class="rb-lucide" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button><button class="secondary" id="v42ShortcutCancel" type="button" data-rb-only="1" data-rb-icon="undo-dot" title="Abbrechen" aria-label="Abbrechen" data-rb-painted="undo-dot"><svg class="rb-lucide" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 17a9 9 0 0 0-15-6.7L3 13"/><path d="M3 7v6h6"/><circle cx="12" cy="17" r="1"/></svg></button><button class="primary" id="v42ShortcutSave" type="button" data-rb-only="1" data-rb-icon="star-check" title="Kurzwahl speichern" aria-label="Kurzwahl speichern" data-rb-painted="star-check"><svg class="rb-lucide" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19.06 12.501 2.78-2.707a.53.53 0 0 0-.294-.905l-5.166-.755a2.1 2.1 0 0 1-1.595-1.16l-2.31-4.68a.53.53 0 0 0-.95.001L9.216 6.974a2.1 2.1 0 0 1-1.597 1.16l-5.165.755a.53.53 0 0 0-.294.906l3.736 3.637a2.1 2.1 0 0 1 .611 1.879l-.88 5.139a.53.53 0 0 0 .769.56l4.617-2.428.027-.014"/><path d="m15 18 2 2 4-4"/></svg></button></div></div></div>
 <div aria-live="polite" class="toast" id="status" role="status" aria-atomic="true" hidden></div><div aria-label="Symbole auswählen" aria-modal="true" class="symbol-modal hidden" id="symbolOverlay" role="dialog"><div class="symbol-sheet"><div class="sym-grip" id="symGrip" role="separator" aria-orientation="horizontal" aria-label="Fensterhöhe ändern (ziehen; Doppeltipp = automatisch)" tabindex="0"><span></span></div><div class="symbol-head"><b>Symbol einfügen<span id="symFlash" aria-live="polite"></span></b><button aria-label="Symbolauswahl schließen" class="secondary" id="symbolClose" type="button" title="Schließen" data-rb-icon="x" data-rb-only="1"></button></div><div class="sym-tabs" id="symTabs" role="tablist" aria-label="Kategorien"></div><label class="sym-search"><span data-rb-icon="search" data-rb-only="1" aria-hidden="true"></span><input id="symSearch" type="search" placeholder="Suchen …" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Symbole suchen"></label><div class="sym-scroll" id="symbolCategories"></div></div></div></main>
+<div id="rbTurn" role="alert"><span data-rb-icon="smartphone" data-rb-only="1" aria-hidden="true"></span><strong>Bitte ins Hochformat drehen</strong><p>Dein Stand bleibt erhalten. Nur der Frame-Editor nutzt das Querformat.</p></div>
+<div id="fontDlg" class="hidden" role="dialog" aria-modal="true" aria-labelledby="feTitle">
+<div class="fe-head"><button type="button" id="feBack" class="secondary" data-rb-icon="arrow-left" data-rb-only="1" title="Zurück" aria-label="Zurück"></button><div><strong id="feTitle"></strong><small id="feSub"></small></div></div>
+<div class="fe-body" id="feBody">
+<div id="feList">
+<div class="field" id="feNameField"><label for="feName">Name</label><input id="feName" type="text" maxlength="40" autocomplete="off" spellcheck="false"/></div>
+<div class="field" id="fePresetField"><label for="fePreset">Zeichenvorauswahl</label><select id="fePreset"></select></div>
+<label class="rb-sign-all" id="feMoreRow"><input type="checkbox" id="feMore"/> <span id="feMoreText"></span></label>
+<canvas id="feSample" width="512" height="128" role="img" aria-label="Vorschau auf der Tafel"></canvas>
+<div class="fe-seg" id="feView" role="group" aria-label="Darstellung"><button type="button" data-view="one">Einzeilig</button><button type="button" data-view="two">Zweizeilig</button></div>
+<div class="fe-info"><span id="feInfo" aria-live="polite"></span><button type="button" class="chip" id="feOnly" aria-pressed="false"></button></div>
+<div class="fe-grid" id="feGrid"></div>
+<div class="fe-legend" id="feLegend"><span><i class="cut"></i>abgeschnitten</span><span><i class="miss"></i>fehlt</span></div>
+<div class="field"><label for="feAdd">Zeichen hinzufügen</label><div class="fe-add"><input id="feAdd" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="z. B. ¥"/><button type="button" id="feAddBtn" class="secondary" data-rb-icon="plus" data-rb-only="1" title="Zeichen hinzufügen" aria-label="Zeichen hinzufügen"></button></div></div>
+</div>
+<div id="feGlyph" class="hidden">
+<div class="fe-seg" id="feView2" role="group" aria-label="Darstellung"><button type="button" data-view="one">Einzeilig</button><button type="button" data-view="two">Zweizeilig</button></div>
+<div class="fe-canvas"><canvas id="feCanvas" aria-label="Zeichenfeld"></canvas></div>
+<div class="fe-tools" id="feTools"><button type="button" data-fe-tool="pen" data-rb-icon="pencil" data-rb-only="1" title="Stift" aria-label="Stift"></button><button type="button" data-fe-tool="eraser" data-rb-icon="eraser" data-rb-only="1" title="Radierer" aria-label="Radierer"></button><button type="button" data-fe-move="-1,0" data-rb-icon="arrow-left" data-rb-only="1" title="Nach links schieben" aria-label="Nach links schieben"></button><button type="button" data-fe-move="0,-1" data-rb-icon="arrow-up" data-rb-only="1" title="Nach oben schieben" aria-label="Nach oben schieben"></button><button type="button" data-fe-move="0,1" data-rb-icon="arrow-down" data-rb-only="1" title="Nach unten schieben" aria-label="Nach unten schieben"></button><button type="button" data-fe-move="1,0" data-rb-icon="arrow-right" data-rb-only="1" title="Nach rechts schieben" aria-label="Nach rechts schieben"></button><button type="button" id="feUndo" data-rb-icon="undo-2" data-rb-only="1" title="Rückgängig" aria-label="Rückgängig"></button></div>
+<div class="fe-width" id="feWidthRow"><button type="button" class="secondary" id="feNarrow" aria-label="Schmaler">−</button><span id="feWidth"></span><button type="button" class="secondary" id="feWide" aria-label="Breiter">+</button></div>
+<div class="fe-width"><button type="button" class="secondary" id="feReset" data-rb-icon="undo-dot">Zurück zum Original</button><button type="button" class="secondary danger" id="feRemove" data-rb-icon="trash" data-rb-only="1" title="Zeichen entfernen" aria-label="Zeichen entfernen"></button></div>
+<canvas id="feSample2" width="512" height="128" role="img" aria-label="Vorschau auf der Tafel"></canvas>
+</div>
+</div>
+<div class="fe-foot" id="feFootList"><button type="button" class="secondary" id="feCancel" data-rb-icon="x">Abbrechen</button><button type="button" class="primary" id="feSave" data-rb-icon="save">Speichern</button></div>
+<div class="fe-foot hidden" id="feFootGlyph"><button type="button" class="secondary" id="feDrop" data-rb-icon="x">Verwerfen</button><button type="button" class="primary" id="feTake" data-rb-icon="check">Übernehmen</button></div>
+</div>
 <div id="animDraw" class="hidden" role="dialog" aria-modal="true" aria-label="Bilder zeichnen">
 <div class="ad-top">
 <button id="adBack" type="button" class="secondary" data-rb-icon="arrow-left" data-rb-only="1" title="Abbrechen" aria-label="Abbrechen"></button>
@@ -1569,10 +1659,32 @@ function rbSymDefaults(){for(const [id,ch] of RB_CH){const cnt=new Array(8).fill
 const RB_APOSTROPHES=new Set([0x2018,0x2019,0x201B,0x02BC,0x2032,0xB4,0x60]);
 const RB_QUOTES=new Set([0x201C,0x201D,0x201E,0x201F,0x2033]);
 function rbPunctSame(c){if(c.length!==1)return c;const n=c.charCodeAt(0);if(RB_APOSTROPHES.has(n))return "'";if(RB_QUOTES.has(n))return '"';if((n>=0x2010&&n<=0x2015)||n===0x2212)return '-';return c;}
-function displayCode(c,style){c=rbPunctSame(c);if(style!==1&&style!==2)return c;return c==='ß'?'ẞ':c.toLocaleUpperCase('de-DE');}
-function tokenWidth(c,style){const icon=iconFor(c);if(icon)return bounds[icon.id].width;const original=style===3?originalFonts.normal[c.codePointAt(0)]:style===4?originalFonts.bold[c.codePointAt(0)]:null;return original?.width||(c===' '&&(style===1||style===2)?2:5);}
-function tokenGap(c){return c==='🌹'||c==='🌼'?0:1;}
-function linePixels(line,style){const a=codepoints(line).map(c=>displayCode(c,style));return a.reduce((n,c,i)=>n+tokenWidth(c,style)+(i+1<a.length?tokenGap(c):0),0);}
+/* ---- Eigene Schriften (Datenformat: RavestickBoard_Font.h). Schriftdarstellung 20+Nr. einzeilig, 100+Nr. zweizeilig;
+   Nr. 0 ist der Entwurf im Schrifteditor. Schriftmarke im Text: U+E400+Nr. Nr. 101 bis 103: Zusatzzeichen eingebauter Schriften. ---- */
+const RBF={items:[],max:10,ready:false,loaded:false,data:new Map(),extra:[]};
+const RBF_MISSING=0xFFFF,RBF_ID_MAX=79;
+const rbOwnOne=l=>l>=20&&l<=20+RBF_ID_MAX,rbOwnTwo=l=>l>=100&&l<=100+RBF_ID_MAX,rbOwn=l=>rbOwnOne(l)||rbOwnTwo(l);
+const rbOwnId=l=>rbOwnTwo(l)?l-100:l-20;
+const rbTwo=l=>l===1||rbOwnTwo(l);                       // zwei Zeilen untereinander
+const rbLayoutForm=l=>[0,1,2,3,4].includes(l)||rbOwn(l);
+const rbTop2=l=>rbOwnTwo(l)?(RBF.data.get(rbOwnId(l))?.shift??8):8;   // Oberkante der zweiten Zeile
+const rbFontOf=l=>rbOwn(l)?RBF.data.get(rbOwnId(l)):null;
+/* Großbuchstabe für zweizeilige Schriften, gleiche Regeln wie rbFontUpper() in der Firmware */
+function rbfUpper(n){
+ if((n>=97&&n<=122)||(n>=0xE0&&n<=0xFE&&n!==0xF7))return n-32;
+ if(n===0xDF)return 0x1E9E;if(n===0xFF)return 0x178;if(n===0x131)return 73;
+ if((n>=0x100&&n<=0x137)||(n>=0x14A&&n<=0x177)||n===0x490||n===0x491)return n&~1;
+ if((n>=0x139&&n<=0x148)||(n>=0x179&&n<=0x17E))return n&1?n:n-1;
+ if(n>=0x430&&n<=0x44F)return n-32;if(n>=0x450&&n<=0x45F)return n-80;return n;}
+function rbfShown(c,l){
+ const f=rbFontOf(l),n=c.codePointAt(0),has=x=>!!f&&x<RBF_MISSING&&f.glyphs.has(x);
+ if(rbOwnTwo(l)){const up=rbfUpper(n);if(up!==n&&(has(up)||!has(n)))return String.fromCodePoint(up);}
+ const same=rbPunctSame(c);return same!==c&&!has(n)?same:c;}
+function rbfGlyph(c,l){const f=rbFontOf(l),n=c.codePointAt(0);return f?((n<RBF_MISSING?f.glyphs.get(n):null)||f.glyphs.get(RBF_MISSING)||null):null;}
+function displayCode(c,style){if(rbOwn(style))return rbfShown(c,style);c=rbPunctSame(c);if(style!==1&&style!==2)return c;return c==='ß'?'ẞ':c.toLocaleUpperCase('de-DE');}
+function tokenWidth(c,style){const icon=iconFor(c);if(icon)return bounds[icon.id].width;if(rbOwn(style)){const g=rbfGlyph(c,style);return g?g.adv:5;}const original=style===3?originalFonts.normal[c.codePointAt(0)]:style===4?originalFonts.bold[c.codePointAt(0)]:null;return original?.width||(c===' '&&(style===1||style===2)?2:5);}
+function tokenGap(c,style){return c==='🌹'||c==='🌼'||(rbOwn(style)&&!iconFor(c))?0:1;}   // eigene Schriften: Abstand steckt in der Laufweite
+function linePixels(line,style){const a=codepoints(line).map(c=>displayCode(c,style));return a.reduce((n,c,i)=>n+tokenWidth(c,style)+(i+1<a.length?tokenGap(c,style):0),0);}
 function glyph(c){return font[c.codePointAt(0)]||FONT_FALLBACK;}
 function hexColor(n){return COLORS.find(c=>c[1]===Number(n))?.[2]||'#ffffff';}
 function samplePage(){return {line1:'',line2:'',layout:3,align:1,color1:6,color2:7,duration:7};}
@@ -1580,20 +1692,20 @@ function makeSwatches(root,selected,onChange){root.replaceChildren();for(const [
 function setTab(next){tab=next;if(next==='pages'&&rbHX.page.idx<0)rbHReset();try{localStorage.setItem('rb03-tab',tab);}catch(e){}$('tabScroll').classList.toggle('active',next==='scroll');$('tabPages').classList.toggle('active',next==='pages');$('scrollEditor').classList.toggle('hidden',next!=='scroll');$('pagesEditor').classList.toggle('hidden',next!=='pages');$('previewTools').classList.toggle('hidden',next==='pages');$('previewSpeedHint').classList.toggle('hidden',next==='pages');$('previewCaption').textContent='';restartPreview();draw();v42EditorMode(v42EditorOrigin); }
 $('tabScroll').onclick=()=>setTab('scroll');$('tabPages').onclick=()=>setTab('pages');
 function drawDots(context,pitch){context.fillStyle='#080b10';context.fillRect(0,0,W*pitch,H*pitch);for(let x=0;x<W;x++)for(let y=0;y<H;y++){context.beginPath();context.arc((x+.5)*pitch,(y+.5)*pitch,pitch*.27,0,Math.PI*2);context.fillStyle='#28303a';context.fill();}}
-function drawLine(context,line,color,align,yTop,scale,pitch,leftOverride=null,style=0){const chars=codepoints(line).map(c=>displayCode(c,style)),width=linePixels(line,style);let x0=leftOverride!==null?leftOverride:align===0?0:align===2?W-width:Math.floor((W-width)/2);function led(x,y,n){if(x<0||x>=W||y<0||y>=H)return;context.fillStyle=hexColor(n);context.beginPath();context.arc((x+.5)*pitch,(y+.5)*pitch,pitch*.34,0,Math.PI*2);context.fill();}for(const c of chars){const icon=iconFor(c);if(icon){const b=bounds[icon.id];for(let y=0;y<16;y++)for(let x=b.min;x<=b.max;x++){const clr=spritePixel(icon.id,x,y);if(clr)led(x0+x-b.min,y,symColor(icon,clr,0));}}else if(style===3||style===4){const g=(style===3?originalFonts.normal:originalFonts.bold)[c.codePointAt(0)];if(g)for(let y=0;y<16;y++)for(let x=0;x<g.width;x++)if(g.rows[y]&(1<<(g.width-1-x)))led(x0+x,y,color);}else{const rows=glyph(c);for(let ry=0;ry<7;ry++)for(let rx=0;rx<5;rx++){if(!(rows[ry]&(1<<(4-rx))))continue;for(let dy=0;dy<scale;dy++)led(x0+rx,yTop+ry*scale+dy,color);}}x0+=tokenWidth(c,style)+tokenGap(c);}}
-const rbMarked=t=>/[\u0090-\u009e]/.test(t||'');
+function drawLine(context,line,color,align,yTop,scale,pitch,leftOverride=null,style=0){const chars=codepoints(line).map(c=>displayCode(c,style)),width=linePixels(line,style);let x0=leftOverride!==null?leftOverride:align===0?0:align===2?W-width:Math.floor((W-width)/2);function led(x,y,n){if(x<0||x>=W||y<0||y>=H)return;context.fillStyle=hexColor(n);context.beginPath();context.arc((x+.5)*pitch,(y+.5)*pitch,pitch*.34,0,Math.PI*2);context.fill();}for(const c of chars){const icon=iconFor(c);if(icon){const b=bounds[icon.id];for(let y=0;y<16;y++)for(let x=b.min;x<=b.max;x++){const clr=spritePixel(icon.id,x,y);if(clr)led(x0+x-b.min,y,symColor(icon,clr,0));}}else if(style===3||style===4){const g=(style===3?originalFonts.normal:originalFonts.bold)[c.codePointAt(0)];if(g)for(let y=0;y<16;y++)for(let x=0;x<g.width;x++)if(g.rows[y]&(1<<(g.width-1-x)))led(x0+x,y,color);}else{const rows=glyph(c);for(let ry=0;ry<7;ry++)for(let rx=0;rx<5;rx++){if(!(rows[ry]&(1<<(4-rx))))continue;for(let dy=0;dy<scale;dy++)led(x0+rx,yTop+ry*scale+dy,color);}}x0+=tokenWidth(c,style)+tokenGap(c,style);}}
+const rbMarked=t=>/[\u0090-\u009e\ue400-\ue44f]/.test(t||'');
 function rbPageLineTokens(enc,color,layout){const d=rbDecode(enc,layout);return rbTokensOf(d.text,d.c,d.f,color,layout);}
 function rbPageLinePx(enc,layout){return rbMarked(enc)?rbTokenX(rbPageLineTokens(enc,7,layout)).width:linePixels(enc,layout);}
 function drawPage(context,p,pitch){drawDots(context,pitch);if(!fontReady||!p)return;const style=Number(p.layout);
- if(!rbMarked(p.line1)&&!rbMarked(p.line2)){drawLine(context,p.line1,p.color1,Number(p.align),style===0?1:style===2?4:0,style===0?2:1,pitch,null,style);if(style===1)drawLine(context,p.line2,p.color2,Number(p.align),8,1,pitch,null,style);return;}
+ if(!rbOwn(style)&&!rbMarked(p.line1)&&!rbMarked(p.line2)){drawLine(context,p.line1,p.color1,Number(p.align),style===0?1:style===2?4:0,style===0?2:1,pitch,null,style);if(style===1)drawLine(context,p.line2,p.color2,Number(p.align),8,1,pitch,null,style);return;}
  /* Zeilen mit Zeichenstilen laufen über den Maler des Lauftexts (gleiche Regeln wie die Firmware) */
  const al=style===2?1:Number(p.align);
- for(const [key,color,top] of (style===1?[['line1',p.color1,0],['line2',p.color2,8]]:[['line1',p.color1,rbTop(style)]])){
+ for(const [key,color,top] of (rbTwo(style)?[['line1',p.color1,0],['line2',p.color2,rbTop2(style)]]:[['line1',p.color1,rbTop(style)]])){
   const tokens=rbPageLineTokens(p[key],Number(color),style),w=rbTokenX(tokens).width,left=al===0?0:al===2?W-w:Math.floor((W-w)/2);
   rbDrawTokens(context,tokens,style,top,left,pitch);}}
-function draw(){if(tab==='pages')drawPage(ctx,pages[selected],PITCH);else{drawDots(ctx,PITCH);if(fontReady){const st=Number($('scrollLayout').value);rbDrawStyled(ctx,'a',PITCH,previewX);if(st===1)rbDrawStyled(ctx,'b',PITCH,previewX);}}}
+function draw(){if(tab==='pages')drawPage(ctx,pages[selected],PITCH);else{drawDots(ctx,PITCH);if(fontReady){const st=Number($('scrollLayout').value);rbDrawStyled(ctx,'a',PITCH,previewX);if(rbTwo(st))rbDrawStyled(ctx,'b',PITCH,previewX);}}}
 function restartPreview(){previewClock=0;previewX=W;previewPage=selected;draw();}
-function tick(now){if(!lastTick)lastTick=now;const dt=Math.min(90,now-lastTick);lastTick=now;if(previewPlaying&&fontReady){if(tab==='scroll'){{previewX-=dt/1000*(4+Number($('scrollSpeed').value)*.26)*previewRate;if(previewX<-Math.max(rbLineWidth('a'),Number($('scrollLayout').value)===1?rbLineWidth('b'):0)-8)previewX=W;}draw();}}requestAnimationFrame(tick);}
+function tick(now){if(!lastTick)lastTick=now;const dt=Math.min(90,now-lastTick);lastTick=now;if(previewPlaying&&fontReady){if(tab==='scroll'){{previewX-=dt/1000*(4+Number($('scrollSpeed').value)*.26)*previewRate;if(previewX<-Math.max(rbLineWidth('a'),rbTwo(Number($('scrollLayout').value))?rbLineWidth('b'):0)-8)previewX=W;}draw();}}requestAnimationFrame(tick);}
 function rb44UpdatePreviewIcons(){
  const p=$('previewToggle'),r=$('previewSpeed');
  p.dataset.rbIcon=previewPlaying?'pause':'play';p.title=previewPlaying?'Pause':'Weiter';p.setAttribute('aria-label',p.title);
@@ -1601,7 +1713,7 @@ function rb44UpdatePreviewIcons(){
  rb43PaintIcons();
 }
 $('previewRestart').onclick=restartPreview;$('previewToggle').onclick=()=>{previewPlaying=!previewPlaying;rb44UpdatePreviewIcons();};$('previewSpeed').onclick=()=>{previewRate=previewRate===1?2:previewRate===2?4:1;rb44UpdatePreviewIcons();};
-function validatePage(p){const style=Number(p.layout),d1=rbDecode(p.line1,style),d2=rbDecode(p.line2,style),n1=codepoints(d1.text).length,n2=codepoints(d2.text).length,bytes=new TextEncoder();if(!d1.text.trim()&&(style!==1||!d2.text.trim()))return ''; if(n1>MAX_LINE||(style===1&&n2>MAX_LINE))return `Pro Zeile sind maximal ${MAX_LINE} Unicode-Zeichen möglich.`;if(bytes.encode(p.line1).length>47||bytes.encode(p.line2).length>47)return 'Maximal 47 UTF-8-Bytes pro Feld. Emojis und Zeichenstile (je 2 Bytes pro Wechsel) benötigen mehr Platz.';const w1=rbPageLinePx(p.line1,style),w2=style===1?rbPageLinePx(p.line2,style):0;if(w1>64||w2>64)return `Inhalt zu breit (${Math.max(w1,w2)} von 64 LED-Spalten). Bitte kürzen oder andere Schrift wählen.`;return '';}
+function validatePage(p){const style=Number(p.layout),d1=rbDecode(p.line1,style),d2=rbDecode(p.line2,style),n1=codepoints(d1.text).length,n2=codepoints(d2.text).length,bytes=new TextEncoder();if(!d1.text.trim()&&(!rbTwo(style)||!d2.text.trim()))return ''; if(n1>MAX_LINE||(rbTwo(style)&&n2>MAX_LINE))return `Pro Zeile sind maximal ${MAX_LINE} Unicode-Zeichen möglich.`;if(bytes.encode(p.line1).length>47||bytes.encode(p.line2).length>47)return 'Maximal 47 UTF-8-Bytes pro Feld. Emojis und Zeichenstile (2 bis 3 Bytes pro Wechsel) benötigen mehr Platz.';const w1=rbPageLinePx(p.line1,style),w2=rbTwo(style)?rbPageLinePx(p.line2,style):0;if(w1>64||w2>64)return `Inhalt zu breit (${Math.max(w1,w2)} von 64 LED-Spalten). Bitte kürzen oder andere Schrift wählen.`;return '';}
 function updateWarning(){if(tab!=='pages'||!pages.length)return;const msg=validatePage(pages[selected]);$('pageWarning').textContent=msg;$('pageWarning').classList.toggle('hidden',!msg);}
 function renderRail(){const rail=$('pageRail');rail.replaceChildren();pages.forEach((p,i)=>{const b=document.createElement('button');b.type='button';b.className='page-card'+(i===selected?' selected':'');const head=document.createElement('div');head.className='page-card-top';const strong=document.createElement('strong');strong.textContent='Seite '+(i+1);head.append(strong);const cn=document.createElement('canvas');cn.width=192;cn.height=48;const g=cn.getContext('2d');drawPage(g,p,3);b.append(head,cn);b.onclick=()=>selectPage(i);rail.append(b);});}
 function v43PaintAlignment(){const value=Number($('pageAlign').value),locked=false;   // auch Mini einzeilig links/mittig/rechts
@@ -1626,9 +1738,9 @@ const RBHX_PAGE_RESET=()=>{rbHX.page.idx=-1;};
 /* Eingabefelder und Stilfelder -> Seite (Text mit Stilmarken); Zeile 2 nur bei Mini zweizeilig mit Marken */
 function rbPageStore(p){
   p=p||pages[selected];if(!p||!rbIsPage())return;
-  p.line1=rbEncode('a');p.line2=Number(p.layout)===1?rbEncode('b'):$('line2').value;
+  p.line1=rbEncode('a');p.line2=rbTwo(Number(p.layout))?rbEncode('b'):$('line2').value;
 }
-function renderSelected(){if(!pages.length)return;const p=pages[selected];$('pageTitle').textContent=`Seite ${selected+1} bearbeiten`;{const h=$('rbBlockHead');if(h)h.textContent=`Blocktext · Seite ${selected+1} von ${MAX_PAGES}`;}rbPageLoad();$('pageLayout').value=String(p.layout);$('pageAlign').value=String(p.align);v43PaintAlignment();document.querySelectorAll('#secondRow,#secondColors').forEach(e=>e.classList.toggle('hidden',Number(p.layout)!==1));$('pageAlign').disabled=false;renderPageColors();$('dirty').textContent=blockDraftDirty?'Nicht in Bibliothek gespeichert':'';updateWarning();renderRail();v43PageToolState();draw();}
+function renderSelected(){if(!pages.length)return;const p=pages[selected];$('pageTitle').textContent=`Seite ${selected+1} bearbeiten`;{const h=$('rbBlockHead');if(h)h.textContent=`Blocktext · Seite ${selected+1} von ${MAX_PAGES}`;}rbPageLoad();rbSetLayout($('pageLayout'),p.layout);$('pageAlign').value=String(p.align);v43PaintAlignment();document.querySelectorAll('#secondRow,#secondColors').forEach(e=>e.classList.toggle('hidden',!rbTwo(Number(p.layout))));$('pageAlign').disabled=false;renderPageColors();$('dirty').textContent=blockDraftDirty?'Nicht in Bibliothek gespeichert':'';updateWarning();renderRail();v43PageToolState();draw();}
 function renderPageColors(){if(!pages.length)return;
  makeSwatches($('pageColors1'),pages[selected].color1,c=>rbPageBaseColor('a',c));
  makeSwatches($('pageColors2'),pages[selected].color2,c=>rbPageBaseColor('b',c));
@@ -1646,7 +1758,7 @@ function changed(){dirty=true;blockDraftDirty=true;$('dirty').textContent='Nicht
  if(id==='line1')rbSync('a');if(id==='line2')rbSync('b');
  if(id==='pageLayout'&&(RBS.a.f.some(x=>x>=0)||RBS.b.f.some(x=>x>=0))){rbSnapshot();RBS.a.f.fill(-1);RBS.b.f.fill(-1);}
  p.layout=Number($('pageLayout').value);p.align=Number($('pageAlign').value);rbPageStore(p);
- document.querySelectorAll('#secondRow,#secondColors').forEach(e=>e.classList.toggle('hidden',p.layout!==1));$('pageAlign').disabled=false;v43PaintAlignment();changed();}));
+ document.querySelectorAll('#secondRow,#secondColors').forEach(e=>e.classList.toggle('hidden',!rbTwo(p.layout)));$('pageAlign').disabled=false;v43PaintAlignment();changed();}));
 let rbBusy=0,rbBusySince=0;
 // Lesende Anfragen, die der ESP32 wegen knappem Speicher mit 503 vertagt, werden nach kurzer Pause wiederholt (höchstens RB_503_TRIES-mal).
 // noRetry=true: der Aufrufer wiederholt selbst (Abruf einer Animation in Teilen).
@@ -1689,10 +1801,10 @@ $('pageDelete').onclick=async()=>{if(pages.length<=1){notify('Mindestens eine Se
 
 $('pageShow').onclick=async()=>{if(!(await saveCurrent()))return;try{const j=await api('/api/program/show',{index:selected});notify(j.message);}catch(e){notify(e.message);}};
 function makeScrollSwatches(){makeSwatches($('scrollColors'),scrollColor,c=>rbGlobalColor('a',c));makeSwatches($('scrollColors2'),scrollColor2,c=>rbGlobalColor('b',c));rbAddPaletteButton();}makeScrollSwatches();
-function scrollCapacity(){const layout=Number($('scrollLayout').value),t1=$('scrollText').value,t2=layout===1?$('scrollLine2').value:'';const chars=codepoints(t1).length+codepoints(t2).length;const cols=Math.max(W,rbLineWidth('a'),layout===1?rbLineWidth('b'):0);const bytes=IMAGE_HEADER_BYTES+BYTES_PER_COLUMN*cols;return {chars,cols,bytes,exceeded:bytes>MAX_IMAGE_BYTES};}
+function scrollCapacity(){const layout=Number($('scrollLayout').value),t1=$('scrollText').value,t2=rbTwo(layout)?$('scrollLine2').value:'';const chars=codepoints(t1).length+codepoints(t2).length;const cols=Math.max(W,rbLineWidth('a'),rbTwo(layout)?rbLineWidth('b'):0);const bytes=IMAGE_HEADER_BYTES+BYTES_PER_COLUMN*cols;return {chars,cols,bytes,exceeded:bytes>MAX_IMAGE_BYTES};}
 function updateScrollCapacity(){const m=scrollCapacity();$('scrollCount').textContent=m.chars.toLocaleString('de-DE')+' Zeichen · '+m.cols.toLocaleString('de-DE')+' Spalten · '+m.bytes.toLocaleString('de-DE')+' / '+MAX_IMAGE_BYTES.toLocaleString('de-DE')+' Bytes ('+Math.round(100*m.bytes/MAX_IMAGE_BYTES)+' %)';$('scrollCount').classList.toggle('over-limit',m.exceeded);$('capacityFill').style.width=Math.min(100,100*m.bytes/MAX_IMAGE_BYTES)+'%';$('capacityFill').classList.toggle('over-limit',m.exceeded);$('sendScroll').disabled=m.exceeded||!rbScrollHasText();return m;}
 $('scrollText').oninput=()=>{rbSync('a');try{localStorage.setItem('rb03-scroll-draft',$('scrollText').value);}catch(e){}rbSaveDraftStyle();updateScrollCapacity();restartPreview();};
-$('scrollLayout').onchange=()=>{rbGlobalFontReset();const mini=Number($('scrollLayout').value)===1;$('scrollSecondWrap').classList.toggle('hidden',!mini);$('scrollSecondColors').classList.toggle('hidden',!mini);$('scrollColorLabel').textContent=mini?'Farbe · Zeile 1':'Farbe';$('scrollText').dispatchEvent(new Event('input'));restartPreview();};$('scrollLine2').oninput=()=>{rbSync('b');try{localStorage.setItem('rb032-scroll-line2',$('scrollLine2').value);}catch(e){}$('scrollText').dispatchEvent(new Event('input'));restartPreview();};
+$('scrollLayout').onchange=()=>{rbGlobalFontReset();const mini=rbTwo(Number($('scrollLayout').value));$('scrollSecondWrap').classList.toggle('hidden',!mini);$('scrollSecondColors').classList.toggle('hidden',!mini);$('scrollColorLabel').textContent=mini?'Farbe · Zeile 1':'Farbe';$('scrollText').dispatchEvent(new Event('input'));restartPreview();};$('scrollLine2').oninput=()=>{rbSync('b');try{localStorage.setItem('rb032-scroll-line2',$('scrollLine2').value);}catch(e){}$('scrollText').dispatchEvent(new Event('input'));restartPreview();};
 $('scrollSpeed').oninput=()=>{syncGlobalControls('speed',$('scrollSpeed').value);queueLive('speed',{speed:$('scrollSpeed').value});};
 $('brightness').oninput=()=>{$('brightLabel').textContent=$('brightness').value+' %';$('v42SettingsBackup').appendChild($('v42BackupFooter'));
 syncGlobalControls('brightness',$('brightness').value);queueLive('brightness',{brightness:$('brightness').value});};
@@ -1928,7 +2040,7 @@ async function pumpLive(){if(livePumpRunning)return;livePumpRunning=true;try{whi
 function showPowerState(known,on){$('powerState').textContent=known?'Letzter Befehl: '+(on?'Ein':'Aus'):'Status nach Neustart unbekannt';$('powerOn').classList.toggle('active',known&&on);$('powerOff').classList.toggle('active',known&&!on);}
 $('powerOn').addEventListener('click',()=>{showPowerState(false,true);$('powerState').textContent='Ein-Befehl wird gesendet …';queueLive('power',{state:'on'});});
 $('powerOff').addEventListener('click',()=>{showPowerState(false,false);$('powerState').textContent='Aus-Befehl wird gesendet …';queueLive('power',{state:'off'});});
-$('sendScroll').onclick=async()=>{const value=$('scrollText').value,second=$('scrollLine2').value,layout=Number($('scrollLayout').value);if((!value.trim()&&(layout!==1||!second.trim()))||scrollCapacity().exceeded){return;}try{const j=await api('/api/text',{text:rbEncode('a'),line2:layout===1?rbEncode('b'):'',layout,color:scrollColor,color2:layout===1?scrollColor2:scrollColor,brightness:$('brightness').value,mode:'scroll',speed:$('scrollSpeed').value});notify(j.message);}catch(e){notify('Fehler: '+e.message);}};
+$('sendScroll').onclick=async()=>{const value=$('scrollText').value,second=$('scrollLine2').value,layout=Number($('scrollLayout').value);if((!value.trim()&&(!rbTwo(layout)||!second.trim()))||scrollCapacity().exceeded){return;}try{const j=await api('/api/text',{text:rbEncode('a'),line2:rbTwo(layout)?rbEncode('b'):'',layout,color:scrollColor,color2:rbTwo(layout)?scrollColor2:scrollColor,brightness:$('brightness').value,mode:'scroll',speed:$('scrollSpeed').value});notify(j.message);}catch(e){notify('Fehler: '+e.message);}};
 let rbAnimActive=false;
 let rbPollFailures=0,rbPollFailureStarted=0,rbPollPending=false;
 async function poll(){
@@ -1992,7 +2104,7 @@ function navigate(view){
  showMenu(false);window.scrollTo({top:0,behavior:'instant'});
  if(view==='diagnostics')refreshDiagnostics();
  if(view==='ambience')rbAmbMode('base');
- if(view==='settings'){rbSignLoad();rbWifiLoad();}
+ if(view==='settings'){rbSignLoad();rbWifiLoad();rbFontListPaint();rbFontsLoad().catch(()=>{});}
  // Listen aus dem Speicher zeigen und nur bei Bedarf (aelter als 60 s) im Hintergrund auffrischen.
  if(view==='library'){renderLibrary();if(Date.now()-rbFresh.lib>60000)refreshLibrary(true);}   // laeuft er schon (Start), nur abwarten
  if(view==='programs'){v42ShowPrograms();if(Date.now()-rbFresh.prog>60000)v42RefreshPrograms(true);}
@@ -2162,8 +2274,8 @@ function renderLibrary(){
  shown.forEach((r,i)=>{
   const row=document.createElement('div');row.className='library-row'+(librarySelected===r.id?' selected':'')+(multi&&rbMulti.lib.has(r.id)?' multi':'');row.setAttribute('role','listitem');row.dataset.id=r.id;row.draggable=!r.corrupt&&!multi;
   const pick=document.createElement('button');pick.className='lib-pick';pick.type='button';pick.setAttribute('aria-pressed',String(librarySelected===r.id||(multi&&rbMulti.lib.has(r.id))));
-  const title=document.createElement('strong');title.className='lib-name';title.textContent=r.corrupt?'⚠ Beschädigter Eintrag #'+r.id:r.name;
-  const info=document.createElement('small');info.textContent=r.corrupt?'Nur über Backup/Diagnose wiederherstellen':(r.kind==='block'?'Blocktext · '+r.pages+' Seiten':r.mode===1?'Standbild':'Lauftext');
+  const title=document.createElement('strong');title.className='lib-name';title.textContent=r.corrupt?'⚠ Beschädigter Eintrag #'+r.id:(rbItemGone(r)?'⚠ ':'')+r.name;if(rbItemGone(r))row.classList.add('rb-font-gone');
+  const info=document.createElement('small');info.textContent=r.corrupt?'Nur über Backup/Diagnose wiederherstellen':(rbItemGone(r)?'Schrift fehlt, im Editor eine andere wählen · ':'')+(r.kind==='block'?'Blocktext · '+r.pages+' Seiten':r.mode===1?'Standbild':'Lauftext');
   pick.append(title,info);pick.onclick=ev=>{if(rbMultiClick('lib',r.id,ev,libraryItems.map(x=>x.id),librarySelected)){RB_MULTI.lib.settle();renderLibrary();return;}
    if(librarySelected===r.id){librarySelected=0;libraryNoAuto=true;}else{librarySelected=r.id;libraryNoAuto=false;}renderLibrary();};
   const up=document.createElement('button');up.type='button';up.textContent='';up.dataset.rbIcon='arrow-up';up.dataset.rbOnly='1';up.title='Nach oben';up.disabled=i===0||multi;
@@ -2178,6 +2290,7 @@ function renderLibrary(){
  });
  const selection=!!librarySelectedItem();for(const id of ['libOpen','libSend','libDuplicate','libRename','libDelete'])$(id).disabled=!selection||!libraryReady||multi;
  if(multi)$('libDelete').disabled=!libraryReady;
+ if(rbItemGone(librarySelectedItem()))$('libSend').disabled=true;
  libPrevUpdate();
 }
 let rbFresh={lib:0,prog:0};
@@ -2201,10 +2314,10 @@ function rbFlashMoved(id){const row=document.querySelector('.library-row[data-id
 function libraryMoveTo(id,to){const index=libraryItems.findIndex(x=>x.id===id);if(index<0||to<0||to>=libraryItems.length||to===index)return;
  const [it]=libraryItems.splice(index,1);libraryItems.splice(to,0,it);librarySelected=id;renderLibrary();rbFlashMoved(id);rbQueueMove('/api/library/move',id,to,refreshLibrary);}
 function libraryMove(id,dir){const index=libraryItems.findIndex(x=>x.id===id);if(index<0)return;libraryMoveTo(id,index+dir);}
-function libraryReadEditor(){const layout=Number($('scrollLayout').value);return {name:'',text:rbEncode('a'),line2:layout===1?rbEncode('b'):'',layout,color1:scrollColor,color2:scrollColor2,mode:2,favorite:0};}
+function libraryReadEditor(){const layout=Number($('scrollLayout').value);return {name:'',text:rbEncode('a'),line2:rbTwo(layout)?rbEncode('b'):'',layout,color1:scrollColor,color2:scrollColor2,mode:2,favorite:0};}
 function libraryEditorIndicator(){v42EditorMode(v42EditorOrigin);}
-async function libraryOpenEditor(id){const data=await api('/api/library/get?id='+id);if(data.kind==='block'){if(blockDraftDirty&&!confirm('Ungespeicherten Blocktext durch die Bibliotheksvorlage ersetzen?'))return;libraryEditorId=0;libraryCurrentRecord=null;libraryEditorIndicator();await api('/api/block/load',{id});v42BlockEditorId=id;await refreshPages();blockDraftDirty=false;setTab('pages');navigate('editor');v42BlockEditorLabel();v42BlockSnapshot=JSON.stringify(pages);v42EditorMode('library');return;}libraryEditorId=data.id;libraryCurrentRecord=data;
- const rbDecA=rbDecode(data.text,Number(data.layout)),rbDecB=rbDecode(data.line2||'',Number(data.layout));$('scrollText').value=rbDecA.text;$('scrollLine2').value=rbDecB.text;$('scrollLayout').value=String(data.layout);
+async function libraryOpenEditor(id){const data=await api('/api/library/get?id='+id);if(data.kind==='block'){if(blockDraftDirty&&!confirm('Ungespeicherten Blocktext durch die Bibliotheksvorlage ersetzen?'))return;libraryEditorId=0;libraryCurrentRecord=null;libraryEditorIndicator();await api('/api/block/load',{id});v42BlockEditorId=id;await refreshPages();blockDraftDirty=false;setTab('pages');navigate('editor');v42BlockEditorLabel();v42BlockSnapshot=JSON.stringify(pages);v42EditorMode('library');return;}libraryEditorId=data.id;libraryCurrentRecord=data;if(rbTextGone(data.text,Number(data.layout))||rbTextGone(data.line2,Number(data.layout)))notify('Eine Schrift dieses Texts fehlt. Bitte eine andere wählen.');
+ const rbDecA=rbDecode(data.text,Number(data.layout)),rbDecB=rbDecode(data.line2||'',Number(data.layout));$('scrollText').value=rbDecA.text;$('scrollLine2').value=rbDecB.text;rbSetLayout($('scrollLayout'),data.layout);
  scrollColor=Number(data.color1);scrollColor2=Number(data.color2);makeScrollSwatches();$('scrollLayout').dispatchEvent(new Event('change'));$('scrollText').dispatchEvent(new Event('input'));rbApplyDecoded('a',rbDecA);rbApplyDecoded('b',rbDecB);rbHReset();rbGrowAll();rbSaveDraftStyle();updateScrollCapacity();draw();libraryEditorIndicator();
  setTab('scroll');navigate('editor');v42EditorSnapshot=v42TextSnapshot();v42EditorMode('library');}
 
@@ -2234,7 +2347,7 @@ function libPrevShow(it){
  $('libPrevKind').textContent=block?'Blocktext · '+(libPrev.pages?libPrev.pages.length:it.pages||0)+' Seiten':rec.mode===1?'Standbild':'Lauftext';
  let col;
  if(block)col='je Seite';
- else{const mk=/[\u0091-\u0097\u009d]/,marked=mk.test(rec.text||'')||mk.test(rec.line2||'');col=style===1?'Zeile 1: '+libPrevColorName(rec.color1)+' · Zeile 2: '+libPrevColorName(rec.color2):libPrevColorName(rec.color1);if(marked)col+=' (mit Zeichenfarben)';}
+ else{const mk=/[\u0091-\u0097\u009d]/,marked=mk.test(rec.text||'')||mk.test(rec.line2||'');col=rbTwo(style)?'Zeile 1: '+libPrevColorName(rec.color1)+' · Zeile 2: '+libPrevColorName(rec.color2):libPrevColorName(rec.color1);if(marked)col+=' (mit Zeichenfarben)';}
  $('libPrevColor').textContent=col;
  const slots=(v42Shortcuts||[]).flatMap((x,k)=>x&&x.type===1&&x.id===it.id?[k+1]:[]);
  $('libPrevShort').textContent=slots.length?slots.map(k=>'Kurzwahl '+k).join(', '):'nicht belegt';
@@ -2250,14 +2363,14 @@ function libPrevFrame(now){
   if(now-libPrev.pageAt>hold){libPrev.page=(libPrev.page+1)%pg.length;libPrev.pageAt=now;}
   drawPage(c,pg[libPrev.page%pg.length],8);return;
  }
- const style=Number(rec.layout),lines=style===1?[[rec.text,Number(rec.color1),0,[0,8]],[rec.line2||'',Number(rec.color2),8,[8,16]]]:[[rec.text,Number(rec.color1),rbTop(style),[0,16]]];
+ const style=Number(rec.layout),lines=rbTwo(style)?[[rec.text,Number(rec.color1),0,[0,8]],[rec.line2||'',Number(rec.color2),rbTop2(style),[8,16]]]:[[rec.text,Number(rec.color1),rbTop(style),[0,16]]];
  const toks=lines.map(l=>rbPageLineTokens(l[0],l[1],style)),widths=toks.map(t=>rbTokenX(t).width),span=Math.max(W,...widths);
  let left;
  if(rec.mode===1){left=0;}   // Standbild: wie die Seiten, einzeilig mittig
  else{libPrev.x-=dt/1000*(4+Number($('scrollSpeed').value||80)*.26)*libPrev.rate;if(libPrev.x<-span)libPrev.x=W;left=libPrev.x;}
  drawDots(c,8);
  lines.forEach((l,i)=>{
-  const w=widths[i],inner=style===1?0:(rec.mode===1?Math.floor((W-Math.min(w,W))/2):(w<W?Math.floor((W-w)/2):0));
+  const w=widths[i],inner=rbTwo(style)?0:(rec.mode===1?Math.floor((W-Math.min(w,W))/2):(w<W?Math.floor((W-w)/2):0));
   rbDrawTokens(c,toks[i],style,l[2],(rec.mode===1?0:left)+inner,8);
  });
 }
@@ -2354,16 +2467,16 @@ rbAmbMode('base');
 const RB_CLK_MS=60000,RB_CLK_MAX=12;
 const clkEl=id=>$('clk'+id);
 const clkCtx=clkEl('Canvas').getContext('2d');
-function clkValid(d){return !!d&&Number.isInteger(d.id)&&d.id>=1&&d.id<=99&&typeof d.n==='string'&&typeof d.a==='string'&&typeof d.b==='string'&&[0,1,2,3,4].includes(d.l)&&[0,1,2].includes(d.g)&&d.c>=1&&d.c<=7&&d.d>=1&&d.d<=7&&(d.f===0||d.f===12||d.f===24)&&(d.z===0||d.z===1)&&Number.isInteger(d.m)&&d.m>=2&&d.m<=79;}
+function clkValid(d){return !!d&&Number.isInteger(d.id)&&d.id>=1&&d.id<=99&&typeof d.n==='string'&&typeof d.a==='string'&&typeof d.b==='string'&&rbLayoutForm(d.l)&&[0,1,2].includes(d.g)&&d.c>=1&&d.c<=7&&d.d>=1&&d.d<=7&&(d.f===0||d.f===12||d.f===24)&&(d.z===0||d.z===1)&&Number.isInteger(d.m)&&d.m>=2&&d.m<=79;}
 const clkDev12=()=>{try{return !!new Intl.DateTimeFormat(undefined,{hour:'numeric'}).resolvedOptions().hour12;}catch(e){return false;}};
 const clkFmtOf=d=>d.f===0?(clkDev12()?12:24):d.f;
 function clkFmtValue(){return clkEl('Fmt').value==='12'?12:24;}   // Wahl gehört zum Design; f=0 in alten Designs folgt der Region, Safari kennt den Schalter des iPhones nicht
 function clkDesign(){
  const layout=Number(clkEl('Layout').value),m=Math.max(2,Math.min(79,Math.round(Number(clkEl('Minutes').value))||30));
- return {a:rbInClock(()=>rbEncode('a')),b:layout===1?rbInClock(()=>rbEncode('b')):'',l:layout,g:Number(clkEl('Align').value),c:RB_CLK.c1,d:RB_CLK.c2,f:clkFmtValue(),z:clkEl('Lead').value==='1'?1:0,m};
+ return {a:rbInClock(()=>rbEncode('a')),b:rbTwo(layout)?rbInClock(()=>rbEncode('b')):'',l:layout,g:Number(clkEl('Align').value),c:RB_CLK.c1,d:RB_CLK.c2,f:clkFmtValue(),z:clkEl('Lead').value==='1'?1:0,m};
 }
 function clkApply(d){
- clkEl('Layout').value=String(d.l);clkEl('Align').value=String(d.g);clkEl('Fmt').value=String(clkFmtOf(d));clkPaintAlign();
+ rbSetLayout(clkEl('Layout'),d.l);clkEl('Align').value=String(d.g);clkEl('Fmt').value=String(clkFmtOf(d));clkPaintAlign();
  rbInClock(()=>{const da=rbDecode(d.a,d.l),db=rbDecode(d.b||'',d.l);clkEl('Line1').value=da.text;clkEl('Line2').value=db.text;rbApplyDecoded('a',da);rbApplyDecoded('b',db);});
  RB_CLK.c1=d.c;RB_CLK.c2=d.d;clkEl('Lead').value=String(d.z);clkEl('Minutes').value=d.m;
  clkSwatches();clkRender();rbInClock(()=>rbHReset());
@@ -2387,7 +2500,7 @@ function clkSubst(text,date,d){
  const hs=d.z?String(h).padStart(2,'0'):String(h),ms=String(date.getMinutes()).padStart(2,'0');
  return String(text||'').replace(/\{(h|m|ap)\}/gi,(x,k)=>{k=k.toLowerCase();return k==='h'?hs:k==='m'?ms:ap;}).trim();
 }
-function clkPage(d,date){return {line1:clkSubst(d.a,date,d),line2:d.l===1?clkSubst(d.b,date,d):'',layout:d.l,align:d.g,color1:d.c,color2:d.d,duration:7};}
+function clkPage(d,date){return {line1:clkSubst(d.a,date,d),line2:rbTwo(d.l)?clkSubst(d.b,date,d):'',layout:d.l,align:d.g,color1:d.c,color2:d.d,duration:7};}
 // Pixel aus derselben Zeichenfunktion wie die Blocktext-Seiten: ein Aufzeichner statt der Zeichenfläche
 function clkRaster(page){
  const px=new Uint8Array(W*H),hex=new Map(COLORS.map(c=>[c[2],c[1]]));let cx=0,cy=0;
@@ -2398,7 +2511,7 @@ function clkMinute(ms){return new Date(Math.floor(ms/60000)*60000);}
 function clkCheck(d,start){
  let min=1e9,max=0;
  for(let i=0;i<d.m;i++){const p=clkPage(d,new Date(start.getTime()+i*60000));
-  const w=Math.max(rbPageLinePx(p.line1,p.layout),p.layout===1?rbPageLinePx(p.line2,p.layout):0);min=Math.min(min,w);max=Math.max(max,w);}
+  const w=Math.max(rbPageLinePx(p.line1,p.layout),rbTwo(p.layout)?rbPageLinePx(p.line2,p.layout):0);min=Math.min(min,w);max=Math.max(max,w);}
  return {min,max};
 }
 const clkEst=n=>Math.round(2.4+0.65*n);   // Sekunden Bluetooth-Übertragung, gemessen (11 Bilder 9,3 s; 72 Bilder 48,9 s)
@@ -2407,12 +2520,12 @@ const clkHM=t=>String(t.getHours()).padStart(2,'0')+':'+String(t.getMinutes()).p
 function clkRender(){
  if(!fontReady)return;
  const d=clkDesign();
- clkEl('Row2').classList.toggle('hidden',d.l!==1);clkEl('ColorRow2').classList.toggle('hidden',d.l!==1);
+ clkEl('Row2').classList.toggle('hidden',!rbTwo(d.l));clkEl('ColorRow2').classList.toggle('hidden',!rbTwo(d.l));
  const now=new Date(),start=clkMinute(Date.now());
  drawPage(clkCtx,clkPage(d,now),PITCH);
- const c=clkCheck(d,start),hasText=rbHasText(d.a)||rbHasText(d.b),over=c.max>W,warn=clkEl('Warn');
- warn.classList.toggle('hidden',!(over||!hasText));
- warn.textContent=!hasText?'Bitte einen Text eintragen, zum Beispiel {h}:{m}.':over?'Der Text ist in manchen Minuten '+c.max+' Pixel breit, die Tafel hat '+W+'.':'';
+ const c=clkCheck(d,start),hasText=rbHasText(d.a)||rbHasText(d.b),over=c.max>W,gone=rbTextGone(d.a,d.l)||rbTextGone(d.b,d.l),warn=clkEl('Warn');
+ warn.classList.toggle('hidden',!(over||!hasText||gone));
+ warn.textContent=!hasText?'Bitte einen Text eintragen, zum Beispiel {h}:{m}.':gone?'Eine benutzte Schrift fehlt. Bitte eine andere wählen.':over?'Der Text ist in manchen Minuten '+c.max+' Pixel breit, die Tafel hat '+W+'.':'';
  const est=clkEst(d.m);
  clkEl('Info').textContent='Übertragung etwa '+est+'\u00a0s, Start zur vollen Minute. Bildschirm bis dahin anlassen. Nach '+d.m+' Minuten schaltet sich die Tafel aus.'+(c.min!==c.max&&d.g===1?' Zentriert springt der Text leicht.':'');
  clkBtns();
@@ -2421,7 +2534,7 @@ function clkPaintAlign(){for(const [attr,id] of [['clkAlign','Align'],['clkFmt',
 document.querySelectorAll('[data-clk-fmt]').forEach(b=>b.onclick=()=>{clkEl('Fmt').value=b.dataset.clkFmt;clkPaintAlign();clkRender();});
 document.querySelectorAll('[data-clk-align]').forEach(b=>b.onclick=()=>{clkEl('Align').value=b.dataset.clkAlign;clkEl('Align').dispatchEvent(new Event('input'));clkPaintAlign();});
 function clkBtns(){
- const d=clkDesign(),bad=!(rbHasText(d.a)||rbHasText(d.b));
+ const d=clkDesign(),bad=!(rbHasText(d.a)||rbHasText(d.b))||rbTextGone(d.a,d.l)||rbTextGone(d.b,d.l);
  clkEl('Send').disabled=RB_CLK.busy||bad||!fontReady;clkEl('Cancel').disabled=!(RB_CLK.busy&&RB_CLK.waiting);
  const sel=clkEl('Designs').value;clkEl('LoadBtn').disabled=!sel;clkEl('Delete').disabled=!sel;
  clkEl('Save').disabled=!clkEl('Name').value.trim()||bad;
@@ -2435,6 +2548,7 @@ function clkShowPill(){const p=document.querySelector('.rb-tx-pill span'),k=$('r
 async function clkRun(d,fromShortcut){
  if(RB_CLK.busy){if(RB_CLK.waiting)RB_CLK.cancel=true;return;}
  if(!fontReady){notify('Die Schrift ist noch nicht geladen.');return;}
+ if(rbTextGone(d.a,d.l)||rbTextGone(d.b,d.l)){notify('Der Uhr fehlt eine Schrift. Bitte im Design eine andere wählen.');return;}
  RB_CLK.busy=true;RB_CLK.cancel=false;clkBtns();
  const n=d.m,est=clkEst(n),slot=fromShortcut&&d.id?(v42Shortcuts.findIndex(x=>x&&x.type===5&&x.id===d.id)+1):0;
  try{
@@ -2495,7 +2609,7 @@ clkEl('Designs').addEventListener('change',clkBtns);
 let clkLast=clkEl('Line1');
 clkEl('Line1').addEventListener('focus',()=>{clkLast=clkEl('Line1');});clkEl('Line2').addEventListener('focus',()=>{clkLast=clkEl('Line2');});
 document.querySelectorAll('#clkHolders [data-ph]').forEach(b=>b.addEventListener('click',()=>{
- const t=clkLast.id==='clkLine2'&&clkEl('Layout').value!=='1'?clkEl('Line1'):clkLast,a=t.selectionStart??t.value.length,e=t.selectionEnd??a;
+ const t=clkLast.id==='clkLine2'&&!rbTwo(Number(clkEl('Layout').value))?clkEl('Line1'):clkLast,a=t.selectionStart??t.value.length,e=t.selectionEnd??a;
  t.value=(t.value.slice(0,a)+b.dataset.ph+t.value.slice(e)).slice(0,40);t.focus();t.dispatchEvent(new Event('input',{bubbles:true}));}));
 clkEl('Send').onclick=()=>clkRun(clkDesign(),false);
 clkEl('Cancel').onclick=()=>{RB_CLK.cancel=true;};
@@ -2608,7 +2722,7 @@ $('v42SendDraftBand').onclick=async()=>{if(!(await saveCurrent()))return;
  try{const j=await api('/api/block/show',{});notify(j.message);}catch(e){notify('Senden: '+e.message);}};
 async function v42DuplicateBlock(id,name){return api('/api/block/clone',{id,name});}
 
-function v43KindText(r){return !r?'':(r.kind==='block'?'Blocktext · '+r.pages+' Seiten':r.mode===1?'Standbild':'Lauftext');}
+function v43KindText(r){return !r?'':(rbItemGone(r)?'⚠ Schrift fehlt · ':'')+(r.kind==='block'?'Blocktext · '+r.pages+' Seiten':r.mode===1?'Standbild':'Lauftext');}
 function v43IconBtn(icon,label,disabled,fn){const b=document.createElement('button');b.type='button';b.textContent='';b.dataset.rbIcon=icon;b.dataset.rbOnly='1';b.title=label;b.setAttribute('aria-label',label);b.disabled=!!disabled;b.onclick=fn;return b;}
 function v42RenderProgramSteps(){const root=$('v42ProgramSteps');root.replaceChildren();
  if(!v42ProgramSteps.length){const p=document.createElement('p');p.className='empty-state';p.textContent='Noch keine Einträge. Wähle unten einen Bibliothekseintrag und tippe auf „+“.';root.append(p);}
@@ -2633,7 +2747,7 @@ function v42RenderProgramSteps(){const root=$('v42ProgramSteps');root.replaceChi
  v43ProgHeading();v43ProgToolbar();}
 function v42PopulateProgramChoices(){const select=$('v42StepChoose');select.replaceChildren();
  libraryItems.filter(x=>!x.corrupt).forEach(item=>{const o=document.createElement('option');o.value=item.id;o.textContent=item.name+(item.kind==='block'?' · Block':' · Text');select.append(o);});}
-function v43ProgToolbar(){const selected=!!v42ProgramId&&v42ProgramItems.some(p=>p.id===v42ProgramId);const missing=v42ProgramSteps.some(id=>!libraryItems.some(x=>x.id===id));
+function v43ProgToolbar(){const selected=!!v42ProgramId&&v42ProgramItems.some(p=>p.id===v42ProgramId);const missing=v42ProgramSteps.some(id=>{const x=libraryItems.find(y=>y.id===id);return !x||rbItemGone(x);});
  $('v43ProgEdit').disabled=!selected;$('v42DeleteProgram').disabled=!selected;$('v42RunProgram').disabled=!selected||missing;
  const multi=rbMultiOn('prog');$('v42NewProgram').disabled=multi;if(multi){$('v43ProgEdit').disabled=true;$('v42RunProgram').disabled=true;$('v42DeleteProgram').disabled=false;}}
 function v43ProgState(){return JSON.stringify([$('v42ProgramName').value,$('v43Playback').value,v42ProgramSteps]);}
@@ -2732,7 +2846,7 @@ function v42BackupNeeds(sel){
  for(const x of sc)if(Number(x.type)===1)libIds.add(Number(x.id));
  const animIds=sel.animations?null:new Set(sc.filter(x=>Number(x.type)===4).map(x=>Number(x.id)));
  return {libIds,progIds,animIds};}
-async function v42Backup(progress,sel){sel=sel||{library:true,programs:true,animations:true,shortcuts:true};
+async function v42Backup(progress,sel){sel=sel||{library:true,programs:true,animations:true,shortcuts:true,fonts:true};
  const need=v42BackupNeeds(sel),items=[];
  for(const row of libraryItems){if(!need.libIds.has(Number(row.id)))continue;if(row.corrupt)throw Error('Beschädigter Bibliothekseintrag '+row.id);
  const r=await api('/api/library/get?id='+row.id);if(r.kind==='block'){r.pages=(await api('/api/block/get?id='+row.id)).pages;}items.push(r);}
@@ -2748,14 +2862,15 @@ async function v42Backup(progress,sel){sel=sel||{library:true,programs:true,anim
   const c=await animFetchPayload(it.id);
   animations.push({id:it.id,name:c.name||it.name,frames:c.frames,ms:c.ms,crc:(RbAnim.crc32(c.payload)>>>0).toString(16).padStart(8,'0'),data:RbAnim.b64uEnc(c.payload)});
  }
+ if(progress)progress('Schriften');await rbFontsLoad();const fonts=await rbFontBackup(!!sel.fonts,items);
  const fw=(document.title.match(/v(\d[\d.]*-?\w*)/)||[])[1]||'';
- return {format:'RavestickBoard-library',schema:3,firmware:fw,created:new Date().toISOString(),scope:{...sel},items,collections,animations,animSkipped,shortcuts:sel.shortcuts?v42Shortcuts:[]};}
+ return {format:'RavestickBoard-library',schema:4,firmware:fw,created:new Date().toISOString(),scope:{...sel},fonts,items,collections,animations,animSkipped,shortcuts:sel.shortcuts?v42Shortcuts:[]};}
 // Dialog „Was soll ins Backup?“ – Promise mit der Auswahl oder null (Abbrechen/Escape)
 function v42ExportChoice(){return new Promise(resolve=>{
  const overlay=document.createElement('div');overlay.className='v42-dialog';overlay.id='rbExportDialog';overlay.setAttribute('role','dialog');overlay.setAttribute('aria-modal','true');
  const sheet=document.createElement('div');sheet.className='v42-sheet';const heading=document.createElement('h2');heading.textContent='Backup exportieren';
- const hint=document.createElement('p');hint.className='hint';hint.textContent='Was soll ins Backup? Programme und Kurzwahlen nehmen die Einträge, die sie brauchen, automatisch mit.';
- const opts=[['library','Bibliothek',libraryItems.length+' Einträge'],['programs','Programme',v42ProgramItems.length+''],['animations','Animationen',(animUI.items||[]).length?(animUI.items.length+''):'alle'],['shortcuts','Kurzwahlen',(v42Shortcuts||[]).filter(x=>x&&x.type).length+' belegt']];
+ const hint=document.createElement('p');hint.className='hint';hint.textContent='Was soll ins Backup? Programme und Kurzwahlen nehmen die Einträge, die sie brauchen, automatisch mit, Texte ihre Schriften.';
+ const opts=[['library','Bibliothek',libraryItems.length+' Einträge'],['programs','Programme',v42ProgramItems.length+''],['animations','Animationen',(animUI.items||[]).length?(animUI.items.length+''):'alle'],['shortcuts','Kurzwahlen',(v42Shortcuts||[]).filter(x=>x&&x.type).length+' belegt'],['fonts','Eigene Schriften',RBF.items.length+'']];
  const list=document.createElement('div');list.className='rb-export-opts';const boxes={};
  for(const [key,label,info] of opts){const l=document.createElement('label');l.className='rb-export-opt';const c=document.createElement('input');c.type='checkbox';c.checked=true;c.id='rbExp_'+key;boxes[key]=c;
   const t=document.createElement('span');t.textContent=label;const sm=document.createElement('small');sm.textContent=info;l.append(c,t,sm);list.append(l);}
@@ -2772,7 +2887,7 @@ $('libExport').onclick=async()=>{try{const btn=$('libExport'),label=[...btn.chil
  const backup=await v42Backup(t=>{if(label)label.textContent='Backup: '+t;},sel);
  const blob=new Blob([JSON.stringify(backup)],{type:'application/json'}),url=URL.createObjectURL(blob);   // ohne Einrueckung (Animationen machen die Datei sonst unnoetig gross)
  const a=document.createElement('a');a.href=url;a.download='RavestickBoard_Backup_'+new Date().toISOString().slice(0,10)+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
- notify('Backup erstellt: '+backup.items.length+' Bibliothekseinträge, '+backup.collections.length+' Programme, '+backup.animations.length+' Animationen'+(sel.shortcuts?', Kurzwahlen':', ohne Kurzwahlen')+(backup.animSkipped?' ('+backup.animSkipped+' beschädigte Animation'+(backup.animSkipped>1?'en':'')+' nicht gesichert)':'')+'.');}
+ notify('Backup erstellt: '+backup.items.length+' Bibliothekseinträge, '+backup.collections.length+' Programme, '+backup.animations.length+' Animationen, '+backup.fonts.length+' Schriften'+(sel.shortcuts?', Kurzwahlen':', ohne Kurzwahlen')+(backup.animSkipped?' ('+backup.animSkipped+' beschädigte Animation'+(backup.animSkipped>1?'en':'')+' nicht gesichert)':'')+'.');}
  catch(e){notify('Backup: '+e.message);}};
 async function v42WritePageSet(source){await api('/api/block/reset',{});
  for(let i=0;i<source.length;i++){const p=source[i];if(i)await api('/api/program/add',{});
@@ -2784,13 +2899,20 @@ function rbImportProgress(t){const l=document.querySelector('label[for="libImpor
  if(n)n.textContent='Import: '+t;l.classList.add('rb-working');l.setAttribute('aria-busy','true');}
 $('libImport').onchange=async e=>{const file=e.target.files?.[0];e.target.value='';if(!file)return;if(file.size>4500000){notify('Backup größer als 4,5 MB.');return;}   // Platz für bis zu 40 Animationen
  let oldPages=null,doneMsg='';
- try{const obj=JSON.parse(await file.text());if(obj.format!=='RavestickBoard-library'||![1,2,3].includes(obj.schema)||!Array.isArray(obj.items)||obj.items.length>192)throw Error('Unbekanntes Backupformat.');
+ try{const obj=JSON.parse(await file.text());if(obj.format!=='RavestickBoard-library'||![1,2,3,4].includes(obj.schema)||!Array.isArray(obj.items)||obj.items.length>192)throw Error('Unbekanntes Backupformat.');
  if(!confirm('Backup zusammenführen? Gleiche Namen UND Inhalte werden wiederverwendet. Unterschiedliche Einträge bleiben getrennt; vorhandene Daten werden nicht überschrieben.'))return;
  // Import is idempotent: compare names AND canonical contents, not only IDs.
  // IDs from the backup are remapped to reused or newly created records.
  const sigText=r=>JSON.stringify([r.name,r.text||'',r.line2||'',Number(r.layout||0),Number(r.color1||7),Number(r.color2||7),Number(r.mode||2)]);
  const sigPage=p=>[p.line1||'',p.line2||'',Number(p.layout||0),Number(p.align??1),Number(p.color1??7),Number(p.color2??7),Number(p.duration??7)];
  const sigBlock=r=>JSON.stringify([r.name,(r.pages||[]).map(sigPage)]);
+ let fontNote='',noFont=0;
+ if(Array.isArray(obj.fonts)&&obj.fonts.length){const f=await rbFontRestore(obj.fonts,rbImportProgress);
+  fontNote=' '+f.added+' neue Schriften, '+f.reused+' vorhandene.'+(f.fail?' Nicht alle Schriften übernommen: '+f.fail:'');
+  const known=new Set(obj.fonts.map(x=>Number(x.id)));
+  // Nummern umsetzen; Einträge, deren Schrift nicht übernommen wurde, bleiben draußen
+  obj.items=obj.items.filter(r=>{const ok=[...rbFontItemIds(r)].every(id=>f.map.has(id)&&known.has(id));if(!ok)noFont++;return ok;}).map(r=>rbFontRemapItem(r,f.map));}
+ else{const n=obj.items.length;obj.items=obj.items.filter(r=>!rbFontItemIds(r).size);noFont=n-obj.items.length;}
  rbImportProgress('vorhandene Einträge prüfen');
  const known=new Map();for(const row of libraryItems){
   if(row.corrupt)continue;const r=await api('/api/library/get?id='+row.id);
@@ -2848,7 +2970,7 @@ $('libImport').onchange=async e=>{const file=e.target.files?.[0];e.target.value=
  for(let i=0;i<Math.min(8,shortcuts.length);i++){const item=shortcuts[i];const type=Number(item.type||0);
  const newId=type===1?map.get(Number(item.id)):type===2?programMap.get(Number(item.id)):type===3?Number(item.id):type===4?animMap.get(Number(item.id)):type===5?Number(item.id):0;
  if(type&&newId&&!v42Shortcuts[i]?.type){await api('/api/shortcuts/set',{slot:i+1,type,id:newId,label:item.label||''});count++;}}
- doneMsg='Import fertig: '+done+' neue Einträge, '+reused+' vorhandene erkannt; '+(programMap.size-reusedPrograms)+' neue Programme, '+reusedPrograms+' vorhandene; '+animNew+' neue Animationen, '+animReused+' vorhandene; '+count+' Kurzwahlen übernommen.'+(animFail?' Nicht alle Animationen übernommen: '+animFail:'');
+ doneMsg='Import fertig: '+done+' neue Einträge, '+reused+' vorhandene erkannt; '+(programMap.size-reusedPrograms)+' neue Programme, '+reusedPrograms+' vorhandene; '+animNew+' neue Animationen, '+animReused+' vorhandene; '+count+' Kurzwahlen übernommen.'+fontNote+(noFont?' '+noFont+' Einträge ohne passende Schrift ausgelassen.':'')+(animFail?' Nicht alle Animationen übernommen: '+animFail:'');
  }catch(err){doneMsg='Import abgebrochen, bereits importierte Daten bleiben erhalten: '+err.message;}
  finally{rbImportProgress('aufräumen');
   if(oldPages){try{await v42WritePageSet(oldPages);await refreshPages();}catch(e){doneMsg+=' Achtung: Editor-Arbeitsfläche konnte nach Import nicht wiederhergestellt werden: '+e.message;}}
@@ -2860,6 +2982,7 @@ $('libImport').onchange=async e=>{const file=e.target.files?.[0];e.target.value=
 // ISC / selected Feather MIT notices: THIRD_PARTY_NOTICES.md and LICENSE.
 // No external network required on ESP32 AP.
 const RB43_LUCIDE={
+'smartphone':'<rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/>',
 'circle':'<circle cx="12" cy="12" r="10"/>',
 'slash':'<path d="M22 2 2 22"/>',
 'square-fill':'<rect width="18" height="18" x="3" y="3" rx="2" fill="currentColor"/>',
@@ -3031,18 +3154,21 @@ const RB_FONT_NAMES=['Original Normal','Original Fett','Engschrift','Mini'];
 const RB_FONT_SHORT=['Normal','Fett','Engschrift','Mini'];
 const RB_FONT_LAYOUT=[3,4,0,2];
 const RB_LAYOUT_FONT={3:0,4:1,0:2,2:3};
+/* Schriftnummer eines Zeichens: 0 bis 3 eingebaut, 20+Nr. eigene Schrift */
+const rbFontLayout=f=>f<4?RB_FONT_LAYOUT[f]:f,rbLayoutFont=l=>rbOwnOne(l)?l:RB_LAYOUT_FONT[l];
+const rbFontName=f=>f<4?RB_FONT_NAMES[f]:(RBF.items.find(x=>x.id===f-20)?.name||'Schrift fehlt');
 const RB_LIB_TEXT_MAX=1599;
 const rbInput=k=>rbIsClock()?$(k==='a'?'clkLine1':'clkLine2'):rbIsPage()?$(k==='a'?'line1':'line2'):$(k==='a'?'scrollText':'scrollLine2');
 const rbBaseLayout=()=>rbIsClock()?Number($('clkLayout').value):rbIsPage()?Number($('pageLayout').value):Number($('scrollLayout').value);
 const rbPageColor=k=>{const p=pages[selected];return p?(Number(k==='a'?p.color1:p.color2)||7):7;};
 const rbBaseColor=k=>rbIsClock()?(k==='a'?RB_CLK.c1:RB_CLK.c2):rbIsPage()?rbPageColor(k):(k==='a'?scrollColor:scrollColor2);
 const rbAlign=()=>rbIsClock()?(rbBaseLayout()===2?1:Number($('clkAlign').value)):rbIsPage()?(rbBaseLayout()===2?1:Number($('pageAlign').value)):1;
-const rbBaseFont=()=>{const l=rbBaseLayout();return l===1?-1:RB_LAYOUT_FONT[l];};
+const rbBaseFont=()=>{const l=rbBaseLayout();return rbTwo(l)?-1:rbLayoutFont(l);};
 const rbTop=l=>l===0?1:l===2?4:0;
 const rbIsIcon=ch=>!!iconFor(ch);
-const rbPlain=s=>String(s||'').replace(/[\u0090-\u009e]/g,'');
+const rbPlain=s=>String(s||'').replace(/[\u0090-\u009e\ue400-\ue44f]/g,'');
 const rbUtf8Len=s=>new TextEncoder().encode(String(s||'')).length;
-const rbLines=()=>rbBaseLayout()===1?['a','b']:['a'];
+const rbLines=()=>rbTwo(rbBaseLayout())?['a','b']:['a'];
 
 /* Zeichen-Spannen: gleiche Aufteilung wie codepoints(), aber mit Positionen im Eingabetext. */
 function rbSpans(s){
@@ -3063,7 +3189,7 @@ function rbSpans(s){
 function rbSync(k){
   const input=rbInput(k),st=RBS[k];
   let v=input.value;
-  if(/[\u0080-\u009f\r\n\u2028\u2029]/.test(v)){const caret=input.selectionStart||0;v=v.replace(/[\r\n\u2028\u2029]+/g,' ').replace(/[\u0080-\u009f]/g,'');input.value=v;try{input.setSelectionRange(Math.min(caret,v.length),Math.min(caret,v.length));}catch(e){}}
+  if(/[\u0080-\u009f\ue400-\ue44f\r\n\u2028\u2029]/.test(v)){const caret=input.selectionStart||0;v=v.replace(/[\r\n\u2028\u2029]+/g,' ').replace(/[\u0080-\u009f\ue400-\ue44f]/g,'');input.value=v;try{input.setSelectionRange(Math.min(caret,v.length),Math.min(caret,v.length));}catch(e){}}
   const nc=codepoints(v),oc=st.chars,n=nc.length,o=oc.length;
   if(n===o&&nc.every((x,i)=>x===oc[i]))return false;
   let caretCp=null;
@@ -3092,7 +3218,7 @@ function rbRestoreDraft(){
     const d=JSON.parse(localStorage.getItem('rb440-style')||'null');
     if(d)for(const k of ['a','b']){
       const x=d[k],len=RBS[k].chars.length;
-      if(x&&Array.isArray(x.c)&&Array.isArray(x.f)&&x.c.length===len&&x.f.length===len&&x.c.every(n=>Number.isInteger(n)&&n>=0&&n<=7)&&x.f.every(n=>Number.isInteger(n)&&n>=-1&&n<=3)){RBS[k].c=x.c;RBS[k].f=x.f;}
+      if(x&&Array.isArray(x.c)&&Array.isArray(x.f)&&x.c.length===len&&x.f.length===len&&x.c.every(n=>Number.isInteger(n)&&n>=0&&n<=7)&&x.f.every(n=>Number.isInteger(n)&&((n>=-1&&n<=3)||rbOwnOne(n)))){RBS[k].c=x.c;RBS[k].f=x.f;}
     }
   }catch(e){}
 }
@@ -3104,7 +3230,7 @@ const RB_PH=/^\{(h|m|ap)\}$/i;
 function clkUnits(chars){const out=[];for(let i=0;i<chars.length;i++){if(chars[i]!=='{')continue;for(let j=i+2;j<=i+3&&j<chars.length;j++)if(chars[j]==='}'){if(RB_PH.test(chars.slice(i,j+1).join('')))out.push([i,j]);i=j;break;}}return out;}
 function clkUnify(st,spans){for(const [a,b] of clkUnits(spans.map(x=>x.ch)))for(let j=a+1;j<=b;j++){st.c[j]=st.c[a];st.f[j]=st.f[a];}}
 function rbEncode(k){
-  const s=rbInput(k).value,spans=rbSpans(s),st=RBS[k],base=rbBaseColor(k),twoLine=rbBaseLayout()===1;
+  const s=rbInput(k).value,spans=rbSpans(s),st=RBS[k],base=rbBaseColor(k),twoLine=rbTwo(rbBaseLayout());
   if(rbIsClock())clkUnify(st,spans);
   let col=base,fnt=-1,out='';
   for(let i=0;i<spans.length;i++){
@@ -3114,7 +3240,7 @@ function rbEncode(k){
       const t=rbSymColorable(sp.ch)?(st.c[i]||0):0;
       if(t){m+='\u009d';if(t!==col){m+=String.fromCharCode(0x90+t);col=t;}}
     }else if(!space){const w=st.c[i]||base;if(w!==col){m+=String.fromCharCode(w===base?0x90:0x90+w);col=w;}}
-    if(!twoLine&&!icon){const f=st.f[i]>=0?st.f[i]:-1;if(f!==fnt){m+=String.fromCharCode(f<0?0x9C:0x98+f);fnt=f;}}
+    if(!twoLine&&!icon){const f=st.f[i]>=0?st.f[i]:-1;if(f!==fnt){m+=String.fromCharCode(f<0?0x9C:f<4?0x98+f:0xE400+f-20);fnt=f;}}
     out+=m+s.slice(sp.start,sp.end);
   }
   return out;
@@ -3124,8 +3250,9 @@ function rbDecode(enc,layout){
   for(const ch of Array.from(enc||'')){
     const cp=ch.codePointAt(0);
     if(cp===0x9d){pend=true;continue;}
+    if(cp>=0xe400&&cp<=0xe44f){fnt=rbTwo(layout)?-1:cp-0xe400+20;continue;}
     if(cp===0x9e)continue;   // reserviert, wird überlesen
-    if(cp>=0x90&&cp<=0x9c){if(cp===0x90)col=0;else if(cp<=0x97)col=cp-0x90;else if(cp<=0x9b)fnt=layout===1?-1:cp-0x98;else fnt=-1;continue;}
+    if(cp>=0x90&&cp<=0x9c){if(cp===0x90)col=0;else if(cp<=0x97)col=cp-0x90;else if(cp<=0x9b)fnt=rbTwo(layout)?-1:cp-0x98;else fnt=-1;continue;}
     text+=ch;
     if(ch==='︎'||ch==='️')continue;
     c.push(rbSymColorable(ch)?(pend?col:0):col);f.push(fnt);pend=false;
@@ -3141,8 +3268,8 @@ function rbApplyDecoded(k,dec){
 /* ---- Zeichen, Breite und Zeichnen mit Stil ---- */
 function rbTokensOf(text,cs,fs,base,bl){
   return codepoints(text).map((ch,i)=>{
-    const f=bl===1?-1:(fs[i]===undefined?-1:fs[i]);
-    return {ch,color:cs[i]||base,tint:cs[i]||0,layout:f>=0?RB_FONT_LAYOUT[f]:bl};
+    const f=rbTwo(bl)?-1:(fs[i]===undefined?-1:fs[i]);
+    return {ch,color:cs[i]||base,tint:cs[i]||0,layout:f>=0?rbFontLayout(f):bl};
   });
 }
 function rbTokens(k){
@@ -3151,13 +3278,13 @@ function rbTokens(k){
 }
 function rbTokenX(tokens){
   let x=0;const xs=[];
-  tokens.forEach((t,i)=>{xs.push(x);const d=displayCode(t.ch,t.layout);x+=tokenWidth(d,t.layout)+(i+1<tokens.length?tokenGap(d):0);});
+  tokens.forEach((t,i)=>{xs.push(x);const d=displayCode(t.ch,t.layout);x+=tokenWidth(d,t.layout)+(i+1<tokens.length?tokenGap(d,t.layout):0);});
   return {xs,width:x};
 }
 const rbLineWidth=k=>rbTokenX(rbTokens(k)).width;
 
 function rbDrawStyled(context,k,pitch,left){
-  const bl=rbBaseLayout(),top=bl===1?(k==='a'?0:8):rbTop(bl);
+  const bl=rbBaseLayout(),top=rbTwo(bl)?(k==='a'?0:rbTop2(bl)):rbTop(bl);
   rbDrawTokens(context,rbTokens(k),bl,top,left,pitch);
 }
 function rbDrawTokens(context,tokens,bl,topBase,left,pitch,sink){
@@ -3166,9 +3293,12 @@ function rbDrawTokens(context,tokens,bl,topBase,left,pitch,sink){
   tokens.forEach((t,i)=>{
     const L=t.layout,d=displayCode(t.ch,L),icon=iconFor(d);
     if(icon){const b=bounds[icon.id];for(let y=0;y<16;y++)for(let x=b.min;x<=b.max;x++){const clr=spritePixel(icon.id,x,y);if(clr)led(x0+x-b.min,y,symColor(icon,clr,t.tint));}}
+    else if(rbOwn(L)){const g=rbfGlyph(d,L),two=rbOwnTwo(L),rows=g?(two?g.two:g.one):[],top=L===bl?topBase:0;
+     for(let y=0;y<rows.length;y++)for(let x=0;x<16;x++)if(rows[y]&(0x8000>>x))led(x0+g.x+x,top+y,t.color);
+     if(!g)for(let y=0;y<7;y++)for(let x=0;x<4;x++)if(!y||y===6||!x||x===3)led(x0+x,(two?top:4)+y,t.color);}   // Schrift fehlt: Kästchen
     else if(L===3||L===4){const g=(L===3?originalFonts.normal:originalFonts.bold)[d.codePointAt(0)];if(g)for(let y=0;y<16;y++)for(let x=0;x<g.width;x++)if(g.rows[y]&(1<<(g.width-1-x)))led(x0+x,y,t.color);}
     else{const rows=glyph(d),scale=L===0?2:1,top=L===bl?topBase:rbTop(L);for(let ry=0;ry<7;ry++)for(let rx=0;rx<5;rx++){if(!(rows[ry]&(1<<(4-rx))))continue;for(let dy=0;dy<scale;dy++)led(x0+rx,top+ry*scale+dy,t.color);}}
-    x0+=tokenWidth(d,L)+tokenGap(d);
+    x0+=tokenWidth(d,L)+tokenGap(d,L);
   });
 }
 
@@ -3243,12 +3373,12 @@ function rbAfterChange(){
 setInterval(rbHTick,250);
 clkApply({a:'{h}:{m}',b:'',l:3,g:1,c:7,d:7,f:0,z:1,m:30});   // erst hier: braucht den Zustand und den Verlauf von „Zeichen gestalten“
 /* ---- Senden/Speichern bleiben inaktiv, solange die Eingabefelder leer sind ---- */
-function rbHasText(t){return String(t||'').replace(/[\u0080-\u009f]/g,'').trim()!=='';}
-function rbScrollHasText(){const mini=Number($('scrollLayout').value)===1;return rbHasText($('scrollText').value)||(mini&&rbHasText($('scrollLine2').value));}
+function rbHasText(t){return String(t||'').replace(/[\u0080-\u009f\ue400-\ue44f]/g,'').trim()!=='';}
+function rbScrollHasText(){const mini=rbTwo(Number($('scrollLayout').value));return rbHasText($('scrollText').value)||(mini&&rbHasText($('scrollLine2').value));}
 function rbPageHasText(i){
   const p=pages[i];if(!p)return false;
-  if(i===selected){const mini=Number($('pageLayout').value)===1;return rbHasText($('line1').value)||(mini&&rbHasText($('line2').value));}
-  return rbHasText(p.line1)||(Number(p.layout)===1&&rbHasText(p.line2));
+  if(i===selected){const mini=rbTwo(Number($('pageLayout').value));return rbHasText($('line1').value)||(mini&&rbHasText($('line2').value));}
+  return rbHasText(p.line1)||(rbTwo(Number(p.layout))&&rbHasText(p.line2));
 }
 function rbEmptyGate(){
   if(activeView!=='editor')return;   // Knöpfe gibt es nur im Editor; beim Wechsel dorthin sofort einmal
@@ -3329,21 +3459,28 @@ function rbzIconCanvas(icon,tint){
   for(let y=0;y<16;y++)for(let x=b.min;x<=b.max;x++){const n=spritePixel(icon.id,x,y);if(n){g.fillStyle=hexColor(symColor(icon,n,tint));g.fillRect(x-b.min,y,1,1);}}
   return c;
 }
+/* Zeichen einer eigenen Schrift als Pixelbild (die Systemschrift des Browsers sähe anders aus) */
+function rbzGlyphCanvas(t){
+  const d=displayCode(t.ch,t.layout),w=Math.max(1,Math.min(16,tokenWidth(d,t.layout))),c=document.createElement('canvas');c.width=w;c.height=16;c.className='rbz-icon';
+  const g=c.getContext('2d');g.fillStyle=hexColor(t.color);
+  rbDrawTokens(null,[t],t.layout,rbOwnTwo(t.layout)?4:0,0,1,(x,y)=>g.fillRect(x,y,1,1));return c;
+}
 function rbzMakeTile(k,i,t){
   const bl=rbBaseLayout(),b=document.createElement('button');
   b.type='button';b.className='rbz-tile';b.dataset.line=k;b.dataset.i=String(i);
   const icon=iconFor(t.ch);
   if(icon){b.classList.add('icon');b.append(rbzIconCanvas(icon,t.tint));b.setAttribute('aria-label','Symbol '+(RB_SYM_INFO.get(icon.id)?.name||t.ch)+(RB_CH.has(icon.id)?', färbbar':', nicht färbbar'));}
-  else if(t.ch===' '){b.classList.add('space');b.setAttribute('aria-label','Leerzeichen'+(bl===1?'':', '+RB_FONT_NAMES[RB_LAYOUT_FONT[t.layout]]));}
+  else if(t.ch===' '){b.classList.add('space');b.setAttribute('aria-label','Leerzeichen'+(rbTwo(bl)?'':', '+rbFontName(rbLayoutFont(t.layout))));}
   else{
-    const sp=document.createElement('span');sp.textContent=displayCode(t.ch,t.layout);b.append(sp);b.style.color=hexColor(t.color);
-    b.setAttribute('aria-label',t.ch+(bl===1?'':', '+RB_FONT_NAMES[RB_LAYOUT_FONT[t.layout]]));
-    if(bl!==1){if(t.layout===4)b.classList.add('fett');else if(t.layout===0)b.classList.add('eng');else if(t.layout===2)b.classList.add('mini');}
+    if(rbOwn(t.layout)){b.classList.add('icon');b.append(rbzGlyphCanvas(t));}
+    else{const sp=document.createElement('span');sp.textContent=displayCode(t.ch,t.layout);b.append(sp);}b.style.color=hexColor(t.color);
+    b.setAttribute('aria-label',t.ch+(rbTwo(bl)?'':', '+rbFontName(rbLayoutFont(t.layout))));
+    if(!rbTwo(bl)){if(t.layout===4)b.classList.add('fett');else if(t.layout===0)b.classList.add('eng');else if(t.layout===2)b.classList.add('mini');}
   }
   return b;
 }
 function rbzBuildGrids(){
-  const root=$('rbzGrids'),two=rbBaseLayout()===1;
+  const root=$('rbzGrids'),two=rbTwo(rbBaseLayout());
   root.replaceChildren();rbz.tiles={a:[],b:[]};
   for(const k of rbLines()){
     if(two){const l=document.createElement('span');l.className='label rbz-line-label';l.textContent=k==='a'?'Zeile 1':'Zeile 2';root.append(l);}
@@ -3376,13 +3513,16 @@ function rbzPaint(){
   document.querySelectorAll('#rbzColors .rbz-sw,#rbzBarColors .rbz-sw').forEach(b=>{b.classList.toggle('on',common!==null&&common!==undefined&&Number(b.dataset.color)===common);b.disabled=!colored.length;});
   {const nt=$('rbzColorNote');if(nt)nt.textContent=sel.length&&!colored.length?'Diese Auswahl lässt sich nicht umfärben (Leerzeichen oder Symbol ohne Palette-Zeichen im Menü).':RBZ_COLOR_NOTE;}
   // Schrift der Auswahl
-  const bl=rbBaseLayout(),chips=document.querySelectorAll('#rbzChips .chip');
+  const bl=rbBaseLayout(),fixed=rbTwo(bl),chips=document.querySelectorAll('#rbzChips .chip[data-font]');
   const fontSel=sel.filter(e=>{const t=of(e);return t&&!rbIsIcon(t.ch);});
-  const fcommon=bl===1?undefined:rbzCommon(fontSel,e=>RB_LAYOUT_FONT[of(e).layout]);
-  chips.forEach((c,i)=>{const on=bl!==1&&fcommon===i;c.classList.toggle('on',on);c.setAttribute('aria-pressed',on?'true':'false');c.disabled=bl===1||!fontSel.length;});
-  $('rbzFontLabel').textContent=bl===1?'Schrift · Mini zweizeilig':'Schrift für die Auswahl';
-  $('rbzChips').classList.toggle('hidden',bl===1);
-  $('rbzFontHint').textContent=bl===1?'Bei Zweizeilig Mini ist die Schrift fest. Farben gehen pro Zeichen und pro Zeile.':'Eine Schrift antippen, um sie für die gewählten Zeichen zu setzen. Alle Zeichen stehen senkrecht mittig. Mini zeigt nur Großbuchstaben.';
+  const fcommon=fixed?undefined:rbzCommon(fontSel,e=>rbLayoutFont(of(e).layout));
+  chips.forEach(c=>{const on=!fixed&&fcommon===Number(c.dataset.font);c.classList.toggle('on',on);c.setAttribute('aria-pressed',on?'true':'false');c.disabled=fixed||!fontSel.length;});
+  {const own=$('rbzOwn'),on=!fixed&&fcommon!==null&&fcommon!==undefined&&fcommon>=20;own.classList.toggle('hidden',!RBF.items.length);own.classList.toggle('on',on);
+   own.textContent=(on?rbFontName(fcommon):'Eigene')+(rbz.ownOpen?' ▴':' ▾');own.setAttribute('aria-expanded',String(!!rbz.ownOpen));own.disabled=!fontSel.length;
+   $('rbzOwnList').classList.toggle('hidden',!rbz.ownOpen||!RBF.items.length);}
+  $('rbzFontLabel').textContent=fixed?(bl===1?'Schrift · Mini zweizeilig':'Schrift · zweizeilig'):'Schrift für die Auswahl';
+  $('rbzChips').classList.toggle('hidden',fixed);
+  $('rbzFontHint').textContent=fixed?'Zweizeilig ist die Schrift fest. Farben gehen pro Zeichen und pro Zeile.':'Eine Schrift antippen, um sie für die gewählten Zeichen zu setzen. Alle Zeichen stehen senkrecht mittig. Mini zeigt nur Großbuchstaben.';
   // Farbwechsel
   rbzPaintFlow(sel.length);
   rbHButtons();
@@ -3441,7 +3581,7 @@ function rbzDrawPreview(){
   const vx=maxW>W&&minStart!==null?Math.max(0,Math.min(maxW-W,minStart-6)):0;
   for(const k of lines){
     const wk=info[k].width,al=rbAlign();
-    const left=(rbIsPage()||rbIsClock())?(wk<=W?(al===0?0:al===2?W-wk:Math.floor((W-wk)/2)):-vx):(bl===1?-vx:(wk<=W?Math.floor((W-wk)/2):-vx));
+    const left=(rbIsPage()||rbIsClock())?(wk<=W?(al===0?0:al===2?W-wk:Math.floor((W-wk)/2)):-vx):(rbTwo(bl)?-vx:(wk<=W?Math.floor((W-wk)/2):-vx));
     rbDrawStyled(g,k,PITCH,left);
   }
 }
@@ -3451,7 +3591,7 @@ function rbzRefresh(){
   rbzBuildGrids();rbzPaint();
 }
 function rbzOpen(){
-  if(!rbInput('a').value.trim()&&!(rbBaseLayout()===1&&rbInput('b').value.trim())){notify('Erst Text eingeben, dann Zeichen gestalten.');return;}
+  if(!rbInput('a').value.trim()&&!(rbTwo(rbBaseLayout())&&rbInput('b').value.trim())){notify('Erst Text eingeben, dann Zeichen gestalten.');return;}
   rbz.opener=document.activeElement;rbz.open=true;
   rbz.sel={a:new Set(),b:new Set()};rbz.flowOpen=false;rbz.drag=null;
   $('rbz').classList.remove('hidden');document.body.style.overflow='hidden';document.body.classList.add('rbz-open');
@@ -3494,7 +3634,7 @@ function rbzApplyColor(code){
   rbSnapshot();rbzColorize(sel,()=>code);rbAfterChange();
 }
 function rbzSetFont(next){
-  if(rbBaseLayout()===1)return;
+  if(rbTwo(rbBaseLayout()))return;
   const sel=rbzSelectedList(),tok={a:rbTokens('a'),b:rbTokens('b')};
   const list=sel.filter(e=>!rbIsIcon(tok[e.k][e.i].ch));if(!list.length)return;
   const base=rbBaseFont();
@@ -3554,7 +3694,9 @@ async function rbzApplyFlow(){
   $('rbzNone').addEventListener('click',()=>{rbz.sel={a:new Set(),b:new Set()};rbzPaint();});
   $('rbzUndo').addEventListener('click',rbUndo);$('rbzRedo').addEventListener('click',rbRedo);
   $('rbUndo').addEventListener('click',rbUndo);$('rbRedo').addEventListener('click',rbRedo);
-  document.querySelectorAll('#rbzChips .chip').forEach(c=>c.addEventListener('click',()=>rbzSetFont(Number(c.dataset.font))));
+  $('rbzChips').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c||c.disabled)return;
+    if(c.id==='rbzOwn'){rbz.ownOpen=!rbz.ownOpen;rbzPaint();return;}
+    rbz.ownOpen=false;rbzSetFont(Number(c.dataset.font));});
   $('rbzFlowHead').addEventListener('click',()=>{rbz.flowOpen=!rbz.flowOpen;rbzPaint();});
   $('rbzFlowChar').addEventListener('click',()=>{rbz.flowMode='char';rbzPaint();});
   $('rbzFlowWord').addEventListener('click',()=>{rbz.flowMode='word';rbzPaint();});
@@ -3613,7 +3755,7 @@ async function rbzApplyFlow(){
   grids.addEventListener('pointerup',end);grids.addEventListener('pointercancel',end);
 })();
 
-async function init(){try{rb43StaticIcons();parseAssets();buildSymbolPicker();try{const draft=localStorage.getItem('rb03-scroll-draft');if(draft!==null)$('scrollText').value=draft;try{$('scrollLine2').value=localStorage.getItem('rb032-scroll-line2')||'';}catch(e){}rbRestoreDraft();rbWireFields();rbGrowAll();rbHReset();}catch(e){}await rbFontInit();await refreshPages();try{if(localStorage.getItem('rb03-tab')==='pages')setTab('pages');}catch(e){}$('scrollText').dispatchEvent(new Event('input'));restartPreview();}catch(e){notify('Fehler beim Start: '+e.message);}finally{document.documentElement.classList.remove('rb-booting');}poll();setTimeout(rbLoadLists,150);requestAnimationFrame(tick);}
+async function init(){try{rb43StaticIcons();parseAssets();buildSymbolPicker();try{const draft=localStorage.getItem('rb03-scroll-draft');if(draft!==null)$('scrollText').value=draft;try{$('scrollLine2').value=localStorage.getItem('rb032-scroll-line2')||'';}catch(e){}rbRestoreDraft();rbWireFields();rbGrowAll();rbHReset();}catch(e){}await rbFontInit();try{await Promise.race([rbFontsLoad(),rbPause(3000)]);}catch(e){}await refreshPages();try{if(localStorage.getItem('rb03-tab')==='pages')setTab('pages');}catch(e){}$('scrollText').dispatchEvent(new Event('input'));restartPreview();}catch(e){notify('Fehler beim Start: '+e.message);}finally{document.documentElement.classList.remove('rb-booting');}poll();setTimeout(rbLoadLists,150);requestAnimationFrame(tick);}
 for(const [sel,view] of [['#view-editor .preview-sticky','editor'],['#view-clock .clk-sticky','clock']])(function rbPreviewCompact(){
   const pv=document.querySelector(sel);if(!pv)return;let compact=false;
   function tick(){
@@ -3676,7 +3818,7 @@ $('rbWifiSave').onclick=async()=>{const pw=$('rbWifiPw').value,bad=rbWifiCheck(p
  try{const j=await api('/api/wifi/password',{pw});$('rbWifiPw').value='';rbWifiShowState(true);notify(j.message);}catch(e){notify('Fehler: WLAN-Passwort: '+e.message);}};
 $('rbWifiReset').onclick=async()=>{if(!confirm('Wieder das öffentliche Standardpasswort benutzen?\n\nDas WLAN startet danach neu; alle Geräte brauchen das Standardpasswort.'))return;
  try{const j=await api('/api/wifi/password',{reset:'1'});rbWifiShowState(false);notify(j.message);}catch(e){notify('Fehler: WLAN-Passwort: '+e.message);}};
-async function rbLoadLists(){const fresh=k=>Date.now()-(rbFresh[k]||0)<10000;   // gerade erst (z. B. durch einen Seitenwechsel) geholt: nicht noch einmal
+async function rbLoadLists(){if(!RBF.loaded){try{await rbFontsLoad();}catch(e){}}const fresh=k=>Date.now()-(rbFresh[k]||0)<10000;   // gerade erst (z. B. durch einen Seitenwechsel) geholt: nicht noch einmal
  await v42RefreshShortcuts(true);await rbPause(200);if(!fresh('prog')){await v42RefreshPrograms(true);await rbPause(200);}if(!fresh('lib')){await refreshLibrary(true);await rbPause(200);}try{if(!fresh('anim'))await animLoad(true);libShortcutsDraw();}catch(e){}}
 /* ==== Animationen: Oberfläche (Liste, Import, Vorschau) ==== */
 var animUI={items:[],selected:0,cache:new Map(),ready:false,loaded:false,free:0,total:0,limit:40,saving:false};   // var: libShortcutsDraw kann vor diesem Block laufen
@@ -4758,21 +4900,22 @@ $('adFlipH').onclick=()=>adFlip(true);$('adFlipV').onclick=()=>adFlip(false);$('
 $('adOnion').onclick=()=>{AD.onion=!AD.onion;adDraw();adUiSync();};
 $('adMore').onclick=()=>{const p=$('adMorePanel'),open=p.classList.contains('hidden');p.classList.toggle('hidden',!open);$('adMore').setAttribute('aria-expanded',String(open));};
 document.querySelectorAll('#animDraw [data-tool]').forEach(b=>b.addEventListener('click',()=>adSetTool(b.dataset.tool)));
-/* ---- Textwerkzeug: Text (oder Symbol) in Tafelschrift als schwebender Pixelblock; Schriftliste = RB_FONT_NAMES (spätere Schriften erscheinen von selbst) ---- */
+/* ---- Textwerkzeug: Text (oder Symbol) in Tafelschrift als schwebender Pixelblock; Schriftliste = eingebaute und eigene Schriften ---- */
 const AD_TEXT_FONT_KEY='rb-ad-textfont',AD_TEXT_MAX=60;
 function adTextRender(text,fontIdx,color){
- const L=RB_FONT_LAYOUT[fontIdx]===undefined?RB_FONT_LAYOUT[0]:RB_FONT_LAYOUT[fontIdx],toks=rbTokensOf(String(text||'').slice(0,400),[],[],color,L),cells=[];
+ const L=rbFontLayout(fontIdx)??RB_FONT_LAYOUT[0],toks=rbTokensOf(String(text||'').slice(0,400),[],[],color,L),cells=[];
  let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;
- rbDrawTokens(null,toks,L,rbTop(L),0,0,(x,y,n)=>{if(y<0||y>=AD_H||x<0||!n)return;cells.push([x,y,n]);if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;});
+ rbDrawTokens(null,toks,L,rbTop(L),16,0,(x,y,n)=>{if(y<0||y>=AD_H||x<0||!n)return;cells.push([x,y,n]);if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;});
  if(!cells.length)return null;
  const w=x1-x0+1,h=y1-y0+1,px=new Uint8Array(w*h);for(const [x,y,n] of cells)px[(y-y0)*w+(x-x0)]=n;
  return {px,w,h,top:y0};
 }
 function adTextBarSync(){$('adTextBar').classList.toggle('hidden',!AD.txt);}
-function adTextFont(){let f=Number(AD.textFont);if(!(f>=0&&f<RB_FONT_NAMES.length)){try{f=Number(localStorage.getItem(AD_TEXT_FONT_KEY));}catch(e){}}return f>=0&&f<RB_FONT_NAMES.length?f:0;}
+const adFontOk=f=>(f>=0&&f<RB_FONT_NAMES.length)||RBF.items.some(x=>x.id===f-20);
+function adTextFont(){let f=Number(AD.textFont);if(!adFontOk(f)){try{f=Number(localStorage.getItem(AD_TEXT_FONT_KEY));}catch(e){}}return adFontOk(f)?f:0;}
 function adTextDlgSync(){
  const f=adTextFont(),col=AD.color;
- const sel=$('adTextFonts');if(!sel.options.length)RB_FONT_NAMES.forEach((n,i)=>sel.add(new Option(n,String(i))));sel.value=String(f);
+ const sel=$('adTextFonts');sel.replaceChildren();RB_FONT_NAMES.forEach((n,i)=>sel.add(new Option(n,String(i))));RBF.items.forEach(x=>sel.add(new Option(x.name,String(20+x.id))));sel.value=String(f);
  document.querySelectorAll('#adTextColors button').forEach(b=>{const on=Number(b.dataset.c)===col;b.classList.toggle('sel',on);b.setAttribute('aria-checked',String(on));});
  $('adTextGo').disabled=!adTextRender($('adTextInput').value,f,col);
 }
@@ -5023,11 +5166,366 @@ $('animSaveCopy').onclick=async()=>{
 // das Senden geht (die Tafel rendert selbst).
 async function rbFontTry(){const f=await api('/api/font');if(!f||typeof f!=='object'||!Object.keys(f).length)throw Error('Schrift leer');return f;}
 async function rbFontInit(){
- try{font=await rbFontTry();fontReady=true;return;}catch(e){}
+ try{font=await rbFontTry();fontReady=true;rbfInject();return;}catch(e){}
  // nicht blockieren: im Hintergrund weiter versuchen, bis die Schrift da ist
  (async()=>{for(let n=0;n<200&&!fontReady;n++){await new Promise(r=>setTimeout(r,n<10?2000:5000));
-   try{font=await rbFontTry();fontReady=true;try{$('scrollText').dispatchEvent(new Event('input'));}catch(e){}restartPreview();}catch(e){}}})();
+   try{font=await rbFontTry();fontReady=true;rbfInject();try{$('scrollText').dispatchEvent(new Event('input'));}catch(e){}restartPreview();}catch(e){}}})();
 }
+
+/* ================================ Eigene Schriften: Laden, Import (BDF), Zeichen-Editor ================================ */
+const rbHex8=n=>(n>>>0).toString(16).padStart(8,'0');
+/* ---- Dateiformat (siehe RavestickBoard_Font.h) ---- */
+function rbfParse(bytes,id){
+ const dv=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength);
+ if(bytes.length<64||String.fromCharCode(...bytes.subarray(0,4))!=='RBF1')throw Error('Keine gültige Schriftdatei.');
+ const n=dv.getUint16(4,true),two=bytes[6],step=38+(two?16:0);if(bytes.length!==64+n*(2+step))throw Error('Schriftdatei unvollständig.');
+ const f={id,two:!!two,shift:bytes[7],cap:bytes[8],asc:bytes[9],desc:bytes[10],preset:bytes[11],name:new TextDecoder().decode(bytes.subarray(14,14+bytes[12])),rev:rbHex8(dv.getUint32(60,true)),glyphs:new Map()};
+ for(let i=0;i<n;i++){const o=64+n*2+i*step,g={adv:bytes[o],x:dv.getInt8(o+1),flags:bytes[o+2],one:[],two:[]};
+  for(let y=0;y<16;y++)g.one.push(dv.getUint16(o+6+y*2,true));
+  if(two)for(let y=0;y<8;y++)g.two.push(dv.getUint16(o+38+y*2,true));
+  f.glyphs.set(dv.getUint16(64+i*2,true),g);}
+ return f;}
+function rbfBuild(f){
+ const cps=[...f.glyphs.keys()].sort((a,b)=>a-b),n=cps.length,step=38+(f.two?16:0),out=new Uint8Array(64+n*(2+step)),dv=new DataView(out.buffer);
+ out.set([82,66,70,49]);dv.setUint16(4,n,true);out[6]=f.two?1:0;out[7]=f.shift;out[8]=f.cap;out[9]=f.asc;out[10]=f.desc;out[11]=f.preset||0;
+ const name=new TextEncoder().encode(v42BoundName(f.name,40));out[12]=name.length;out.set(name,14);
+ cps.forEach((cp,i)=>{const g=f.glyphs.get(cp),o=64+n*2+i*step;dv.setUint16(64+i*2,cp,true);out[o]=g.adv;dv.setInt8(o+1,g.x);out[o+2]=g.flags||0;
+  for(let y=0;y<16;y++)dv.setUint16(o+6+y*2,g.one[y]||0,true);if(f.two)for(let y=0;y<8;y++)dv.setUint16(o+38+y*2,g.two[y]||0,true);});
+ dv.setUint32(60,RbAnim.crc32(out.subarray(64))>>>0,true);return out;}
+/* ---- Laden und Zwischenspeicher im Browser (Schlüssel: Nummer und Prüfsumme) ---- */
+async function rbfFetch(id){
+ for(let n=0;n<60;n++){let r;try{r=await fetch('/api/font/get?id='+id,{cache:'no-store'});}catch(e){r=null;}
+  if(r&&r.ok)return new Uint8Array(await r.arrayBuffer());
+  if(r&&r.status===404)throw Error('Schrift nicht gefunden.');
+  await rbPause(r&&r.status===503?500:1500);}
+ throw Error('Schrift nicht erreichbar.');}
+async function rbfLoadOne(it){
+ const key='rb-font-'+it.id;let raw=null;
+ try{const c=JSON.parse(localStorage.getItem(key)||'null');if(c&&c.rev===it.rev){raw=RbAnim.b64uDec(c.d);if(rbHex8(RbAnim.crc32(raw.subarray(64)))!==it.rev)raw=null;}}catch(e){raw=null;}
+ if(!raw){raw=await rbfFetch(it.id);if(rbHex8(RbAnim.crc32(raw.subarray(64)))!==it.rev)throw Error('Schrift „'+it.name+'“ unvollständig geladen.');
+  try{localStorage.setItem(key,JSON.stringify({rev:it.rev,d:RbAnim.b64uEnc(raw)}));}catch(e){}}
+ return rbfParse(raw,it.id);}
+let rbfInjected=[];
+/* Zusatzzeichen in die eingebauten Tabellen legen; vorhandene Zeichen bleiben unverändert */
+function rbfInject(){
+ for(const [t,cp] of rbfInjected)delete t[cp];rbfInjected=[];
+ for(const [id,table] of [[101,originalFonts.normal],[102,originalFonts.bold],[103,font]]){const f=RBF.data.get(id);if(!f)continue;
+  for(const [cp,g] of f.glyphs){if(cp===RBF_MISSING||table[cp])continue;
+   table[cp]=id===103?g.one.slice(0,7).map(v=>v>>11):{width:g.adv,rows:g.one.map(v=>g.adv?v>>(16-g.adv):0)};rbfInjected.push([table,cp]);}}}
+async function rbFontsLoad(){
+ const j=await api('/api/fonts'),all=j.items||[];
+ for(const id of [...RBF.data.keys()])if(id&&!all.some(x=>x.id===id)){RBF.data.delete(id);try{localStorage.removeItem('rb-font-'+id);}catch(e){}}
+ for(const it of all){const have=RBF.data.get(it.id);if(have&&have.rev===it.rev)continue;try{RBF.data.set(it.id,await rbfLoadOne(it));}catch(e){notify(e.message);}}
+ RBF.items=all.filter(x=>x.id<=RBF_ID_MAX);RBF.extra=all.filter(x=>x.id>RBF_ID_MAX);RBF.max=j.max||10;RBF.free=j.free;RBF.ready=!!j.ready;RBF.loaded=true;
+ rbfInject();rbFontsChanged();}
+function rbFontsChanged(){
+ rbFontSelects();rbFontListPaint();
+ try{updateScrollCapacity();draw();if(pages.length){renderRail();updateWarning();}clkRender();renderLibrary();v43ProgToolbar();if(rbz.open)rbzRefresh();}catch(e){}}
+/* Auswahllisten: eigene Schriften unten. Eine fehlende Schrift bleibt als Eintrag sichtbar, statt still zu wechseln. */
+function rbSetLayout(sel,v){v=String(v);sel.querySelectorAll('option[data-gone]').forEach(o=>{if(o.value!==v)o.remove();});
+ if(![...sel.options].some(o=>o.value===v)){const o=new Option('Schrift fehlt',v);o.dataset.gone='1';sel.add(o);}sel.value=v;}
+function rbFontSelects(){
+ for(const id of ['scrollLayout','pageLayout','clkLayout']){const sel=$(id),v=sel.value;sel.querySelectorAll('optgroup,option[data-gone]').forEach(x=>x.remove());
+  if(RBF.items.length){const g=document.createElement('optgroup');g.label='Eigene Schriften';
+   for(const f of RBF.items){g.append(new Option(f.name+(f.two?' - Einzeilig':''),String(20+f.id)));if(f.two)g.append(new Option(f.name+' - Zweizeilig',String(100+f.id)));}
+   sel.append(g);}
+  rbSetLayout(sel,v);}
+ const own=$('rbzOwnList');own.replaceChildren();
+ for(const f of RBF.items){const b=document.createElement('button');b.type='button';b.className='chip';b.dataset.font=String(20+f.id);b.setAttribute('aria-pressed','false');b.textContent=f.name;own.append(b);}}
+function rbTextFonts(text,layout){const ids=new Set();if(rbOwn(layout))ids.add(rbOwnId(layout));if(!rbTwo(layout))for(const m of String(text||'').matchAll(/[\ue401-\ue44f]/g))ids.add(m[0].charCodeAt(0)-0xE400);return ids;}
+const rbFontMissing=id=>RBF.ready&&!RBF.items.some(x=>x.id===id);
+const rbTextGone=(text,layout)=>[...rbTextFonts(text,layout)].some(rbFontMissing);
+const rbItemGone=r=>!!r&&Array.isArray(r.fonts)&&r.fonts.some(rbFontMissing);
+
+/* ---- BDF lesen: liefert nur Rohdaten; gezeichnet wird erst, was gebraucht wird ---- */
+function rbfReadBdf(text){
+ if(!/^\s*STARTFONT\b/.test(text))throw Error('Das ist keine BDF-Schrift. Gebraucht wird eine Datei mit der Endung .bdf.');
+ const h={},raw=new Map();let cur=null,bits=false,m;
+ for(const line of text.split(/\r?\n/)){
+  if(cur){
+   if(bits){if(line.startsWith('ENDCHAR')){if(cur.cp>=32&&cur.cp<RBF_MISSING||cur.cp===0)raw.set(cur.cp,cur);cur=null;bits=false;}else if(line.trim())cur.rows.push(line.trim());continue;}
+   if(line.startsWith('ENCODING'))cur.cp=Number(line.split(/\s+/)[1]);
+   else if(line.startsWith('DWIDTH'))cur.adv=Number(line.split(/\s+/)[1]);
+   else if(line.startsWith('BBX'))cur.box=line.split(/\s+/).slice(1,5).map(Number);
+   else if(line.startsWith('BITMAP'))bits=true;
+   continue;}
+  if(line.startsWith('STARTCHAR')){cur={cp:-1,adv:null,box:null,rows:[]};continue;}
+  if((m=line.match(/^([A-Z_0-9]+)\s+(.*)$/)))h[m[1]]=m[2].trim().replace(/^"|"$/g,'');
+ }
+ const fb=(h.FONTBOUNDINGBOX||'0 0 0 0').split(/\s+/).map(Number);
+ const asc=h.FONT_ASCENT!==undefined?Number(h.FONT_ASCENT):fb[1]+fb[3],desc=h.FONT_DESCENT!==undefined?Number(h.FONT_DESCENT):-fb[3];
+ if(!raw.size)throw Error('In der Datei sind keine Zeichen.');
+ if(!(asc+desc>0))throw Error('Die Höhe der Schrift fehlt in der Datei.');
+ if(asc+desc>16)throw Error('Die Schrift ist '+(asc+desc)+' Pixel hoch. Die Tafel hat 16.');
+ const reg=(h.CHARSET_REGISTRY||'ISO10646').toUpperCase(),enc=h.CHARSET_ENCODING||'';
+ const unicode=reg.startsWith('ISO10646')||(reg.startsWith('ISO8859')&&enc==='1');   // andere Zeichensätze: nur ASCII ist sicher
+ if(!unicode)for(const cp of [...raw.keys()])if(cp>126)raw.delete(cp);
+ return {raw,asc,desc,box:fb,dflt:h.DEFAULT_CHAR!==undefined?Number(h.DEFAULT_CHAR):-1,name:h.FAMILY_NAME||'',ascii:!unicode};}
+/* Bildpunkte eines BDF-Zeichens, Ursprung auf der Grundlinie, y nach oben */
+function rbfBdfPixels(bdf,cp){const c=bdf.raw.get(cp);if(!c)return null;const [w,h,x0,y0]=c.box||bdf.box,px=[];
+ for(let i=0;i<Math.min(h,c.rows.length);i++)for(let x=0;x<w;x++){const d=c.rows[i][x>>2];if(d&&parseInt(d,16)&(8>>(x&3)))px.push([x0+x,y0+h-1-i]);}
+ return {px,adv:Math.max(0,Math.min(32,c.adv??w))};}
+
+/* ---- Vorauswahl der Zeichen ---- */
+const rbfRange=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i),rbfChars=s=>Array.from(s,c=>c.codePointAt(0));
+const RBF_ASCII=rbfRange(33,126);
+const RBF_PRESETS=[
+ ['Deutsch',[...RBF_ASCII,...rbfChars('ÄÖÜäöüß€„“')]],
+ ['Englisch',RBF_ASCII],
+ ['Europäisch',[...RBF_ASCII,...rbfRange(0xA1,0xFF).filter(n=>n!==0xAD),...rbfChars('ŒœŠšŽžŸĞğİıŞş€„“”‘’…–')]],
+ ['Kyrillisch',[...rbfRange(33,64),...rbfRange(91,96),...rbfRange(123,126),...rbfChars('Ё'),...rbfRange(0x410,0x44F),...rbfChars('ёІіЇїЄєҐґ№«»–…₽')]],
+];
+const rbfAllowed=cp=>cp>32&&cp<RBF_MISSING&&!(cp>=0x7F&&cp<=0xA0)&&!(cp>=0xD800&&cp<=0xF8FF)&&!(cp>=0x300&&cp<=0x36F)&&!(cp>=0x200B&&cp<=0x200F)&&cp!==0xAD&&cp!==0xFE0E&&cp!==0xFE0F;
+
+/* ---- Editor ----
+   Ein Zeichen liegt als {adv, one:Set, two:Set} vor; Schlüssel „x,y“ mit y = Zeile der Tafel (einzeilig 0 bis 15, zweizeilig 0 bis 7
+   mit der Grundlinie in Zeile 6). Punkte außerhalb bleiben erhalten und werden erst beim Speichern abgeschnitten. */
+const FE={open:false,mode:'',view:'one',glyphs:new Map(),orig:new Map(),cp:0,g:null,undo:[],tool:'pen',only:false,more:false,dirty:false,bdf:null,saving:false};
+const feKey=(x,y)=>x+','+y,feXY=k=>k.split(',').map(Number);
+const feRows=()=>FE.id===103?7:FE.view==='two'?8:16;
+const feClone=g=>({adv:g.adv,one:new Set(g.one),two:new Set(g.two)});
+const feSame=(a,b)=>a.adv===b.adv&&a.one.size===b.one.size&&a.two.size===b.two.size&&[...a.one].every(k=>b.one.has(k))&&[...a.two].every(k=>b.two.has(k));
+const feOut=(set,rows)=>{let xs=99;for(const k of set)xs=Math.min(xs,feXY(k)[0]);xs=Math.min(0,xs);return [...set].some(k=>{const [x,y]=feXY(k);return y<0||y>=rows||x-xs>15;});};
+const feCut=(g,view)=>!!g&&feOut(view==='two'?g.two:g.one,view==='two'?8:FE.id===103?7:16);
+function feFromPixels(p){const top=Math.floor((16-FE.asc-FE.desc)/2),g={adv:p.adv,one:new Set(),two:new Set()};
+ for(const [x,y] of p.px){g.one.add(feKey(x,top+FE.asc-1-y));if(FE.two)g.two.add(feKey(x,6-y));}return g;}
+function feFromFile(g,two){const o={adv:g.adv,one:new Set(),two:new Set()};
+ const put=(rows,set)=>rows.forEach((v,y)=>{for(let x=0;x<16;x++)if(v&(0x8000>>x))set.add(feKey(g.x+x,y));});put(g.one,o.one);if(two)put(g.two,o.two);return o;}
+function feToFile(g){let xs=0;for(const s of [g.one,g.two])for(const k of s)xs=Math.min(xs,feXY(k)[0]);xs=Math.max(-16,xs);
+ const conv=(set,n)=>{const r=Array(n).fill(0);for(const k of set){const [x,y]=feXY(k);if(y>=0&&y<n&&x-xs<16&&x>=xs)r[y]|=0x8000>>(x-xs);}return r;};
+ return {adv:Math.max(0,Math.min(32,g.adv)),x:xs,flags:(feOut(g.one,16)?1:0)|(FE.two&&feOut(g.two,8)?2:0),one:conv(g.one,16),two:FE.two?conv(g.two,8):[]};}
+/* Entwurf als Schrift Nr. 0 eintragen: Vorschau und Tafel zeichnen damit über denselben Weg */
+function feDraft(){const f={id:0,name:FE.name,two:FE.two,shift:FE.shift,cap:FE.cap,asc:FE.asc,desc:FE.desc,preset:FE.preset,glyphs:new Map()};
+ for(const [cp,g] of FE.glyphs)f.glyphs.set(cp,feToFile(g));return f;}
+function feBox(){const w=Math.max(3,Math.min(8,Math.round(FE.cap*0.6))),g={adv:w+1,one:new Set(),two:new Set()},base=Math.floor((16-FE.asc-FE.desc)/2)+FE.asc-1;
+ for(let y=0;y<FE.cap;y++)for(let x=0;x<w;x++)if(!x||x===w-1||!y||y===FE.cap-1){g.one.add(feKey(x,base-y));if(FE.two)g.two.add(feKey(x,6-y));}return g;}
+/* Leerzeichen und Ersatzzeichen gehören immer dazu */
+function feService(){
+ if(!FE.glyphs.has(32)){const p=FE.bdf&&rbfBdfPixels(FE.bdf,32),n=FE.glyphs.get(110)||FE.glyphs.get(78)||FE.glyphs.get(0x43D);FE.glyphs.set(32,{adv:p?p.adv:n?n.adv:4,one:new Set(),two:new Set()});}
+ if(!FE.glyphs.has(RBF_MISSING)){let g=null;if(FE.bdf)for(const cp of [FE.bdf.dflt,0xFFFD]){const p=cp>=0&&rbfBdfPixels(FE.bdf,cp);if(p&&p.px.length){g=feFromPixels(p);break;}}FE.glyphs.set(RBF_MISSING,g||feBox());}}
+const feVisible=()=>[...FE.glyphs.keys()].filter(cp=>cp!==32&&cp!==RBF_MISSING).sort((a,b)=>a-b);
+function feCapHeight(bdf){const top=cp=>{const p=rbfBdfPixels(bdf,cp);return p&&p.px.length?Math.max(...p.px.map(q=>q[1]))+1:0;};
+ for(const cp of [69,72,0x415,0x41D,48])if(top(cp)>0)return top(cp);return Math.max(1,bdf.asc);}
+/* Zeichenumfang nach Vorauswahl neu bestimmen; Bearbeitetes und Hinzugefügtes bleibt */
+function feApplyPreset(fresh){
+ const want=new Set(RBF_PRESETS[FE.preset][1]);
+ for(const cp of [...FE.glyphs.keys()])if(!want.has(cp)&&!FE.touched.has(cp))FE.glyphs.delete(cp);
+ const add=cp=>{if(FE.glyphs.has(cp))return;const p=rbfBdfPixels(FE.bdf,cp);if(!p)return;const g=feFromPixels(p);FE.glyphs.set(cp,g);FE.orig.set(cp,feClone(g));};
+ for(const cp of want)add(cp);
+ const rest=[...FE.bdf.raw.keys()].filter(cp=>rbfAllowed(cp)&&!want.has(cp));FE.rest=rest.length;FE.restFits=rest.length+want.size<=255;
+ // neue Vorauswahl: den Rest nur dann gleich mitnehmen, wenn kein anderes Alphabet dabei ist
+ if(fresh)FE.more=FE.restFits&&!rest.some(cp=>FE.preset===3?(cp>=65&&cp<=90)||(cp>=97&&cp<=122):cp>=0x400&&cp<=0x52F);
+ if(FE.more&&FE.restFits)rest.forEach(add);
+ feService();}
+function feMissing(){return FE.mode==='extra'?[]:RBF_PRESETS[FE.preset][1].filter(cp=>!FE.glyphs.has(cp));}
+function feOpen(o){Object.assign(FE,{open:true,view:'one',glyphs:new Map(),orig:new Map(),touched:new Set(),cp:0,g:null,undo:[],tool:'pen',only:false,more:false,dirty:false,bdf:null,saving:false,rest:0,restFits:false,preset:0},o);
+ $('fontDlg').classList.remove('hidden');document.documentElement.classList.add('ad-lock');feShowGlyph(false);fePaint();$('feBody').scrollTop=0;}
+function feClose(){FE.open=false;RBF.data.delete(0);$('fontDlg').classList.add('hidden');document.documentElement.classList.remove('ad-lock');}
+async function feImport(file){
+ if(RBF.items.length>=RBF.max){notify('Es sind schon '+RBF.max+' Schriften gespeichert. Bitte erst eine löschen.');return;}
+ if(file.size>16e6){notify('Die Datei ist größer als 16 MB.');return;}
+ let bdf;try{bdf=rbfReadBdf(await file.text());}catch(e){notify('Import: '+e.message);return;}
+ const cap=feCapHeight(bdf),upper=[...bdf.raw.keys()].some(cp=>(cp>=65&&cp<=90)||(cp>=0x410&&cp<=0x42F));
+ feOpen({mode:'import',id:0,bdf,asc:bdf.asc,desc:bdf.desc,cap,two:cap<=7&&upper,shift:Math.min(8,cap+2),name:v42BoundName(file.name.replace(/\.bdf$/i,'')||bdf.name||'Schrift',40)});
+ feApplyPreset(true);fePaint();
+ if(bdf.ascii)notify('Die Datei nutzt einen anderen Zeichensatz. Übernommen werden nur die Zeichen ohne Akzente und Umlaute.');}
+function feEdit(id){const f=RBF.data.get(id);if(!f){notify('Die Schrift ist noch nicht geladen.');return;}
+ feOpen({mode:'edit',id,name:f.name,asc:f.asc,desc:f.desc,cap:f.cap,two:f.two,shift:f.shift,preset:f.preset<RBF_PRESETS.length?f.preset:0});
+ for(const [cp,g] of f.glyphs){const e=feFromFile(g,f.two);FE.glyphs.set(cp,e);FE.orig.set(cp,feClone(e));}fePaint();}
+const RBF_EXTRA=[[101,'Original Normal'],[102,'Original Fett'],[103,'Engschrift und Mini']];
+function feExtra(id){const f=RBF.data.get(id);
+ feOpen({mode:'extra',id,name:RBF_EXTRA.find(x=>x[0]===id)[1],asc:14,desc:2,cap:id===103?7:12,two:false,shift:0});
+ if(f)for(const [cp,g] of f.glyphs){const e=feFromFile(g,false);FE.glyphs.set(cp,e);FE.orig.set(cp,feClone(e));}fePaint();}
+
+/* ---- Übersicht ---- */
+function feThumb(g,cp){const rows=feRows(),c=document.createElement('canvas'),set=g?(FE.view==='two'?g.two:g.one):null,w=Math.max(4,Math.min(16,g.adv||1));
+ // nur die Zeilenhöhe der Schrift zeigen, damit kleine Zeichen groß genug bleiben
+ const top=FE.id===103||FE.view==='two'?0:Math.floor((16-FE.asc-FE.desc)/2);let y0=top,y1=FE.id===103||FE.view==='two'?rows-1:top+FE.asc+FE.desc-1,x0=0,x1=w-1;for(const k of set){const [x,y]=feXY(k);y0=Math.min(y0,y);y1=Math.max(y1,y);x0=Math.min(x0,x);x1=Math.max(x1,x);}
+ const W=x1-x0+1,H=y1-y0+1,s=Math.max(2,Math.min(9,Math.floor(Math.min(88/W,88/H))));c.width=W*s;c.height=H*s;c.style.width=W*s/2+'px';const x=c.getContext('2d');
+ for(let j=0;j<H;j++)for(let i=0;i<W;i++){const on=set.has(feKey(x0+i,y0+j)),out=y0+j<0||y0+j>=rows;x.beginPath();x.arc((i+.5)*s,(j+.5)*s,s*.4,0,7);x.fillStyle=on?(out?'#ff575f':'#ffd45c'):'#28303a';x.fill();}
+ return c;}
+function fePaint(){
+ if(!FE.open)return;const extra=FE.mode==='extra',view=FE.view;
+ $('feTitle').textContent=FE.mode==='import'?'Schrift importieren':extra?FE.name+' erweitern':'Schrift bearbeiten';
+ $('feSub').textContent=extra?'Eigene Zeichen ergänzen. Die eingebauten Zeichen bleiben unverändert.':(FE.asc+FE.desc)+' Pixel hoch, '+(FE.two?'ein- und zweizeilig nutzbar':'nur einzeilig (Großbuchstaben höher als 7 Pixel)')+'.';
+ $('feNameField').classList.toggle('hidden',extra);if(document.activeElement!==$('feName'))$('feName').value=FE.name;
+ $('fePresetField').classList.toggle('hidden',extra);$('fePreset').value=String(FE.preset);
+ $('feMoreRow').classList.toggle('hidden',!(FE.mode==='import'&&FE.rest&&FE.restFits));$('feMore').checked=FE.more;$('feMoreText').textContent='Weitere '+FE.rest+' Zeichen der Datei übernehmen';
+ $('feView').classList.toggle('hidden',!FE.two);document.querySelectorAll('#feView button,#feView2 button').forEach(b=>{const on=b.dataset.view===view;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));});
+ const grid=$('feGrid');grid.replaceChildren();let cut=0;const miss=feMissing(),have=feVisible();
+ // zweizeilig zählen nur Zeichen, die dort auch vorkommen (Kleinbuchstaben werden zu Großbuchstaben)
+ const shown=view==='two'?have.filter(cp=>rbfUpper(cp)===cp||!FE.glyphs.has(rbfUpper(cp))&&!miss.includes(rbfUpper(cp))):have;
+ const list=[...shown.map(cp=>[cp,FE.glyphs.get(cp)]),...miss.filter(cp=>view!=='two'||rbfUpper(cp)===cp).map(cp=>[cp,null])].sort((a,b)=>a[0]-b[0]);
+ for(const [cp,g] of list){const bad=feCut(g,view);if(bad)cut++;if(FE.only&&g&&!bad)continue;
+  const b=document.createElement('button');b.type='button';b.className='fe-cell'+(g?bad?' cut':'':' miss');b.dataset.cp=String(cp);const ch=String.fromCodePoint(cp);
+  b.setAttribute('aria-label','Zeichen '+ch+(g?bad?', abgeschnitten':'':', fehlt'));if(g)b.append(feThumb(g,cp));else b.textContent=ch;grid.append(b);}
+ if(!grid.children.length){const p=document.createElement('p');p.className='empty-state';p.textContent=extra?'Noch keine eigenen Zeichen. Trage unten eins ein, zum Beispiel ¥.':'Alles in Ordnung: Kein Zeichen fehlt oder wird abgeschnitten.';grid.append(p);}
+ const missShown=list.filter(x=>!x[1]).length;
+ $('feInfo').textContent=have.length+' von 255 Zeichen'+(cut?' · '+cut+' abgeschnitten':'')+(missShown?' · '+missShown+' fehlen':'');
+ $('feLegend').classList.toggle('hidden',extra||!(cut||missShown));
+ $('feOnly').classList.toggle('hidden',extra);$('feOnly').classList.toggle('on',FE.only);$('feOnly').setAttribute('aria-pressed',String(FE.only));$('feOnly').textContent=FE.only?'Alle zeigen':'Nur auffällige zeigen';
+ $('feSave').disabled=FE.saving||(!extra&&!FE.name.trim())||(!have.length&&!(extra&&FE.orig.size))||(FE.mode!=='import'&&!FE.dirty);
+ feSample($('feSample'),0);rb43PaintIcons();}
+/* Tafelvorschau mit dem Entwurf; bei Zusatzzeichen in der eingebauten Schrift */
+function feSample(cv,cp){const c=cv.getContext('2d');drawDots(c,8);if(!FE.open)return;
+ const draft=feDraft(),ch=cp?String.fromCodePoint(cp):'';
+ if(FE.mode==='extra'){const old=RBF.data.get(FE.id);RBF.data.set(FE.id,draft);rbfInject();
+  const own=feVisible().slice(0,8).map(x=>String.fromCodePoint(x)).join(''),t=ch?ch+'A'+ch+'5':own||'Abc';
+  if(FE.id===103){drawPage(c,{line1:t,line2:'',layout:0,align:0,color1:6,color2:3},8);const right=rbPageLineTokens(t,3,2);rbDrawTokens(c,right,2,4,Math.max(0,W-rbTokenX(right).width),8);}
+  else drawPage(c,{line1:t,line2:'',layout:FE.id===101?3:4,align:1,color1:6,color2:7},8);
+  if(old)RBF.data.set(FE.id,old);else RBF.data.delete(FE.id);rbfInject();return;}
+ RBF.data.set(0,draft);
+ const cyr=FE.preset===3,words=cyr?['ПРИВЕТ','МИР']:FE.preset===0?['ÄPFEL','ÜBUNG']:['HELLO','WORLD'],one=ch?ch+'A'+ch:cyr?'Привет':FE.preset===0?'Größe':'Hello';
+ drawPage(c,FE.view==='two'?{line1:ch?ch+'A'+ch+'B':words[0],line2:ch?'X'+ch+'X':words[1],layout:100,align:1,color1:6,color2:3}:{line1:one,line2:'',layout:20,align:1,color1:6,color2:7},8);}
+
+/* ---- Einzelnes Zeichen ---- */
+function feShowGlyph(on){$('feList').classList.toggle('hidden',on);$('feGlyph').classList.toggle('hidden',!on);$('feFootList').classList.toggle('hidden',on);$('feFootGlyph').classList.toggle('hidden',!on);}
+/* Vorlage für ein fehlendes Zeichen: Grundbuchstabe ohne Akzent, sonst leer */
+function feTemplate(cp){
+ const p=FE.bdf&&rbfBdfPixels(FE.bdf,cp);if(p)return feFromPixels(p);
+ const base=String.fromCodePoint(cp).normalize('NFD').codePointAt(0);
+ if(FE.mode==='extra'){const g={adv:FE.id===103?5:7,one:new Set(),two:new Set()};if(base!==cp){
+   if(FE.id===103&&font[base])font[base].forEach((v,y)=>{for(let x=0;x<5;x++)if(v&(16>>x))g.one.add(feKey(x,y));});
+   const o=FE.id!==103&&(FE.id===101?originalFonts.normal:originalFonts.bold)[base];if(o){g.adv=o.width;o.rows.forEach((v,y)=>{for(let x=0;x<o.width;x++)if(v&(1<<(o.width-1-x)))g.one.add(feKey(x,y));});}}
+  return g;}
+ const src=base!==cp?FE.glyphs.get(base):null,n=FE.glyphs.get(65)||FE.glyphs.get(48)||FE.glyphs.get(32);
+ return src?feClone(src):{adv:n?n.adv:6,one:new Set(),two:new Set()};}
+function feGlyphOpen(cp){FE.cp=cp;const have=FE.glyphs.get(cp);FE.isNew=!have;FE.g=have?feClone(have):feTemplate(cp);FE.start=feClone(FE.g);FE.undo=[];FE.tool='pen';feShowGlyph(true);$('feBody').scrollTop=0;feGlyphPaint();}
+function feBounds(){const set=FE.view==='two'?FE.g.two:FE.g.one,rows=feRows();let x0=0,y0=0,x1=Math.max(FE.id===103?4:7,Math.min(15,FE.g.adv-1)),y1=rows-1;
+ if(FE.id===103)x1=4;for(const k of set){const [x,y]=feXY(k);x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);}return {x0,y0,x1,y1,rows,set};}
+function feGlyphPaint(){
+ const b=feBounds(),cv=$('feCanvas'),cols=b.x1-b.x0+1,rows=b.y1-b.y0+1,avail=Math.min(420,$('feBody').clientWidth-30),room=Math.max(230,window.innerHeight*.44),s=Math.max(12,Math.floor(Math.min(avail/cols,room/rows,40)));
+ FE.cell=s;FE.b=b;const dpr=Math.min(3,window.devicePixelRatio||1);cv.width=cols*s*dpr;cv.height=rows*s*dpr;cv.style.width=cols*s+'px';cv.style.height=rows*s+'px';
+ const c=cv.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);
+ for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){const x=b.x0+i,y=b.y0+j,out=y<0||y>=b.rows,on=b.set.has(feKey(x,y)),beyond=x<0||x>=FE.g.adv;
+  c.fillStyle=out?'#3a2029':beyond?'#1a212d':'#111823';c.fillRect(i*s+.5,j*s+.5,s-1,s-1);
+  if(out){c.strokeStyle='#7a3440';c.lineWidth=1;c.beginPath();c.moveTo(i*s+2,(j+1)*s-2);c.lineTo((i+1)*s-2,j*s+2);c.stroke();}
+  if(on){c.beginPath();c.arc((i+.5)*s,(j+.5)*s,s*.38,0,7);c.fillStyle=out?'#ff575f':'#ffd45c';c.fill();}}
+ c.fillStyle='#ff575f';if(b.y0<0)c.fillRect(0,-b.y0*s-1,cols*s,2);if(b.y1>=b.rows)c.fillRect(0,(b.rows-b.y0)*s-1,cols*s,2);
+ c.fillStyle='#ffd45c';c.fillRect((Math.min(FE.g.adv,b.x1+1)-b.x0)*s-1,0,2,rows*s);
+ const ch=String.fromCodePoint(FE.cp),cut=feOut(b.set,b.rows);
+ $('feTitle').textContent='Zeichen „'+ch+'“';$('feSub').textContent=cut?'Rot schraffiert liegt außerhalb der Tafel und wird abgeschnitten.':FE.isNew?'Fehlt in der Schrift. Zeichne es und tippe auf „Übernehmen“.':'Gelbe Linie: Hier beginnt das nächste Zeichen.';
+ $('feView2').classList.toggle('hidden',!FE.two);document.querySelectorAll('#feView2 button').forEach(x=>{const on=x.dataset.view===FE.view;x.classList.toggle('on',on);x.setAttribute('aria-pressed',String(on));});
+ document.querySelectorAll('#feTools [data-fe-tool]').forEach(x=>{const on=x.dataset.feTool===FE.tool;x.classList.toggle('on',on);x.setAttribute('aria-pressed',String(on));});
+ $('feWidth').textContent='Breite '+FE.g.adv;$('feWidthRow').classList.toggle('hidden',FE.id===103);
+ $('feUndo').disabled=!FE.undo.length;$('feReset').disabled=feSame(FE.g,FE.orig.get(FE.cp)||FE.start);$('feRemove').classList.toggle('hidden',FE.isNew);
+ const keep=FE.glyphs.get(FE.cp);FE.glyphs.set(FE.cp,FE.g);feSample($('feSample2'),FE.cp);if(keep)FE.glyphs.set(FE.cp,keep);else FE.glyphs.delete(FE.cp);rb43PaintIcons();}
+function fePush(){FE.undo.push(feClone(FE.g));if(FE.undo.length>60)FE.undo.shift();}
+function feShift(dx,dy){const set=FE.view==='two'?'two':'one',lim=FE.id===103;const next=[...FE.g[set]].map(k=>{const [x,y]=feXY(k);return [x+dx,y+dy];});
+ if(next.some(([x,y])=>x<(lim?0:-8)||x>(lim?4:23)||y<(lim?0:-8)||y>=feRows()+(lim?0:8)))return;fePush();FE.g[set]=new Set(next.map(([x,y])=>feKey(x,y)));feGlyphPaint();}
+function feAddChars(){const inp=$('feAdd'),cps=[...new Set(rbfChars(inp.value.replace(/\s/g,'')))];if(!cps.length){inp.focus();return;}
+ let first=0,added=0;const no=[];
+ for(const cp of cps){const ch=String.fromCodePoint(cp);
+  if(!rbfAllowed(cp)||iconFor(ch)){no.push('„'+ch+'“ '+(iconFor(ch)?'ist schon ein Symbol':'geht nicht'));continue;}
+  if(FE.mode==='extra'){const t=FE.id===101?originalFonts.normal:FE.id===102?originalFonts.bold:font,d=displayCode(ch,3).codePointAt(0);if(!FE.glyphs.has(cp)&&(d!==cp||t[cp])&&!rbfInjected.some(x=>x[0]===t&&x[1]===cp)){no.push('„'+ch+'“ gibt es schon');continue;}}
+  if(FE.glyphs.has(cp)){first=first||cp;continue;}
+  if(feVisible().length>=255){no.push('Mehr als 255 Zeichen gehen nicht');break;}
+  const p=FE.bdf&&rbfBdfPixels(FE.bdf,cp);
+  if(p){const g=feFromPixels(p);FE.glyphs.set(cp,g);FE.orig.set(cp,feClone(g));FE.touched.add(cp);FE.dirty=true;added++;}else first=first||cp;}
+ inp.value='';if(no.length)notify(no.slice(0,3).join(', ')+'.');else if(added)notify(added===1?'Zeichen aus der Datei übernommen.':added+' Zeichen aus der Datei übernommen.');
+ fePaint();if(first)feGlyphOpen(first);}
+async function rbfUpload(bytes,id,progress){let last=null;const up=animUpToken();
+ try{for(let off=0;off<bytes.length;off+=1200){const d={off:String(off),up,data:RbAnim.b64uEnc(bytes.subarray(off,off+1200))};
+   if(!off)Object.assign(d,{total:String(bytes.length),crc:String(RbAnim.crc32(bytes)>>>0),id:String(id||0)});
+   last=await api('/api/font/put',d);if(progress)progress(Math.min(1,(off+1200)/bytes.length));}}
+ catch(e){try{await api('/api/font/put',{abort:'1',up});}catch(x){}throw e;}
+ if(!last||!last.id)throw Error('Keine Antwort mit Schriftnummer.');return last.id;}
+async function feSave(){if(FE.saving)return;FE.saving=true;const b=$('feSave');b.disabled=true;
+ try{
+  if(FE.mode==='extra'&&!feVisible().length){await api('/api/font/delete',{id:FE.id});}
+  else{if(FE.mode!=='extra')feService();const f=feDraft();f.name=v42BoundName(FE.name.trim(),40);
+   await rbfUpload(rbfBuild(f),FE.id,p=>{$('feInfo').textContent='Wird gespeichert: '+Math.round(p*100)+' %';});}
+  const msg=FE.mode==='import'?'Schrift „'+FE.name.trim()+'“ importiert. Du findest sie unten in jeder Schriftauswahl.':FE.mode==='extra'?'Zusatzzeichen gespeichert.':'Schrift gespeichert.';
+  FE.saving=false;feClose();await rbFontsLoad();notify(msg);
+ }catch(e){FE.saving=false;fePaint();notify('Speichern: '+e.message);}}
+function feLeave(){   // Zurück: aus dem Zeichen in die Übersicht, aus der Übersicht heraus
+ if(!$('feGlyph').classList.contains('hidden')){if(!feSame(FE.g,FE.start)&&!confirm('Änderung an diesem Zeichen verwerfen?'))return;feShowGlyph(false);fePaint();return;}
+ if((FE.dirty||FE.mode==='import')&&!confirm(FE.mode==='import'?'Import abbrechen? Die Schrift wird nicht gespeichert.':'Änderungen an der Schrift verwerfen?'))return;feClose();}
+
+/* ---- Schriftenliste in den Einstellungen ---- */
+function rbFontListPaint(){
+ const root=$('rbFontList');if(!root)return;root.replaceChildren();
+ const row=(name,info,buttons)=>{const r=document.createElement('div');r.className='library-row';r.setAttribute('role','listitem');const p=document.createElement('div');p.className='lib-pick';
+  const t=document.createElement('strong');t.className='lib-name';t.textContent=name;const s=document.createElement('small');s.textContent=info;p.append(t,s);r.append(p,...buttons);return r;};
+ if(!RBF.items.length){const p=document.createElement('p');p.className='empty-state';p.textContent='Noch keine eigenen Schriften.';root.append(p);}
+ for(const f of RBF.items)root.append(row(f.name,(f.count-2)+' Zeichen · '+(f.two?'ein- und zweizeilig':'einzeilig'),
+  [v43IconBtn('pencil','Schrift bearbeiten',false,()=>feEdit(f.id)),v43IconBtn('trash','Schrift löschen',false,()=>rbFontDelete(f))]));
+ const ex=$('rbFontExtra');ex.replaceChildren();
+ for(const [id,name] of RBF_EXTRA){const f=RBF.data.get(id),n=f?[...f.glyphs.keys()].filter(c=>c!==32&&c!==RBF_MISSING).length:0;ex.append(row(name,n?n+(n===1?' eigenes Zeichen':' eigene Zeichen'):'keine eigenen Zeichen',[v43IconBtn('pencil','Zeichen ergänzen',false,()=>feExtra(id))]));}
+ $('rbFontState').textContent=RBF.items.length+' von '+RBF.max+' Schriften'+(RBF.free?' · '+Math.floor(RBF.free/1024).toLocaleString('de-DE')+' KB frei':'');
+ const full=RBF.items.length>=RBF.max;$('rbFontFile').disabled=full;$('rbFontImport').classList.toggle('is-disabled',full);rb43PaintIcons();}
+async function rbFontDelete(f){
+ const uses=libraryItems.filter(r=>(r.fonts||[]).includes(f.id)).map(r=>r.name),clocks=(RB_CLK.designs||[]).filter(d=>rbTextFonts(d.a,d.l).has(f.id)||rbTextFonts(d.b,d.l).has(f.id)).map(d=>'Uhr „'+d.n+'“'),all=[...uses,...clocks];
+ if(!confirm('Schrift „'+f.name+'“ löschen?'+(all.length?'\n\nBenutzt von '+all.length+(all.length===1?' Eintrag':' Einträgen')+':\n'+all.slice(0,8).join('\n')+(all.length>8?'\n…':'')+'\n\nDiese Einträge gelten danach als defekt, bis du dort eine andere Schrift wählst.':'')))return;
+ try{await api('/api/font/delete',{id:f.id});await rbFontsLoad();notify('Schrift gelöscht.');}catch(e){notify('Löschen: '+e.message);}}
+
+/* ---- Backup: Schriften sichern, beim Import Nummern umsetzen ---- */
+const rbFontRemapText=(t,map)=>String(t||'').replace(/[\ue401-\ue44f]/g,c=>{const n=map.get(c.charCodeAt(0)-0xE400);return n?String.fromCharCode(0xE400+n):c;});
+const rbFontRemapLayout=(l,map)=>{l=Number(l||0);if(!rbOwn(l))return l;const n=map.get(rbOwnId(l));return n?(rbOwnTwo(l)?100:20)+n:l;};
+function rbFontRemapItem(r,map){const o={...r};if(r.kind==='block'){o.pages=(r.pages||[]).map(p=>({...p,layout:rbFontRemapLayout(p.layout,map),line1:rbFontRemapText(p.line1,map),line2:rbFontRemapText(p.line2,map)}));return o;}
+ o.layout=rbFontRemapLayout(r.layout,map);o.text=rbFontRemapText(r.text,map);o.line2=rbFontRemapText(r.line2,map);return o;}
+function rbFontItemIds(r){const s=new Set(),add=(t,l)=>rbTextFonts(t,Number(l||0)).forEach(x=>s.add(x));if(r.kind==='block')for(const p of r.pages||[]){add(p.line1,p.layout);add(p.line2,p.layout);}else{add(r.text,r.layout);add(r.line2,r.layout);}return s;}
+async function rbFontBackup(all,items){const need=new Set();for(const r of items)rbFontItemIds(r).forEach(x=>need.add(x));const out=[];
+ for(const f of [...RBF.items,...RBF.extra]){if(!all&&!need.has(f.id))continue;const d=RBF.data.get(f.id);if(!d)throw Error('Schrift „'+f.name+'“ ist noch nicht geladen.');out.push({id:f.id,name:f.name,rev:f.rev,data:RbAnim.b64uEnc(rbfBuild(d))});}
+ return out;}
+async function rbFontRestore(list,progress){const map=new Map();let added=0,reused=0,fail='';await rbFontsLoad();
+ for(let i=0;i<(list||[]).length;i++){const e=list[i],id=Number(e.id);if(progress)progress('Schrift '+(i+1)+' von '+list.length);
+  let f;try{f=rbfParse(RbAnim.b64uDec(String(e.data||'')),id);}catch(x){fail='Schrift „'+(e.name||id)+'“ im Backup ist beschädigt.';continue;}
+  try{
+   if(id>RBF_ID_MAX){if(id>103)continue;const old=RBF.data.get(id);if(old){let n=0;for(const [cp,g] of f.glyphs)if(!old.glyphs.has(cp)&&old.glyphs.size+n<257)n++;if(!n)continue;for(const [cp,g] of old.glyphs)f.glyphs.set(cp,g);}
+    await rbfUpload(rbfBuild(f),id);continue;}
+   const same=RBF.items.find(x=>x.name===f.name&&x.rev===f.rev);if(same){map.set(id,same.id);reused++;continue;}
+   if(RBF.items.length+added>=RBF.max){fail='Es sind höchstens '+RBF.max+' Schriften möglich.';continue;}
+   map.set(id,await rbfUpload(rbfBuild(f),0));added++;
+  }catch(x){fail='Schrift „'+f.name+'“: '+x.message;}}
+ await rbFontsLoad();return {map,added,reused,fail};}
+
+(function(){
+ const dlg=$('fontDlg');
+ $('rbFontFile').addEventListener('change',e=>{const f=e.target.files?.[0];e.target.value='';if(f)feImport(f);});
+ RBF_PRESETS.forEach(([n],i)=>$('fePreset').add(new Option(n,String(i))));
+ $('fePreset').addEventListener('change',()=>{FE.preset=Number($('fePreset').value);if(FE.bdf)feApplyPreset(true);else FE.dirty=true;fePaint();});
+ $('feMore').addEventListener('change',()=>{FE.more=$('feMore').checked;feApplyPreset();fePaint();});
+ $('feName').addEventListener('input',()=>{FE.name=v42BoundName($('feName').value,40);if(FE.name!==$('feName').value)$('feName').value=FE.name;FE.dirty=true;$('feSave').disabled=!FE.name.trim();});
+ for(const id of ['feView','feView2'])$(id).addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(!b)return;FE.view=b.dataset.view;if(id==='feView')fePaint();else feGlyphPaint();});
+ $('feOnly').onclick=()=>{FE.only=!FE.only;fePaint();};
+ $('feGrid').addEventListener('click',e=>{const b=e.target.closest('.fe-cell');if(b)feGlyphOpen(Number(b.dataset.cp));});
+ $('feAddBtn').onclick=feAddChars;$('feAdd').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();feAddChars();}});
+ $('feSave').onclick=feSave;$('feCancel').onclick=$('feBack').onclick=$('feDrop').onclick=feLeave;
+ $('feTools').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.feTool){FE.tool=b.dataset.feTool;feGlyphPaint();}else if(b.dataset.feMove){const [x,y]=b.dataset.feMove.split(',').map(Number);feShift(x,y);}});
+ for(const [id,d] of [['feNarrow',-1],['feWide',1]])$(id).onclick=()=>{const n=FE.g.adv+d;if(n<1||n>(FE.mode==='extra'?16:32))return;fePush();FE.g.adv=n;feGlyphPaint();};
+ $('feUndo').onclick=()=>{if(FE.undo.length){FE.g=FE.undo.pop();feGlyphPaint();}};
+ $('feReset').onclick=()=>{fePush();FE.g=feClone(FE.orig.get(FE.cp)||FE.start);feGlyphPaint();};
+ $('feRemove').onclick=()=>{if(!confirm('Zeichen „'+String.fromCodePoint(FE.cp)+'“ aus der Schrift entfernen?'))return;FE.glyphs.delete(FE.cp);FE.touched.delete(FE.cp);FE.dirty=true;feShowGlyph(false);fePaint();};
+ $('feTake').onclick=()=>{
+  if(FE.isNew&&!FE.g.one.size&&!FE.g.two.size){notify('Das Zeichen ist noch leer.');return;}
+  if(FE.isNew&&feVisible().length>=255){notify('Mehr als 255 Zeichen gehen nicht.');return;}
+  // Neues Zeichen nur in einer Darstellung gezeichnet: die andere daraus ableiten
+  if(FE.isNew&&FE.two){const eq=(a,b)=>a.size===b.size&&[...a].every(k=>b.has(k)),one=!eq(FE.g.one,FE.start.one),two=!eq(FE.g.two,FE.start.two);
+   if(one!==two){const d=Math.floor((16-FE.asc-FE.desc)/2)+FE.asc-1-6;FE.g[one?'two':'one']=new Set([...FE.g[one?'one':'two']].map(k=>{const [x,y]=feXY(k);return feKey(x,y+(one?-d:d));}));}}
+  if(FE.mode==='extra'&&FE.id!==103){let w=0;for(const k of FE.g.one)w=Math.max(w,feXY(k)[0]+1);FE.g.adv=Math.max(FE.g.adv,Math.min(16,w));}
+  if(FE.isNew||!feSame(FE.g,FE.start)){FE.glyphs.set(FE.cp,FE.g);FE.touched.add(FE.cp);FE.dirty=true;}
+  const at=FE.cp;feShowGlyph(false);fePaint();$('feGrid').querySelector('[data-cp="'+at+'"]')?.scrollIntoView({block:'center'});};
+ const cv=$('feCanvas');let stroke=null;
+ const hit=e=>{const r=cv.getBoundingClientRect(),x=Math.floor((e.clientX-r.left)/FE.cell),y=Math.floor((e.clientY-r.top)/FE.cell),b=FE.b;return x<0||y<0||x>b.x1-b.x0||y>b.y1-b.y0?null:feKey(b.x0+x,b.y0+y);};
+ const put=k=>{if(!k||stroke.done.has(k))return;stroke.done.add(k);const y=feXY(k)[1],set=FE.view==='two'?FE.g.two:FE.g.one,off=FE.tool==='eraser';
+  if(!off&&(y<0||y>=feRows()))return;   // außerhalb der Tafel nur löschen
+  if(off?set.delete(k):!set.has(k)&&set.add(k))stroke.changed=true;feGlyphPaint();};
+ cv.addEventListener('pointerdown',e=>{if(stroke||!FE.b)return;e.preventDefault();cv.setPointerCapture(e.pointerId);fePush();stroke={id:e.pointerId,done:new Set(),changed:false};put(hit(e));});
+ cv.addEventListener('pointermove',e=>{if(stroke&&stroke.id===e.pointerId)put(hit(e));});
+ const end=e=>{if(!stroke||stroke.id!==e.pointerId)return;if(!stroke.changed)FE.undo.pop();stroke=null;feGlyphPaint();};cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+ dlg.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();feLeave();}});
+ window.addEventListener('resize',()=>{if(FE.open&&!$('feGlyph').classList.contains('hidden'))feGlyphPaint();});
+})();
+
+/* ---- Weiche Scrollkante: Verlauf unter Kopfzeile/Vorschau, Ausblenden in scrollenden Listen ---- */
+(function(){
+ const lists=['libList','animList','animGrid','v42Programs','feBody'].map($).concat([...document.querySelectorAll('.home-controls,.ambience-colors')]).filter(Boolean);
+ const paint=el=>{const over=el.scrollHeight-el.clientHeight;el.classList.toggle('rb-fade-t',over>4&&el.scrollTop>3);el.classList.toggle('rb-fade-b',over>4&&el.scrollTop<over-3);};
+ for(const el of lists){el.classList.add('rb-fade');el.addEventListener('scroll',()=>paint(el),{passive:true});new MutationObserver(()=>requestAnimationFrame(()=>paint(el))).observe(el,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});if(window.ResizeObserver)new ResizeObserver(()=>paint(el)).observe(el);}
+ const page=()=>document.body.classList.toggle('rb-scrolled',(window.scrollY||document.documentElement.scrollTop||0)>4);
+ window.addEventListener('scroll',page,{passive:true});page();
+})();
 
 init();
 

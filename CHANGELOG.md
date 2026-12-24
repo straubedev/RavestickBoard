@@ -2,6 +2,20 @@
 
 # RavestickBoard · Versionsgeschichte / Changelog
 
+## v0.9.0-dev – Eigene Schriften (BDF), Zeichen-Editor, weiche Scrollkante (24.12.2026)
+
+- **Anlass:** Schriftimport aus der Roadmap, besprochen am 23.12.2026. 0.8.5.3 ist getestet und Rückfallversion.
+- **Schriftimport:** BDF bis 16 Pixel Höhe (`FONT_ASCENT` + `FONT_DESCENT`), höchstens zehn Schriften mit je 255 Zeichen. Der Browser wandelt um, der ESP32 speichert das fertige Format im Dateisystem (`/rb-font`, etwa 5 bis 14 KB je Schrift). Zeichen und Laufweiten werden übernommen, wie sie in der Datei stehen; nichts wird gestaucht.
+- **Vorauswahl** Deutsch, Englisch, Europäisch oder Kyrillisch: welche Zeichen übernommen und welche als fehlend markiert werden. Kleine Dateien nehmen weitere Zeichen auf Wunsch gleich mit.
+- **Zweizeilig**, wenn die Großbuchstaben höchstens 7 Pixel hoch sind; zweizeilig nur Großbuchstaben, auch kyrillisch.
+- **Zeichen-Editor** (Hochformat): Übersicht mit Markierung für fehlend und abgeschnitten; Stift, Radierer, Verschieben, Breite, Rückgängig, Zurück zum Original; eigene Fassung für zweizeilig. Auch nach dem Import über die Schriftenliste.
+- **Zusatzzeichen** für Original Normal, Original Fett sowie Engschrift und Mini. Vorhandene Zeichen lassen sich nicht überschreiben.
+- **Fehlende Schrift:** Bibliothek und Programme markieren betroffene Einträge; der ESP32 lehnt das Senden mit 409 ab. Schriftnummern werden nicht sofort neu vergeben, damit kein Text unbemerkt eine andere Schrift bekommt.
+- **Backup Format 4** mit Schriften; Nummern werden beim Zusammenführen umgesetzt. Ältere Firmware kann Format 4 nicht einlesen, 0.9.0 liest weiter Format 1 bis 3.
+- **Oberfläche:** weiche Scrollkante unter Kopfzeile, Vorschau und in Listen; kein Spalt mehr über der Vorschau im Texteditor; Hinweis „Bitte ins Hochformat drehen“ bei quer gehaltenen Handys, außer im Frame-Editor.
+- **Firmware:** neu `RavestickBoard_Font.h`, `RavestickBoard_FontApi.h`; Routen `/api/fonts`, `/api/font/get`, `/api/font/put`, `/api/font/delete`; `/api/text` nimmt auch eigene Schriften an.
+- **Geprüft (am Rechner):** Compile mit Arduino-ESP32 3.3.12 und NimBLE-Arduino 2.5.2 (1.672.779 Byte, 79 %; globale Variablen 79.768 Byte); alle Tests; neu `tests/test_browser_fonts_0900.py` (Import bis Backup, Vorschau pixelgleich mit dem Firmware-Code). Nicht geprüft: Tafel, iPhone/Safari.
+
 ## v0.8.5.3-dev – Uhr geht am Ende aus, Uhr-Seite aufgeräumt, Diagnose im Rahmen (23.12.2026)
 
 - **Anlass:** Hardwaretest 0.8.5.2 (Excel und acht Screenshots vom 23.12.2026) und Entscheidungen vom selben Abend.

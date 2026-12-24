@@ -21,6 +21,8 @@ from playwright.sync_api import sync_playwright
 
 def page_with(browser, w, h, touch=True, classic_scroll=False):
     ctx = browser.new_context(viewport={'width': w, 'height': h}, is_mobile=touch, has_touch=touch, accept_downloads=True)
+    # Der Hochformat-Hinweis liegt quer über der Import-Maske; er wird in test_browser_fonts_0900.py geprüft.
+    ctx.add_init_script("document.addEventListener('DOMContentLoaded',()=>{const s=document.createElement('style');s.textContent='#rbTurn{display:none!important}';document.head.append(s);});")
     page = ctx.new_page(); page.on('pageerror', lambda e: errors.append(str(e)))
     page.on('console', lambda m: errors.append('console:' + m.text) if m.type == 'error' else None)
     page._dlg = lambda d: d.accept(); page.on('dialog', page._dlg)

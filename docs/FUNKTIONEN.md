@@ -126,3 +126,12 @@ Menü → Diagnose, Export als Textdatei: Ereignisprotokoll (Aufträge, Bluetoot
 - Höchstens 79 Bilder je Animation, 40 Animationen, 40 Blocktext-Seiten, 30 KiB je Übertragung, zwei WLAN-Geräte.
 - Ein Bluetooth-Hänger (SYS-15) ist bekannt, selten und wird vom Wächter abgefangen; die Ursache ist offen.
 - Der Frame-Editor funktioniert auf dem Handy nur im Querformat und überall nur auf ausreichend großem Bildschirm (Abschnitt 7); auf Laptop und iPad (ab 820 × 560 Pixeln) mit großen, beschrifteten Flächen, auf schmalem Handy im Querformat (unter 760 Pixeln Breite) als Kompaktleiste mit Ansicht verschieben und Zoom unter „Mehr“. Offene Ideen (Textwerkzeug und Formen im Editor, Uhr- und Zähleranzeigen) stehen in der [Roadmap](ROADMAP.md) und im [Themenspeicher](THEMENSPEICHER.md).
+
+## Eigene Schriften
+
+- **Importieren:** Einstellungen → Eigene Schriften → „Schrift importieren“, BDF-Datei wählen, Namen und Vorauswahl festlegen, speichern. Höchstens 16 Pixel hoch, zehn Schriften, je 255 Zeichen.
+- **Übersicht:** Rot umrandet wird auf der Tafel abgeschnitten, gelb gestrichelt fehlt. „Nur auffällige zeigen“ blendet den Rest aus.
+- **Bearbeiten:** Zeichen antippen, mit Stift und Radierer ändern, verschieben, Breite anpassen. Die BDF-Datei bleibt unverändert.
+- **Zeichen hinzufügen:** Eintippen oder einfügen; steht es in der Datei, wird es übernommen, sonst zeichnest du es selbst.
+- **Eingebaute Schriften erweitern:** fehlende Zeichen für Original Normal, Original Fett sowie Engschrift und Mini zeichnen.
+- **Benutzen:** in Lauftext, Blocktext, Uhr, „Zeichen gestalten“ (Taste „Eigene“) und im Textwerkzeug des Frame-Editors.

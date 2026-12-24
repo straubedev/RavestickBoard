@@ -11,7 +11,7 @@ ROOT=Path(__file__).resolve().parents[1]
 SHOTS=Path(sys.argv[1]) if len(sys.argv)>1 else None
 html=(ROOT/'web/index.html').read_text(encoding='utf8')
 open_html=html
-ino=next((ROOT/'firmware').glob('RavestickBoard_v0_8_5_3/*.ino')).read_text(encoding='utf8')
+ino=next((ROOT/'firmware').glob('RavestickBoard_v0_9_0/*.ino')).read_text(encoding='utf8')
 blk=ino[ino.index('static const Glyph FONT[] = {'):]; blk=blk[:blk.index('};')]
 font={}
 for m in re.finditer(r"\{\s*(?:'(\\?.)'|(0x[0-9A-Fa-f]+|\d+))\s*,\s*\{([^}]*)\}\s*\}",blk):
@@ -447,7 +447,7 @@ with sync_playwright() as pw:
     assert d1==d2 and d1[:3]==ref[:3] and d1[3],(d1,d2,ref)
     assert page.evaluate("document.querySelector('a[href=\"/api/ram.txt\"]').dataset.rbIcon")=='database-arrow-down'
     heads=page.evaluate("[...document.querySelectorAll('#view-settings .settings-section > .label')].map(x=>x.textContent.trim())")
-    assert heads==['Bibliothek & Datensicherung','LED-Tafel','WLAN-Passwort','WLAN-Puffer und Sicherheit','Animationstest'],heads
+    assert heads==['Bibliothek & Datensicherung','Eigene Schriften','Eingebaute Schriften erweitern','LED-Tafel','WLAN-Passwort','WLAN-Puffer und Sicherheit','Animationstest'],heads
 
     # 23) Erweiterter Editor: feste Kopfzone, waagerecht markiert / senkrecht scrollt (echte Touch-Ereignisse), Doppeltipp, Farbleiste
     long_text=('Hallo, Welt! Das ist ein langer Test mit vielen Wörtern. '*5).strip()

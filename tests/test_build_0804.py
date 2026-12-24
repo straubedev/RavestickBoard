@@ -4,9 +4,9 @@ import re,subprocess,gzip,hashlib,sys
 from playwright.sync_api import sync_playwright
 root=Path(__file__).resolve().parents[1]
 h=(root/'web/index.html').read_text()
-ino=(root/'firmware/RavestickBoard_v0_8_5_3/RavestickBoard_v0_8_5_3.ino').read_text()
-header=(root/'firmware/RavestickBoard_v0_8_5_3/RavestickBoard_WebUI.h').read_text()
-assert 'FW_VERSION[] = "0.8.5.3-dev"' in ino
+ino=(root/'firmware/RavestickBoard_v0_9_0/RavestickBoard_v0_9_0.ino').read_text()
+header=(root/'firmware/RavestickBoard_v0_9_0/RavestickBoard_WebUI.h').read_text()
+assert 'FW_VERSION[] = "0.9.0-dev"' in ino
 assert 'out.reserve(11000)' not in ino and 'json.reserve(5000)' not in ino
 # --- v0.4.3.3: RAM-Experiment (Messung + Versuchsschalter) ---
 assert ino.count('= ESP.getSketchSize();')==1 and ino.count('ESP.getSketchSize();')==1   # Aufruf nur einmal, in setup()
@@ -43,14 +43,14 @@ assert 'Abmelden vor Wächter-Neustart' in ino and '\\"hangDeauth\\"' in ino
 assert 'static char rbPrevText[200]' in ino
 assert '/api/test/hang' not in h                                      # kein Knopf in der Oberflaeche
 # --- v0.4.4.0: Farbe und Schrift pro Zeichen (Stilmarken U+0090..U+009C) ---
-v042=(root/'firmware/RavestickBoard_v0_8_5_3/RavestickBoard_v042.h').read_text()
+v042=(root/'firmware/RavestickBoard_v0_9_0/RavestickBoard_v042.h').read_text()
 assert ino.index('struct TextStyle {')<ino.index('bool runJob(Job job')          # Struktur vor dem ersten Funktionsprototyp (Arduino-sicher)
 assert 'static inline bool styleApply(TextStyle &st, uint32_t cp)' in ino and 'static const uint8_t RB_STYLE_FONT_LAYOUT[4] = {3, 4, 0, 2};' in ino
 assert ino.count('if (styleApply(st, raw)) continue;')==3                          # measureText, drawInlineUtf8, drawInlineUtf8Window
 assert ino.count('drawToken(cp, st.layout,')==2 and 'static void drawToken(' in ino # gemeinsamer Maler, keine drei Kopien mehr
-assert 'if (cp >= 0x90 && cp <= 0x9E) continue;' in ino                             # Blockseiten ignorieren Marken
+assert 'if ((cp >= 0x90 && cp <= 0x9E) || rbFontIsMark(cp)) continue;' in ino                             # Blockseiten ignorieren Marken
 assert 'st.layout == layout ? top : styleTop(st.layout)' in ino                     # ohne Schriftmarke bleibt die Oberkante des Aufrufers
-assert 'if (st.baseLayout != 1) st.layout = RB_STYLE_FONT_LAYOUT[cp - 0x98];' in ino   # Zweizeilig Mini: Schriftmarken ignoriert
+assert 'if (!rbTwoLine(st.baseLayout)) st.layout = RB_STYLE_FONT_LAYOUT[cp - 0x98];' in ino   # Zweizeilig Mini: Schriftmarken ignoriert
 assert 'xC2\\x90\\xC2\\x9C' in v042                                                    # Programmgruppen: Stil an der Nahtstelle zuruecksetzen
 for ident in ['rbz','rbzMatrix','rbzGrids','rbzCount','rbzChips','rbzFlowApply','rbzDone','rbzUndo','rbzRedo','rbUndo','rbRedo']:
     assert h.count('id="'+ident+'"')==1,ident
@@ -58,8 +58,8 @@ for gone in ['rbStyleUndo','rbzFont"','rbzCycleFont','rbUndoSnap']:
     assert gone not in h,gone
 for fn in ['function rbSync(','function rbEncode(','function rbDecode(','function rbDrawStyled(','function rbzOpen(','function rbGlobalColor(','function rbGlobalFontReset(']:
     assert h.count(fn)==1,fn
-assert "text:rbEncode('a'),line2:layout===1?rbEncode('b'):''" in h                    # Senden codiert
-assert "text:rbEncode('a'),line2:layout===1?rbEncode('b'):'',layout,color1:scrollColor" in h   # Bibliothek speichert codiert
+assert "text:rbEncode('a'),line2:rbTwo(layout)?rbEncode('b'):''" in h                    # Senden codiert
+assert "text:rbEncode('a'),line2:rbTwo(layout)?rbEncode('b'):'',layout,color1:scrollColor" in h   # Bibliothek speichert codiert
 assert 'rbDecode(data.text' in h and 'rbPlain(item.text)' in h
 assert h.count('#sendScroll,#libSend,#v42SendDraftBand,#v42RunProgram,#pageShow,#clkSend,#animSend,#animSaveSend,#animSendOnly,#rbAnimTestSection button[data-anim]{background:var(--rb-send)!important')==1
 assert '--rb-send:#3ddc97' in h
@@ -163,8 +163,8 @@ with sync_playwright() as pw:
  browser.close()
 
 # v0.4.6.0: Verträge für Blockseiten mit Zeichenstilen und Bluetooth-Übertragungszeichen
-_ino=next((root/'firmware').glob('RavestickBoard_v0_8_5_3/*.ino')).read_text(encoding='utf8')
-_h=next((root/'firmware').glob('RavestickBoard_v0_8_5_3/RavestickBoard_v042.h')).read_text(encoding='utf8')
+_ino=next((root/'firmware').glob('RavestickBoard_v0_9_0/*.ino')).read_text(encoding='utf8')
+_h=next((root/'firmware').glob('RavestickBoard_v0_9_0/RavestickBoard_v042.h')).read_text(encoding='utf8')
 _web=(root/'web/index.html').read_text(encoding='utf8')
 for need in ['rbLineHasMarks','rbPageLineWidth','rbPageLineChars','rbPageDrawLine']:
     assert need in _ino,need
@@ -177,7 +177,7 @@ assert "xfer:['bluetooth-connected'" in _web
 # v0.5.0.0: Tafelverwaltung – keine Adresse mehr im Code, Speicher im NVS, Routen, Status
 _addr='ff:00:'+'00:03'   # Adresse der Entwicklungstafel darf nirgends mehr im Code stehen
 assert 'SIGN_ADDRESS' not in _ino and _addr not in _ino and _addr not in _web and _addr not in _h, 'Tafeladresse steht noch im Code'
-assert 'FW_VERSION[] = "0.8.5.3-dev"' in _ino
+assert 'FW_VERSION[] = "0.9.0-dev"' in _ino
 for need in ['struct SignRef','signLoad();','p.begin("rbsign", false)','/api/sign/scan','/api/sign/save','/api/sign/use','/api/sign/back','\\"signKind\\":%u','Keine Tafel eingerichtet','RB_SIGN_SCAN_S']:
     assert need in _ino,need
 assert _ino.index('struct SignRef')<_ino.index('uint8_t pendingLayout'),'SignRef muss vor den automatischen Prototypen stehen'
@@ -212,7 +212,7 @@ for need in ['id="rbAnimTestSection"','data-anim="colors"','data-anim="bar" data
     assert need in h,need
 assert 'id="rbAnimMode"' not in h, 'Anzeigemodus-Auswahl ist ab 0.6.0.2/0.6.1.0 entfallen'
 # --- v0.6.1.0: Animationen als eigener Bereich (Dateien in LittleFS, Import im Browser) ---
-anim_h=(root/'firmware/RavestickBoard_v0_8_5_3/RavestickBoard_Anim.h').read_text(encoding='utf-8')
+anim_h=(root/'firmware/RavestickBoard_v0_9_0/RavestickBoard_Anim.h').read_text(encoding='utf-8')
 assert ino.index('#include "RavestickBoard_Library.h"')<ino.index('#include "RavestickBoard_v042.h"')<ino.index('#include "RavestickBoard_Anim.h"')   # Anim.h braucht rb42ProgramPlaying aus v042.h (Compile-Fehler 0.6.1.0)
 assert ino.index('rb61AnimBegin();')>ino.index('libraryBegin();')
 for rt in ['list','get','put','send','rename','delete','move']:
@@ -237,7 +237,7 @@ assert 'touch-action:none' in h and 'pointerdown' in h and 'setPointerCapture' i
 assert 'RB61_TEMP_ID = 60000' in anim_h and 'RB61_TEMP_PATH' in anim_h and 'void rb61DropTemp()' in anim_h
 assert 'bool rb61AnimExists(uint32_t id)' in anim_h and 'bool rb61QueueAnim(uint32_t id)' in anim_h
 assert ino.index('void rb61DropTemp();')<ino.index('rb61DropTemp();',ino.index('void rb61DropTemp();')+10)          # Vorwaertsdeklaration vor erster Verwendung
-v42_h=(root/'firmware/RavestickBoard_v0_8_5_3/RavestickBoard_v042.h').read_text(encoding='utf-8')
+v42_h=(root/'firmware/RavestickBoard_v0_9_0/RavestickBoard_v042.h').read_text(encoding='utf-8')
 assert 'rb61AnimExists' in v42_h and 'rb61QueueAnim' in v42_h and 'type>5' in v42_h.replace(' ','') or 'type > 4' in v42_h
 assert 'bool rb61AnimExists(uint32_t id);' in ino and 'bool rb61QueueAnim(uint32_t id);' in ino
 for need in ['id="animEdit"','id="animSaveCopy"','id="animSourcePick"','id="animPixelOpts"','animEditOpen','animImp.stored',"replace:String(replaceId)","animSaveImport('copy')"]:
@@ -271,7 +271,7 @@ assert _np.index('LittleFS.remove(RB61_TMP)')<_np.index('rb61FreeFor(')
 # N10 + M5
 assert '"Animation startet"' in ino
 assert 'uxTaskGetStackHighWaterMark(nullptr)' in ino and '\\"minStack\\"' in ino and 'Kleinster freier Stapel' in ino and 'Stapel min=' in ino
-assert 'v0.4.2.4.1' not in v42_h[:300] and 'v0.4.2.1-dev' not in (root/'firmware/RavestickBoard_v0_8_5_3/RavestickBoard_Library.h').read_text(encoding='utf-8')[:200]
+assert 'v0.4.2.4.1' not in v42_h[:300] and 'v0.4.2.1-dev' not in (root/'firmware/RavestickBoard_v0_9_0/RavestickBoard_Library.h').read_text(encoding='utf-8')[:200]
 print('PASS: 0.6.1.3 (CRC-32, Lesefehler-Abbruch, Ersetzen ueber .bak, Reste vor Platzpruefung, Stapelanzeige).')
 # --- v0.6.1.4: Abruf in Teilen mit Heap-Schutz, kleinste freie ID, Loeschen ohne Kurzwahl-Eingriff, gesperrte Anzeige-Tasten ---
 assert 'rb61DetachShortcuts' not in anim_h and 'next.types[i] == 4' not in anim_h, 'Loeschen leert keine Kurzwahlen mehr (ADR-2026-11-04-J)'
@@ -317,7 +317,7 @@ _tx=ino[ino.index('ramTraceMark(RT_TX_END, (uint16_t)payloadLen);'):]
 assert _tx.index('if (job != ANIM && rb61LastKind != 1) {')<_tx.index('[STREAM] Fertig'), 'Modus nach den Daten erneut setzen (H2/J14)'
 assert 'sendSimple(c, 0x06, actualMode);' in _tx[:900]
 # Weboberflaeche
-assert '<title>RavestickBoard · v0.8.5.3-dev</title>' in h and 'for CoolLEDX ·' not in h
+assert '<title>RavestickBoard · v0.9.0-dev</title>' in h and 'for CoolLEDX ·' not in h
 assert 'const ANIM_GET_LEN=1200' in h and "'&len='+ANIM_GET_LEN,null,true" in h and 'ANIM_GET_PAUSE_LOW_MS' in h
 assert 'const RB_503_TRIES=8' in h and 'e.status!==503||data||noRetry' in h, 'nur lesende Anfragen werden bei 503 wiederholt'
 assert "if(opt.reverse)order.reverse();" in h and h.index('if(opt.reverse)order.reverse();')<h.index('if(opt.ping&&order.length>2)')
@@ -429,7 +429,7 @@ assert ino.index('enum RamStage')<ino.index('static void rbPhase(')             
 assert ino.index('static bool rb60NumberPixel(')>ino.index('static void rbPhase(')   # Animationsfunktionen hinter den Typen
 import importlib.util as _iu2
 _s2=_iu2.spec_from_file_location('decl_order', root/'tests/decl_order.py'); _do=_iu2.module_from_spec(_s2); _s2.loader.exec_module(_do)
-_dp=_do.check(root/'firmware/RavestickBoard_v0_8_5_3/RavestickBoard_v0_8_5_3.ino')
+_dp=_do.check(root/'firmware/RavestickBoard_v0_9_0/RavestickBoard_v0_9_0.ino')
 assert not _dp, 'Name vor seiner Deklaration benutzt (Reihenfolge der Einbindungen): '+'; '.join(_dp[:3])
 print('PASS: Deklarationsreihenfolge des zusammengesetzten Sketchs (decl_order).')
 print('PASS: Prototyp-Reihenfolge (kein Typ in einer Signatur vor seiner Definition).')
@@ -437,7 +437,7 @@ print('PASS: Animationstest-Invarianten (Opcode, Aufraeumen, Modus nach Upload, 
 print('PASS: Tafelverwaltung-Invarianten (keine Adresse im Code), JS parse, gzip/ETag, firmware version, Stilmarken-Verträge, JSON diagnostics only once, 7 one-column colors, disabled/active block actions, 3 mobile viewports.')
 
 # --- v0.6.1.10: Bluetooth-Stack NimBLE-Arduino statt Bluedroid ---
-_ble=(root/'firmware/RavestickBoard_v0_8_5_3/RavestickBoard_Ble.h').read_text()
+_ble=(root/'firmware/RavestickBoard_v0_9_0/RavestickBoard_Ble.h').read_text()
 import re as _re
 _code=_re.sub(r'//[^\n]*','',ino)
 assert '#include "RavestickBoard_Ble.h"' in ino and '#include <NimBLEDevice.h>' in _ble
@@ -459,9 +459,9 @@ assert 'NimBLE-Arduino' in (root/'README.md').read_text() and 'NimBLE-Arduino' i
 print('PASS NimBLE-Umstellung (statisch)')
 
 # --- v0.6.1.11: Stabilitaet, kleine Korrekturen aus den Audits, Backup mit Animationen, WLAN-Passwort, Release-Schalter ---
-lib_h=(root/'firmware/RavestickBoard_v0_8_5_3/RavestickBoard_Library.h').read_text()
-v42=(root/'firmware/RavestickBoard_v0_8_5_3/RavestickBoard_v042.h').read_text()
-anim_h=(root/'firmware/RavestickBoard_v0_8_5_3/RavestickBoard_Anim.h').read_text()
+lib_h=(root/'firmware/RavestickBoard_v0_9_0/RavestickBoard_Library.h').read_text()
+v42=(root/'firmware/RavestickBoard_v0_9_0/RavestickBoard_v042.h').read_text()
+anim_h=(root/'firmware/RavestickBoard_v0_9_0/RavestickBoard_Anim.h').read_text()
 # Adressart erst nach dem Vor-Scan (ChatGPT F-001), Tafelwechsel setzt sie zurueck, Subscribe-Fehler bricht ab (ChatGPT F-012)
 assert ino.index('if (!reused && bleScanForSign() == 0)') < ino.index('const NimBLEAddress address = rbBleAddress(signActive.addr, bleSignAddrType);')
 _sa=ino[ino.index('static void signApply('):ino.index('static String signJson()')]
@@ -509,7 +509,7 @@ _ts=ino[ino.index('static void httpSampleTimer('):]; _ts=_ts[:_ts.index('\nstati
 assert _ts.index('abort();')<_ts.index('#if RB_DEV_SAMPLER') and '#define RB_DEV_SAMPLER (RB_RELEASE ? 0 : 1)' in ino
 assert 'rbBleLibVersion()' in ino and 'static inline const char *rbBleLibVersion()' in _ble and 'NimBLECppVersion.h' in _ble
 # Web: Backup Schema 3 mit Animationen, ehrliche Meldung, WLAN-Feld, Play-Taste, Zusammenfassen der Abrufe, Korrekturen
-for need in ("schema:3","animations,animSkipped","async function animUploadPayload(","type===4?animMap.get(Number(item.id))","![1,2,3].includes(obj.schema)",
+for need in ("schema:4","animations,animSkipped","async function animUploadPayload(","type===4?animMap.get(Number(item.id))","![1,2,3,4].includes(obj.schema)",
              "id=\"rbWifiPw\"","maxlength=\"63\"","api('/api/wifi/password',{pw})","api('/api/wifi/password',{reset:'1'})","id=\"animPlay\"","async function animPlay()",
              "function rbCoalesce(key,fn,join)","refreshLibrary(true)","api('/api/library/send',{id:librarySelected})","selected=selected+1",
              "mode:(saved.mode||2)","latestControl.set(key,args)","iw*ih>16e6","activeView!=='editor'"):
@@ -529,7 +529,7 @@ for f in ('dvd_logo.txt','dvd_logo_ecke_unten_rechts.txt','dvd_logo_ohne_ecke.tx
 sys.path.insert(0, str(root / 'tests' / 'host'))
 import kommentare as _km
 _hist = re.compile(r'(?<![\w.])v?0\.\d+\.\d|\bF-\d{3}\b|\bP-\d{3}\b|\b(?:Hardware-?test|Audit|Felix|Celine|ChatGPT)\b')
-_fwdir = root / 'firmware' / 'RavestickBoard_v0_8_5_3'
+_fwdir = root / 'firmware' / 'RavestickBoard_v0_9_0'
 for _p in sorted(_fwdir.glob('*.ino')) + sorted(x for x in _fwdir.glob('*.h') if x.name != 'RavestickBoard_WebUI.h') + [root / 'web' / 'index.html']:
     _s = _p.read_text(encoding='utf8')
     _cs = _km.web_comments(_s) if _p.suffix == '.html' else _km.cpp_comments(_s)
@@ -540,18 +540,21 @@ import os
 if os.environ.get("RB_SKIP_DOCS") != "1":
     # --- Dokumentation: Version und Reihenfolge ---
     import re as _re
-    VER='0.8.5.3'
+    VER='0.9.0'
     readme=(root/'README.md').read_text(encoding='utf-8')
-    assert f'version-v{VER.replace(".", ".")}--dev' in readme and 'version-v0.8.5.3--dev-' in readme
-    assert 'firmware/RavestickBoard_v0_8_5_3/RavestickBoard_v0_8_5_3.ino' in readme and 'RavestickBoard_v0_5_0_1' not in readme
-    assert readme.index('<h1')<readme.index('> **Aktueller Entwicklungskandidat: v0.8.5.3-dev')   # Banner unter Kopf, GIF, Foto und Titel
+    assert f'version-v{VER.replace(".", ".")}--dev' in readme and 'version-v0.9.0--dev-' in readme
+    assert 'firmware/RavestickBoard_v0_9_0/RavestickBoard_v0_9_0.ino' in readme and 'RavestickBoard_v0_5_0_1' not in readme
+    assert readme.index('<h1')<readme.index('> **Aktueller Entwicklungskandidat: v0.9.0-dev')   # Banner unter Kopf, GIF, Foto und Titel
     assert readme.index('board-gif.gif')<readme.index('totem.jpg')<readme.index('<h1')
-    assert '## Aktuell: v0.8.5.3-dev' in readme and '**Teststand v0.8.5.3' in readme and 'docs/KURZBEFEHLE.md' in readme and 'RavestickBoard_Anim.h' in readme
+    assert '## Aktuell: v0.9.0-dev' in readme and 'docs/KURZBEFEHLE.md' in readme and '## Davor' not in readme
+    assert max(len(l) for l in readme.split('\n') if not l.startswith('<'))<520   # keine Textkaskaden
+    _vt=[tuple(int(x) for x in m.split('.')) for m in _re.findall(r'^\| v(\d+(?:\.\d+)*)',(root/'VERSIONSGESCHICHTE.md').read_text(encoding='utf-8'),_re.M)]
+    assert _vt==sorted(_vt,reverse=True) and len(_vt)>60   # neueste Version oben
     changelog=(root/'CHANGELOG.md').read_text(encoding='utf-8')
-    assert changelog.index('## v0.8.5.3-dev')<changelog.index('## v0.8.5.2-dev')<changelog.index('## v0.8.5.1-dev')<changelog.index('## v0.8.5-dev')<changelog.index('## v0.8.4.1-dev')<changelog.index('## v0.7.2-dev')<changelog.index('## v0.6.1.11-dev')<changelog.index('## v0.6.1.9-dev')<changelog.index('## v0.6.1.6-dev')<changelog.index('## v0.6.1.5-dev')<changelog.index('## v0.6.1.4-dev')<changelog.index('## v0.6.1.3-dev')<changelog.index('## v0.6.1.2-dev')<changelog.index('## v0.6.1.1-dev')<changelog.index('## v0.6.1.0-dev')<changelog.index('## v0.6.0.2-dev')<changelog.index('## v0.6.0.1-dev')<changelog.index('## v0.6.0.0-dev')<changelog.index('## v0.5.0.1-dev')
+    assert changelog.index('## v0.9.0-dev')<changelog.index('## v0.8.5.3-dev')<changelog.index('## v0.8.5.2-dev')<changelog.index('## v0.8.5.1-dev')<changelog.index('## v0.8.5-dev')<changelog.index('## v0.8.4.1-dev')<changelog.index('## v0.7.2-dev')<changelog.index('## v0.6.1.11-dev')<changelog.index('## v0.6.1.9-dev')<changelog.index('## v0.6.1.6-dev')<changelog.index('## v0.6.1.5-dev')<changelog.index('## v0.6.1.4-dev')<changelog.index('## v0.6.1.3-dev')<changelog.index('## v0.6.1.2-dev')<changelog.index('## v0.6.1.1-dev')<changelog.index('## v0.6.1.0-dev')<changelog.index('## v0.6.0.2-dev')<changelog.index('## v0.6.0.1-dev')<changelog.index('## v0.6.0.0-dev')<changelog.index('## v0.5.0.1-dev')
     vg=(root/'VERSIONSGESCHICHTE.md').read_text(encoding='utf-8')
     assert '| v0.6.0.2-dev |' in vg and '| v0.6.1.0-dev |' in vg and '| v0.6.1.1-dev |' in vg and '| v0.6.1.2-dev |' in vg and '| v0.6.1.3-dev |' in vg and '| v0.6.1.4-dev |' in vg and '| v0.6.1.5-dev |' in vg and '| v0.6.1.6-dev |' in vg and '| v0.6.1.9-dev |' in vg and '| v0.6.1.11-dev |' in vg and '| v0.7.2-dev |' in vg and '| v0.8.4.1-dev |' in vg and 'Offene Punkte (Stand v0.6.1.11-dev)' in vg
-    assert (root/'docs/TESTPLAN_v0.8.5.3.md').exists() and 'TESTPLAN_v0.8.5.3.md' in readme and not (root/'docs/TESTPLAN_v0.8.5.2.md').exists() and (root/'docs/archive/TESTPLAN_v0.8.5.2.md').exists() and not (root/'docs/TESTPLAN_v0.8.5.1.md').exists() and (root/'docs/archive/TESTPLAN_v0.8.5.1.md').exists() and not (root/'docs/TESTPLAN_v0.8.5.md').exists() and (root/'docs/archive/TESTPLAN_v0.8.5.md').exists() and not (root/'docs/TESTPLAN_v0.8.4.1.md').exists() and (root/'docs/archive/TESTPLAN_v0.8.4.1.md').exists() and not (root/'docs/TESTPLAN_v0.8.4.md').exists() and (root/'docs/archive/TESTPLAN_v0.8.4.md').exists() and not (root/'docs/TESTPLAN_v0.8.2.md').exists() and (root/'docs/archive/TESTPLAN_v0.8.2.md').exists() and not (root/'docs/TESTPLAN_v0.7.2.md').exists() and (root/'docs/archive/TESTPLAN_v0.7.2.md').exists() and not (root/'docs/TESTPLAN_v0.6.1.11.md').exists() and (root/'docs/archive/TESTPLAN_v0.6.1.11.md').exists() and not (root/'docs/TESTPLAN_v0.6.1.10.md').exists() and (root/'docs/archive/TESTPLAN_v0.6.1.10.md').exists()
+    assert (root/'docs/TESTPLAN_v0.9.0.md').exists() and 'TESTPLAN_v0.9.0.md' in readme and (root/'docs/archive/TESTPLAN_v0.8.5.3.md').exists() and not (root/'docs/TESTPLAN_v0.8.5.2.md').exists() and (root/'docs/archive/TESTPLAN_v0.8.5.2.md').exists() and not (root/'docs/TESTPLAN_v0.8.5.1.md').exists() and (root/'docs/archive/TESTPLAN_v0.8.5.1.md').exists() and not (root/'docs/TESTPLAN_v0.8.5.md').exists() and (root/'docs/archive/TESTPLAN_v0.8.5.md').exists() and not (root/'docs/TESTPLAN_v0.8.4.1.md').exists() and (root/'docs/archive/TESTPLAN_v0.8.4.1.md').exists() and not (root/'docs/TESTPLAN_v0.8.4.md').exists() and (root/'docs/archive/TESTPLAN_v0.8.4.md').exists() and not (root/'docs/TESTPLAN_v0.8.2.md').exists() and (root/'docs/archive/TESTPLAN_v0.8.2.md').exists() and not (root/'docs/TESTPLAN_v0.7.2.md').exists() and (root/'docs/archive/TESTPLAN_v0.7.2.md').exists() and not (root/'docs/TESTPLAN_v0.6.1.11.md').exists() and (root/'docs/archive/TESTPLAN_v0.6.1.11.md').exists() and not (root/'docs/TESTPLAN_v0.6.1.10.md').exists() and (root/'docs/archive/TESTPLAN_v0.6.1.10.md').exists()
     assert readme.count('<h1')==1
     assert 'WLAN `RavestickBoard`' in readme and 'WLAN `CoolLED1248`' not in readme.split('## Kurz zurückgeblickt')[0]
     for name in ['docs/ROADMAP.md','docs/TECHNIK.md','docs/DIAGNOSE.md','docs/QUELLEN_UND_LIZENZEN.md','docs/ENTSCHEIDUNGEN.md','THIRD_PARTY_NOTICES.md','tests/README.md']:
@@ -565,7 +568,7 @@ if os.environ.get("RB_SKIP_DOCS") != "1":
         assert not [m for m in _mail.findall(t) if not m.endswith('@users.noreply.github.com') and m!='noreply@anthropic.com'], f   # keine E-Mail-Adresse ausser noreply
     print('PASS: Dokumentation (Version, Banner unter Titel, Installationspfad, Verweise, keine Adressen).')
 # --- v0.7.1: Programmtempo fest, Kurzwahl ohne Erfolgsmeldung, Palette A, Sperren, Hinweise weg ---
-v42=(root/'firmware/RavestickBoard_v0_8_5_3/RavestickBoard_v042.h').read_text()
+v42=(root/'firmware/RavestickBoard_v0_9_0/RavestickBoard_v042.h').read_text()
 assert 'static constexpr uint8_t RB42_PROGRAM_SPEED = 80;' in v42 and v42.count('pendingSpeed=RB42_PROGRAM_SPEED;rb42ProgramSpeed=RB42_PROGRAM_SPEED;')==2 and 'rb42ProgramSpeed=pendingSpeed' not in v42
 assert "await api('/api/shortcuts/run',{slot});}catch(e){notify('Kurzwahl: '+e.message);}" in h and 'notify(j.message);}catch(e){notify(\'Kurzwahl' not in h
 assert '#scrollColors,#scrollColors2{grid-template-columns:repeat(8,minmax(0,1fr))}' in h
@@ -573,7 +576,7 @@ assert 'Play spielt sie ab' not in h and "' · ID '" not in h and "' · ID " not
 assert 'button.rb-working svg{animation' not in h and '(controllerBusy&&!on)' in h
 assert "body.rb-prog-edit[data-rb-view='programs'] .rb-dock{display:none}" in h and "document.body.classList.toggle('rb-prog-edit',!!show)" in h
 assert ".rb-anim-head{display:flex;align-items:flex-start" in h and "const d=$('v42ShortcutDialog')" in h and "e.key==='Escape'" in h
-assert 'FW_VERSION[] = "0.8.5.3-dev"' in ino
+assert 'FW_VERSION[] = "0.9.0-dev"' in ino
 print('PASS: 0.7.1 (Programmtempo 80 fest, Kurzwahl ohne Erfolgsmeldung, Palette A, Play-Sperre, Hinweise entfernt, Programm-Maske ohne Dock, Kurzwahl-Dialog mit Escape).')
 # --- v0.7.2: Überschrift Ambiente, Arbeitsanzeige am Backup, Kalibrierhinweis weg, Mischfarben, Firmware sonst unverändert ---
 assert '#view-library h2,#view-programs h2,#view-ambience h2{margin:0 0 8px}' in h
@@ -592,19 +595,20 @@ _parity = _old.exists()
 if _parity:
     # gegenüber 0.8.4 ändern sich: Version, Web-Header, Zeichensatz (Assets.h, Sketch-Tabelle FONT[], displayCp) und der Text der 403-Antwort im Sketch;
     # alle übrigen Dateien (Anim, Ble, Library, v042, Icon) bleiben unverändert
-    _new = root/'firmware/RavestickBoard_v0_8_5_3'
+    _new = root/'firmware/RavestickBoard_v0_9_0'
     for _f in sorted(_new.iterdir()):
-        _o = _old/_f.name.replace('0_8_5_3','0_8_4_1')
+        _o = _old/_f.name.replace('0_9_0','0_8_4_1')
+        if _f.name in ('RavestickBoard_Font.h', 'RavestickBoard_FontApi.h', 'RavestickBoard_Library.h'): continue
         assert _o.exists(), _f.name
         if _f.name in ('RavestickBoard_WebUI.h', 'RavestickBoard_Assets.h', 'RavestickBoard_Anim.h', 'RavestickBoard_v042.h') or _f.suffix == '.ino': continue
         _a, _b = _o.read_text(encoding='utf8'), _f.read_text(encoding='utf8')
-        assert _a.replace('0.8.4.1-dev','0.8.5.3-dev') == _b, f'{_f.name} weicht von 0.8.4.1 ab'
+        assert _a.replace('0.8.4.1-dev','0.9.0-dev') == _b, f'{_f.name} weicht von 0.8.4.1 ab'
 print('PASS: 0.7.2 (Überschrift Ambiente, Arbeitsanzeige am Backup, Kalibrierhinweis entfernt, sieben Mischfarben-Dateien).')
-print('PASS: 0.8.5 (Firmware gegenüber 0.8.4.1: nur Sketch, Anim.h, v042.h und Web-Header geändert).' if _parity else 'SKIP: Firmware-Vergleich (Baseline v0_8_4_1 nicht im Paket).')
+print('PASS: 0.8.5 (Firmware gegenüber 0.8.4.1: Ble.h und Icon.h unverändert).' if _parity else 'SKIP: Firmware-Vergleich (Baseline v0_8_4_1 nicht im Paket).')
 # Keine Spuren früherer Zustände in Kommentaren, Diagnose und Oberfläche
 import re as _re
 _trace = _re.compile(r'fr(ü|ue)her|fr(ü|ue)here|ehemals|\(ADR-20|wie 0\.\d\.\d|\(0\.\d\.\d(\.\d+)?\)', _re.I)
-for _n, _txt in [('ino', (root/'firmware/RavestickBoard_v0_8_5_3/RavestickBoard_v0_8_5_3.ino').read_text(encoding='utf8')), ('web', (root/'web/index.html').read_text(encoding='utf8'))]:
+for _n, _txt in [('ino', (root/'firmware/RavestickBoard_v0_9_0/RavestickBoard_v0_9_0.ino').read_text(encoding='utf8')), ('web', (root/'web/index.html').read_text(encoding='utf8'))]:
     _m = _trace.search(_txt)
     assert not _m, f'{_n}: Altlast im Text: ...{_txt[max(0,_m.start()-40):_m.end()+40]}...'
 print('PASS: keine „früher/ehemals/ADR/Versionsklammer“-Spuren in Firmware und Oberfläche.')
@@ -633,7 +637,7 @@ for ident in ['animKind','animKindHelp','animThrN','animConN','animThrWrap','ani
 for fn in ['function majority(','function pixelScale(','function animKindApply(','function animQuantUi(','function animCountColors(','function animHasUnsaved(','function animBeginSource(','function animFlush(','function animSaveLock(','function animInt(','function animPanLimitEnd(']:
     assert h.count(fn)==1, fn
 assert '<option value="majority">Mehrheitsfarbe</option>' in h and "AD.hold={redo:AD.redo,dirty:AD.dirty,trimmed}" in h
-assert (root/'docs/AUDIT_HINWEISE.md').exists() and (root/'docs/TESTPLAN_v0.8.5.3.md').exists() and (root/'tests/test_browser_lifecycle_0804.py').exists()
+assert (root/'docs/AUDIT_HINWEISE.md').exists() and (root/'docs/TESTPLAN_v0.9.0.md').exists() and (root/'tests/test_browser_lifecycle_0804.py').exists()
 print('PASS: 0.8.2 (Pixelgrafik, Bildart, Zahlenfelder, Aufklapper, Lebenszyklus-Funktionen, Audit-Hinweise, Testplan).')
 
 # --- v0.8.4: Handy, Zeichensatz, Basis-/Mischfarben, Textwerkzeug, Host-/Origin-Prüfung ---
@@ -647,7 +651,7 @@ assert 'RB_APOSTROPHES' in h and h.count('RB_FONT_NAMES.forEach(')>=1   # Textwe
 assert 'rbHostIsIp' in ino and 'rbOriginOk' in ino and 'httpOriginCheck' in ino and 'httpOriginRejected' in ino
 for cp in ['0x00C7','0x00E7','0x015E','0x015F','0x011E','0x011F','0x0130','0x0131','0x20AC']:
     assert cp in ino, cp
-_assets = (root/'firmware/RavestickBoard_v0_8_5_3/RavestickBoard_Assets.h').read_text(encoding='utf8')
+_assets = (root/'firmware/RavestickBoard_v0_9_0/RavestickBoard_Assets.h').read_text(encoding='utf8')
 assert 'RB_ORIG_GLYPHS_PER_FACE = 92' in _assets
 for t in ['test_browser_handy_0804.py','test_browser_text_0804.py','host_origin_0804.py','test_render_parity_0804.py']:
     assert (root/'tests'/t).exists(), t
@@ -667,7 +671,7 @@ assert 'Eine Farbe antippen' in h and h.count('id="ambMixNote"')==0
 print('PASS: 0.8.4.1 (Zeichen, Abbildung von Anführung/Apostroph/Strichen, Textfenster mit Symbolen und Schriftliste, rote Knöpfe, Ambiente-Hinweis, Fingerbewegung, 403-Text).')
 
 # --- 0.8.5: Uhrzeit als Animation, 60 s je Bild, Vortest, Kurzwahl-Typ 5, Uhr-Designs ---
-_a85 = (root/'firmware/RavestickBoard_v0_8_5_3/RavestickBoard_Anim.h').read_text(encoding='utf8')
+_a85 = (root/'firmware/RavestickBoard_v0_9_0/RavestickBoard_Anim.h').read_text(encoding='utf8')
 assert 'ANIM_MAX_MS = 60000' in ino and _a85.count('ANIM_MAX_MS') == 3 and 'ms > 2000' not in ino + _a85
 assert '++notifyCount' not in ino and '++scanAnyAdv' not in ino and '++signHeardAll' not in ino and '++signHitCount' not in ino
 assert 'type<0||type>5' in v42 and 'types[slot-1]==5' in v42 and 'void v085GetClock()' in v42 and 'void v085SaveClock()' in v42
@@ -676,3 +680,16 @@ assert 'id="view-clock"' in h and 'data-nav="clock"' in h and "'clock':'<circle"
 assert 'data-src="5"' in h and 'clkRunDesignId(' in h and 'type===5?RB_CLK.designs' in h
 assert 'data-ms="60000"' in h and 'max="60000"' in h and 'rbClockWait' in h
 print('PASS: 0.8.5 (60 s je Bild, volatile, Uhr-Seite, Kurzwahl-Typ 5, Uhr-Designs, Vortest).')
+
+# --- 0.9.0: eigene Schriften, Scrollkante, Hochformat ---
+_font = (root/'firmware/RavestickBoard_v0_9_0/RavestickBoard_Font.h').read_text(encoding='utf8')
+_fapi = (root/'firmware/RavestickBoard_v0_9_0/RavestickBoard_FontApi.h').read_text(encoding='utf8')
+assert 'RB_FONT_MAX = 10' in _font and 'RB_FONT_GLYPHS = 257' in _font and 'RB_FONT_MARK = 0xE400' in _font and 'const RBF_MISSING=0xFFFF,RBF_ID_MAX=79' in h
+for _r in ['"/api/fonts", onFontList','"/api/font/get", onFontGet','"/api/font/put", HTTP_POST, onFontPut','"/api/font/delete", HTTP_POST, onFontDelete']:
+    assert _r in ino, _r
+assert 'rb42ProgramPlaying' in _fapi and 'rbFontCheckFile' in _fapi
+assert not _re.search(r'layout ?== ?1\b(?! \|\| layout == 2)', ino.replace('return layout == 1 ||','')) and 'layout>4' not in v42 + (root/'firmware/RavestickBoard_v0_9_0/RavestickBoard_Library.h').read_text(encoding='utf8')
+for ident in ['fontDlg','feGrid','feCanvas','feSave','feTake','fePreset','rbFontFile','rbFontList','rbFontExtra','rbzOwn','rbzOwnList','rbTurn']:
+    assert h.count('id="'+ident+'"')==1, ident
+assert 'RavestickRB' not in h + ino + _font and not list(root.rglob('*.bdf'))   # private Schriften gehoeren nicht ins Repo
+print('PASS: 0.9.0 (eigene Schriften, Routen, zweizeilige Darstellung ueberall ueber rbTwoLine, Hochformat-Hinweis, keine BDF im Repo).')

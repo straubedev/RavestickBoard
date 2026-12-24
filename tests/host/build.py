@@ -17,5 +17,6 @@ a1s=find('// ---- Funktionen der Animation'); a1=find('// ---- Ende Animation')
 anim='\n'.join(ino[a0:a0e+1]+ino[a1s:a1])   # ab 0.6.0.0 liest copyPayloadSlice() den Animationszweig; ab 0.6.0.2 liegen Konstanten oben, Funktionen hinter RamStage
 body=anim+'\n'+'\n'.join(ino[g0:g1+1])+'\n'+'\n'.join(ino[c0:c1])
 assets=(fw/'RavestickBoard_Assets.h').read_text(encoding='utf8')
+font=(fw/'RavestickBoard_Font.h').read_text(encoding='utf8').replace('#pragma once','').replace('#include <LittleFS.h>','')
 stub=Path(__file__).with_name('stubs.h').read_text()
-out.write_text(stub+'\n'+assets+'\n'+body+'\n#include "drv.h"\n',encoding='utf8')
+out.write_text(stub+'\n'+assets+'\n'+font+'\n'+body+'\n#include "drv.h"\n',encoding='utf8')

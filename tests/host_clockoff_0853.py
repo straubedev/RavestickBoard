@@ -4,8 +4,8 @@ Nicht geprueft: Bluetooth und die echte Tafel. Aufruf: python tests/host_clockof
 import subprocess, tempfile
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
-fw = next((ROOT / 'firmware').glob('RavestickBoard_v0_8_5_3'))
-ino = (fw / 'RavestickBoard_v0_8_5_3.ino').read_text(encoding='utf8')
+fw = next((ROOT / 'firmware').glob('RavestickBoard_v0_9_0'))
+ino = (fw / 'RavestickBoard_v0_9_0.ino').read_text(encoding='utf8')
 a = ino.index('static constexpr uint32_t RB_CLK_OFF_LEAD_MS'); b = ino.index('// ---- Ende Uhr-Ausschalten', a)
 c = ino.index('  bool clkOffJob = false;'); d = ino.index('  if (nextJob != NONE) {', c)
 # Einbaustellen im Sketch: Abbruch beim ersten Datenpaket, Start nach dem letzten, Ruecksetzen je Auftrag, Tafelwechsel

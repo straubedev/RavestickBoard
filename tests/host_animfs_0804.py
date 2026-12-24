@@ -6,7 +6,7 @@ from pathlib import Path
 import base64, json, random, subprocess, sys, tempfile, zlib
 
 ROOT = Path(__file__).resolve().parents[1]
-fw = next((ROOT / 'firmware').glob('RavestickBoard_v0_8_5_3'))
+fw = next((ROOT / 'firmware').glob('RavestickBoard_v0_9_0'))
 ino = next(fw.glob('*.ino')).read_text(encoding='utf8')
 anim_h = (fw / 'RavestickBoard_Anim.h').read_text(encoding='utf8')
 
