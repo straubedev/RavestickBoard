@@ -68,7 +68,7 @@ Neueste oben. Alle Einzelversionen: [VERSIONSGESCHICHTE.md](VERSIONSGESCHICHTE.m
 |---|---|---|---|
 | **0.9.1** | 25.12.2026 | Schriftbereich, große Schriften, schnelleres Senden, 180°-Drehung der Tafelanzeige | bestanden, Rückfallversion |
 | **0.9.0.1** | 24.12.2026 | Korrekturen der Oberfläche nach einem Design-Review | bestanden |
-| **0.9.0** | 24.12.2026 | Import eigener Schriften (BDF), Zeichen-Editor | bestanden (0.9.0.1) |
+| **0.9.0** | 24.12.2026 | Import eigener Schriften (BDF), Zeichen-Editor | bestanden |
 | **0.8.5.3** | 23.12.2026 | Tafel geht am Ende der Uhr aus, 24 h / 12 h | bestanden |
 | **0.8.5** bis **0.8.5.2** | 20. bis 21.12.2026 | Uhrzeit mit Designs und Kurzwahl | bestanden (0.8.5.2) |
 | **0.8.4** bis **0.8.4.1** | 02. bis 20.12.2026 | Bedienung am Handy, neue Zeichen, Text im Frame-Editor | bestanden |
