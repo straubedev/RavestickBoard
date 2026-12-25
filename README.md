@@ -11,7 +11,7 @@ Entstanden aus einer Festival-Banane und dem Wunsch, mehr aus der ursprüngliche
 <img alt="Mission" src="https://img.shields.io/badge/mission-hugs%20and%20love-ff69b4">
 </p>
 
-> **Aktueller Entwicklungskandidat: v0.9.1-dev (25.12.2026).** Kompiliert, noch nicht auf der Hardware getestet. Getestete Rückfallversion: 0.9.0.1.
+> **Aktueller Entwicklungskandidat: v0.9.1-dev (25.12.2026).** Kompiliert und auf der HArdware getestet.
 
 ## Was ist RavestickBoard?
 
@@ -66,8 +66,8 @@ Neueste oben. Alle Einzelversionen: [VERSIONSGESCHICHTE.md](VERSIONSGESCHICHTE.m
 
 | Version | Datum | Neu | Hardwaretest |
 |---|---|---|---|
-| **0.9.1** | 25.12.2026 | Schriftbereich, große Schriften, schnelleres Senden, 180°-Drehung der Tafelanzeige | offen |
-| **0.9.0.1** | 24.12.2026 | Korrekturen der Oberfläche nach einem Design-Review | bestanden, Rückfallversion |
+| **0.9.1** | 25.12.2026 | Schriftbereich, große Schriften, schnelleres Senden, 180°-Drehung der Tafelanzeige | bestanden, Rückfallversion |
+| **0.9.0.1** | 24.12.2026 | Korrekturen der Oberfläche nach einem Design-Review | bestanden |
 | **0.9.0** | 24.12.2026 | Import eigener Schriften (BDF), Zeichen-Editor | bestanden (0.9.0.1) |
 | **0.8.5.3** | 23.12.2026 | Tafel geht am Ende der Uhr aus, 24 h / 12 h | bestanden |
 | **0.8.5** bis **0.8.5.2** | 20. bis 21.12.2026 | Uhrzeit mit Designs und Kurzwahl | bestanden (0.8.5.2) |
