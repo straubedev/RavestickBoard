@@ -11,7 +11,7 @@ Entstanden aus einer Festival-Banane und dem Wunsch, mehr aus der ursprüngliche
 <img alt="Mission" src="https://img.shields.io/badge/mission-hugs%20and%20love-ff69b4">
 </p>
 
-> **Aktueller Entwicklungskandidat: v0.9.0.1-dev (24.12.2026).** Kompiliert, noch nicht auf der Hardware getestet. Letzte getestete Version: **v0.8.5.3-dev**.
+> **Aktueller Entwicklungskandidat: v0.9.0.1-dev (24.12.2026).** Kompiliert und auf der Hardware getestet.
 
 ## Was ist RavestickBoard?
 
@@ -63,20 +63,20 @@ Beim Aktualisieren bleiben gespeicherte Inhalte erhalten, solange Partition und 
 
 Neueste oben. Alle Einzelversionen: [VERSIONSGESCHICHTE.md](VERSIONSGESCHICHTE.md) · Einzelheiten: [CHANGELOG.md](CHANGELOG.md)
 
-| Version | Datum (2026) | Neu | Hardwaretest |
+| Version | Datum | Neu | Hardwaretest |
 |---|---|---|---|
-| **0.9.0.1** | 24.12. | Korrekturen der Oberfläche nach einem Design-Review | offen |
-| **0.9.0** | 24.12. | Eigene Schriften (BDF), Zeichen-Editor | nicht getestet, ersetzt durch 0.9.0.1 |
-| **0.8.5.3** | 23.12. | Tafel geht am Ende der Uhr aus, 24 h / 12 h | bestanden, Rückfallversion |
-| **0.8.5** bis **0.8.5.2** | 20. bis 21.12. | Uhrzeit mit Designs und Kurzwahl | bestanden (0.8.5.2) |
-| **0.8.4** bis **0.8.4.1** | 02. bis 20.12. | Bedienung am Handy, neue Zeichen, Text im Frame-Editor | bestanden |
-| **0.8.0** bis **0.8.3** | 26. bis 27.11. | Schwenk über große Bilder, Frame-Editor, Mischfarben | bestanden (0.8.3) |
-| **0.7.0** bis **0.7.2** | 21. bis 26.11. | Kurzbefehle, WLAN-Einstellungen, Backup mit Auswahl | bestanden |
-| **0.6.1.8** bis **0.6.1.11** | 14. bis 17.11. | 85 eigene Symbole, NimBLE, eigenes WLAN-Passwort | bestanden (0.6.1.11) |
-| **0.6.0.0** bis **0.6.1.7** | 03. bis 12.11. | Animationen, Sperre während der Übertragung | – |
-| **0.5.0** | 03.11. | „Meine Tafel“ und fremde Tafeln | – |
-| **0.4.0** bis **0.4.6** | 26.10. bis 03.11. | Neue Oberfläche, Bibliothek, Programme, Zeichen gestalten | – |
-| **0.1.0** bis **0.3.5** | 22. bis 25.10. | Erster Webcontroller, Blockseiten, Symbole | – |
+| **0.9.0.1** | 24.12.2026 | Korrekturen der Oberfläche nach einem Design-Review | bestanden, Rückfallversion |
+| **0.9.0** | 24.12.2026 | Eigene Schriften (BDF), Zeichen-Editor | bestanden (0.9.0.1) |
+| **0.8.5.3** | 23.12.2026 | Tafel geht am Ende der Uhr aus, 24 h / 12 h | bestanden |
+| **0.8.5** bis **0.8.5.2** | 20. bis 21.12.2026 | Uhrzeit mit Designs und Kurzwahl | bestanden (0.8.5.2) |
+| **0.8.4** bis **0.8.4.1** | 02. bis 20.12.2026 | Bedienung am Handy, neue Zeichen, Text im Frame-Editor | bestanden |
+| **0.8.0** bis **0.8.3** | 26. bis 27.11.2026 | Schwenk über große Bilder, Frame-Editor, Mischfarben | bestanden (0.8.3) |
+| **0.7.0** bis **0.7.2** | 21. bis 26.11.2026 | Kurzbefehle, WLAN-Einstellungen, Backup mit Auswahl | bestanden |
+| **0.6.1.8** bis **0.6.1.11** | 14. bis 17.11.2026 | 85 eigene Symbole, NimBLE, eigenes WLAN-Passwort | bestanden (0.6.1.11) |
+| **0.6.0.0** bis **0.6.1.7** | 03. bis 12.11.2026 | Animationen, Sperre während der Übertragung | bestanden |
+| **0.5.0** | 03.11. | „Meine Tafel“ und fremde Tafeln | bestanden |
+| **0.4.0** bis **0.4.6** | 26.10. bis 03.11.2026 | Neue Oberfläche, Bibliothek, Programme, Zeichen gestalten | bestanden |
+| **0.1.0** bis **0.3.5** | 22. bis 25.10.2026 | Erster Webcontroller, Blockseiten, Symbole | bestanden |
 
 ## Dokumentation
 
