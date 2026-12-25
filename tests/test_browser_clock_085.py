@@ -93,7 +93,7 @@ with sync_playwright() as pw:
     # --- Sendeablauf: Zeiten vorverlegen (Uhr beschleunigen), damit der Test kurz bleibt
     page.evaluate("""()=>{clkEl('Minutes').value=3;clkRender();window.__t0=Date.now();}""")
     est = page.evaluate("[clkEst(3),clkEst(30),clkEst(79),clkUpEst(30)]")
-    check(est[0] == 4 and 20 <= est[1] <= 25 and 52 <= est[2] <= 56, f'Schaetzung der Uebertragung: {est}')
+    check(est[0] == 4 and 15 <= est[1] <= 17 and 36 <= est[2] <= 40, f'Schaetzung der Uebertragung: {est}')
     page.evaluate("""()=>{window.__sleepFast=true;const orig=window.setTimeout;}""")
     # Wartezeit durch eine verschobene Uhr verkuerzen: Date.now() so setzen, dass die naechste volle Minute in ~3 s liegt
     page.evaluate("""()=>{const real=Date.now.bind(Date),RealDate=Date;
@@ -104,7 +104,7 @@ with sync_playwright() as pw:
     check(page.evaluate("document.documentElement.classList.contains('rb-tx')"), 'Pille/Sperre waehrend der Wartezeit aktiv')
     txt = page.evaluate("document.querySelector('.rb-tx-pill .rb-tx-text').textContent")
     check('Wartezeit' in txt, f'Pillentext nennt die Wartezeit: {txt}')
-    check(page.locator('#clkCancel').is_enabled(), 'Abbrechen waehrend der Wartezeit moeglich')
+    check(page.locator('#clkSend.rb-stop').is_enabled() and page.inner_text('#clkSend') == 'Abbrechen', 'Abbrechen waehrend der Wartezeit moeglich')
     page.wait_for_function("__mock.requests.some(r=>r.path==='/api/anim/send')", timeout=90000)
     puts = reqs(page, '/api/anim/put'); sends = reqs(page, '/api/anim/send')
     check(len(puts) >= 1 and puts[0]['data'].get('ms') == '60000' and puts[0]['data'].get('frames') == '3' and puts[0]['data'].get('temp') == '1', f'Upload: 3 Bilder, 60000 ms, nur senden: {puts[0]["data"] if puts else None}')
@@ -124,7 +124,7 @@ with sync_playwright() as pw:
     page.evaluate("__mock.requests=[]")
     page.evaluate("""()=>{const real=Date.now;window.__off=((Math.ceil((real()-window.__off)/60000)*60000)+60000-(real()-window.__off))-0+window.__off;}""")
     page.click('#clkSend'); page.wait_for_timeout(500)
-    page.click('#clkCancel'); page.wait_for_timeout(600)
+    page.click('#clkSend'); page.wait_for_timeout(600)
     check(not reqs(page, '/api/anim/send'), 'Nach Abbruch wird nichts gesendet')
     check(not page.evaluate("RB_CLK.busy"), 'Nach Abbruch nicht mehr beschaeftigt')
     # --- Designs

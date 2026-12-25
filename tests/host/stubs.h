@@ -34,6 +34,7 @@ struct LfsStub {
 static LfsStub LittleFS;
 struct EspStub { uint32_t heap = 60000; uint32_t getFreeHeap() const { return heap; } };
 static EspStub ESP;
+static uint32_t millis() { return 0; }
 static constexpr uint16_t SIGN_WIDTH=64,SIGN_HEIGHT=16;
 static constexpr uint32_t MAX_IMAGE_BYTES=30UL*1024UL,IMAGE_HEADER_BYTES=107,BYTES_PER_COLUMN=6;
 static constexpr uint32_t MAX_COLUMNS=(MAX_IMAGE_BYTES-IMAGE_HEADER_BYTES)/BYTES_PER_COLUMN;

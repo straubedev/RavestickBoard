@@ -4,13 +4,13 @@ Nicht geprueft: Bluetooth und die echte Tafel. Aufruf: python tests/host_clockof
 import subprocess, tempfile
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
-fw = next((ROOT / 'firmware').glob('RavestickBoard_v0_9_0_1'))
-ino = (fw / 'RavestickBoard_v0_9_0_1.ino').read_text(encoding='utf8')
+fw = next((ROOT / 'firmware').glob('RavestickBoard_v0_9_1'))
+ino = (fw / 'RavestickBoard_v0_9_1.ino').read_text(encoding='utf8')
 a = ino.index('static constexpr uint32_t RB_CLK_OFF_LEAD_MS'); b = ino.index('// ---- Ende Uhr-Ausschalten', a)
 c = ino.index('  bool clkOffJob = false;'); d = ino.index('  if (nextJob != NONE) {', c)
 # Einbaustellen im Sketch: Abbruch beim ersten Datenpaket, Start nach dem letzten, Ruecksetzen je Auftrag, Tafelwechsel
 i = ino.index('rbTxDataStarted = true;'); assert 'rbClkCancel();' in ino[i:i + 60]
-assert ino.index('rbClkCancel();', i) < ino.index('sent = sendPacket(', i) < ino.index('if (job == ANIM) rbClkArm(millis());', i)
+assert ino.index('rbClkCancel();', i) < ino.index('sent = sendPacket(', i) < ino.index('rbClkArm(rb60AnimStartMs);', i)
 r = ino.index('bool reserveJob()'); assert 'rbClkPendMs = 0;' in ino[r:r + 700]
 assert 'rbClkCancel();                          // die Uhr lief auf der bisherigen Tafel' in ino
 assert 'else rbClkRequest(web.arg("off").toInt());' in (fw / 'RavestickBoard_Anim.h').read_text(encoding='utf8')
@@ -20,7 +20,7 @@ cpp = r'''
 #include <cstdio>
 #include <string>
 enum Job{NONE,TEXT,POWER,ANIM}; static Job nextJob=NONE; static bool pendingPowerOn=true; static std::string currentState="ok"; static uint32_t T=0;
-static uint32_t millis(){return T;} static void diagnosticEvent(const char*,const char*){}
+static uint32_t millis(){return T;} static void diagnosticEvent(const char*,const char*){} static void rbFontIdle(uint32_t){}
 ''' + ino[a:b] + 'static bool step(){\n' + ino[c:d] + r'''  if (clkOffJob) nextJob = NONE;
   return clkOffJob;
 }

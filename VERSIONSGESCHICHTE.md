@@ -4,7 +4,8 @@ Kurzüberblick über alle Versionen von RavestickBoard (für CoolLEDX / CoolLED1
 
 | Version | Datum | Wichtigste Änderungen | Anmerkungen |
 |---|---|---|---|
-| v0.9.0.1-dev | 24.12.2026 | Korrekturen nach dem Design-Review: Schriftenliste, Zeichenübersicht, Zeichenfeld, Fußleiste, Kurzwahl-Quellen, Importhinweis; Firmware sonst unverändert | Kompiliert; Hardwaretest offen |
+| v0.9.1-dev | 25.12.2026 | Menüpunkt „Schriften“, mehr als 255 Zeichen je Schrift, Abstände beim Import, „Nur Großbuchstaben“, schnelleres Senden, Drehen um 180°, Texte, Einstellungen und Farben aufgeräumt, Testseite mit Countdown | Kompiliert; Hardwaretest offen |
+| v0.9.0.1-dev | 24.12.2026 | Korrekturen nach dem Design-Review: Schriftenliste, Zeichenübersicht, Zeichenfeld, Fußleiste, Kurzwahl-Quellen, Importhinweis; Firmware sonst unverändert | Auf der Hardware getestet am 24. und 25.12.2026, Rückfallversion |
 | v0.9.0-dev | 24.12.2026 | Eigene Schriften (BDF-Import, bis zu zehn, ein- und zweizeilig), Zeichen-Editor, Zusatzzeichen für eingebaute Schriften, Markierung „Schrift fehlt“, Backup Format 4, weiche Scrollkante, Hochformat-Hinweis am Handy; kompiliert, nicht geflasht, ersetzt durch 0.9.0.1 |  |
 | v0.8.5.3-dev | 23.12.2026 | Firmware schaltet die Tafel am Ende der Uhr aus; Ein/Aus-Anzeige stimmt nach neuem Inhalt; Uhr-Vorschau als eigene schrumpfende Box, Umschalter 24 h / 12 h, kürzere Texte, Scrollen zur Pille; Diagnose-Log im Rahmen; kompiliert, am 23.12.2026 getestet (Rückfallversion). |  |
 | v0.8.5.2-dev | 21.12.2026 | Uhr-Seite in der Designsprache des Texteditors, Uhrzeit vom Gerät (ohne `{ap}`), Kurzwahl-Kachel rot mit Kreuz in der Wartezeit und markiert nach dem Senden, Sendeknöpfe im Animationstest mint, Diagnose-Überschrift in der Box; Firmware unverändert; nicht kompiliert. |  |

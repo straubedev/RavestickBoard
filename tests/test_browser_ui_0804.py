@@ -16,7 +16,7 @@ SHOTS = Path(sys.argv[1]) if len(sys.argv) > 1 else None
 html = (ROOT / 'web/index.html').read_text(encoding='utf8')
 src = (ROOT / 'tests/test_browser_0804.py').read_text(encoding='utf8')
 MOCK = src[src.index("MOCK=r'''") + 9:src.index("</script>'''") + 9]
-ino = next((ROOT / 'firmware').glob('RavestickBoard_v0_9_0_1/*.ino')).read_text(encoding='utf8')
+ino = next((ROOT / 'firmware').glob('RavestickBoard_v0_9_1/*.ino')).read_text(encoding='utf8')
 blk = ino[ino.index('static const Glyph FONT[] = {'):]; blk = blk[:blk.index('};')]
 font = {}
 for m in re.finditer(r"\{\s*(?:'(\\?.)'|(0x[0-9A-Fa-f]+|\d+))\s*,\s*\{([^}]*)\}\s*\}", blk):
@@ -258,7 +258,7 @@ with sync_playwright() as pw:
     check(k and all(w == 30 for w, t in k) and len(set(t for w, t in k)) == 1, f'SE: Dock-Tasten 30 px in einer Reihe: {k}')
     # Blocktext-Kopf
     page.evaluate("navigate('editor');setTab('pages')"); page.wait_for_timeout(300)
-    check(page.text_content('#rbBlockHead').strip() == 'Blocktext · Seite 1 von 40', 'Blocktext-Kopf: ' + page.text_content('#rbBlockHead'))
+    check(page.text_content('#rbBlockHead').strip() == 'Blocktext · Seite 1 von ' + str(page.evaluate('pages.length')), 'Blocktext-Kopf: ' + page.text_content('#rbBlockHead'))
     page.evaluate("navigate('editor');setTab('scroll')"); page.wait_for_timeout(200)
     g = page.evaluate(GEO); check(not g['frame'], f'Texteditor scrollt normal (kein Rahmen): {g}')
     # ---- Sperre waehrend einer Uebertragung (das ANDERE Geraet: nur der Status meldet busy)

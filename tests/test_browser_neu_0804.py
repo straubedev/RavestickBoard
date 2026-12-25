@@ -235,6 +235,7 @@ with sync_playwright() as pw:
     page.evaluate("navigate('home')"); page.evaluate("navigate('settings')"); page.wait_for_timeout(400)
     check(page.inner_text('#rbWifiState .rb-wifi-std') == 'Banane1248!' and page.evaluate("getComputedStyle(document.querySelector('#rbWifiState .rb-wifi-std')).fontWeight") in ('700', '800', '900'),
           'Standardpasswort steht hervorgehoben im Klartext')
+    page.click('#rbAdvanced > summary')
     check(page.input_value('#rbWifiBuf') == '1' and page.input_value('#rbWifiSec') == '0' and 'begrenzte Puffer (8 Empfangspuffer)' in page.inner_text('#rbWifiTechState'), 'WLAN-Technik: aktuelle Werte angezeigt')
     page.evaluate("window.__conf=[];window.confirm=m=>{window.__conf.push(m);return false};0")
     page.select_option('#rbWifiBuf', '0'); page.locator('#rbWifiTechSave').click(); page.wait_for_timeout(500)

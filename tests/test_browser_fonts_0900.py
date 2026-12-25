@@ -1,4 +1,5 @@
-"""Eigene Schriften: BDF-Import, Zeichen-Editor, Zusatzzeichen, Backup und Pixelgleichheit mit dem Firmware-Code.
+"""Eigene Schriften: BDF-Import, Abstände, Übersicht, Zeichen-Editor, Zusatzzeichen, Löschen, Backup, altes und neues
+Dateiformat und Pixelgleichheit mit dem Firmware-Code.
 Die Testschriften werden hier erzeugt. Weitere BDF-Dateien lassen sich über RB_BDF=<Pfad>[:<Pfad>…] zusätzlich prüfen.
 Aufruf: python tests/test_browser_fonts_0900.py [Ordner für Bildschirmfotos]"""
 import base64, json, os, random, re, shutil, subprocess, sys, tempfile
@@ -10,13 +11,13 @@ tmp=Path(tempfile.mkdtemp()); fonts=tmp/'fonts'; fonts.mkdir()
 subprocess.run([sys.executable,str(HOST/'build.py'),str(ROOT),str(tmp/'gen.cpp')],check=True)
 subprocess.run(['g++','-std=c++17','-O1','-w','-I',str(HOST),'-o',str(tmp/'host'),str(tmp/'gen.cpp')],check=True)
 html=(ROOT/'web/index.html').read_text(encoding='utf8')
-ino=next((ROOT/'firmware').glob('RavestickBoard_v0_9_0_1/*.ino')).read_text(encoding='utf8')
+ino=next((ROOT/'firmware').glob('RavestickBoard_v0_9_1/*.ino')).read_text(encoding='utf8')
 blk=ino[ino.index('static const Glyph FONT[] = {'):]; blk=blk[:blk.index('};')]
 base={}
 for m in re.finditer(r"\{\s*(?:'(\\?.)'|(0x[0-9A-Fa-f]+|\d+))\s*,\s*\{([^}]*)\}\s*\}",blk):
     ch,num,rows=m.groups(); base[ord(ch[-1]) if ch else int(num,0)]=[int(x) for x in rows.split(',')]
 
-def bdf(name,asc,desc,cap,cps,wide=5,x0=0,tall=0,default=None):
+def bdf(name,asc,desc,cap,cps,wide=5,x0=0,tall=0,default=None,fixed=False):
     """Zufällige, aber feste Muster: Großbuchstaben cap hoch, Umlaute zusätzlich tall höher, Kleinbuchstaben mit Unterlänge."""
     rnd=random.Random(name); out=['STARTFONT 2.1',f'FONT -test-{name}-Medium-R-Normal--{asc+desc}-0-75-75-P-0-ISO10646-1',f'SIZE {asc+desc} 75 75',
       f'FONTBOUNDINGBOX {wide} {asc+desc} 0 {-desc}','STARTPROPERTIES 5',f'FONT_ASCENT {asc}',f'FONT_DESCENT {desc}','CHARSET_REGISTRY "ISO10646"','CHARSET_ENCODING "1"']
@@ -29,17 +30,19 @@ def bdf(name,asc,desc,cap,cps,wide=5,x0=0,tall=0,default=None):
             v=rnd.getrandbits(w)|(1<<(w-1)) if (y in (0,h-1) or rnd.random()<.8) else 0
             if cp==32: v=0
             rows.append(f'{v<<((8-w%8)%8):0{(w+7)//8*2}X}')
-        out+=[f'STARTCHAR U+{cp:04X}',f'ENCODING {cp}','SWIDTH 500 0',f'DWIDTH {w+1} 0',f'BBX {w} {h} {x0} {low}','BITMAP',*rows,'ENDCHAR']
+        out+=[f'STARTCHAR U+{cp:04X}',f'ENCODING {cp}','SWIDTH 500 0',f'DWIDTH {wide+2 if fixed else w+1} 0',f'BBX {w} {h} {x0} {low}','BITMAP',*rows,'ENDCHAR']
     return '\n'.join(out+['ENDFONT',''])
 ASCII=list(range(32,127)); UML=[ord(c) for c in 'ÄÖÜäöüß€']; CYR=list(range(0x410,0x450))+[0x401,0x451]
 FILES={'klein.bdf':bdf('klein',6,1,5,ASCII+UML[:3]),'mittel.bdf':bdf('mittel',9,2,7,ASCII+UML,6,0,2),
-       'gross.bdf':bdf('gross',13,3,12,ASCII+UML,9,-1,2),'kyrillisch.bdf':bdf('kyrillisch',8,2,7,ASCII+CYR,6,0,0,63)}
+       'gross.bdf':bdf('gross',13,3,12,ASCII+UML,9,-1,2),'kyrillisch.bdf':bdf('kyrillisch',8,2,7,ASCII+CYR,6,0,0,63),
+       'riesig.bdf':bdf('riesig',9,2,7,ASCII+UML+list(range(0x100,0x180))+CYR+list(range(0x4E00,0x5300))+[0x1F600,0x1F601],6),'fest.bdf':bdf('fest',7,1,7,ASCII+UML,6,0,0,None,True)}
+MAIN=[n for n in FILES if n not in ('riesig.bdf','fest.bdf')]
 for p in filter(None,os.environ.get('RB_BDF','').split(':')): FILES[Path(p).name]=Path(p).read_text(encoding='latin-1')
 
 MOCK=r'''<script>(()=>{const S=window.__S={fonts:new Map(),next:1,up:null,lib:[],nextLib:1,calls:[],fail:null};
 const dec=t=>{t=t.replace(/-/g,'+').replace(/_/g,'/');while(t.length%4)t+='=';return Uint8Array.from(atob(t),c=>c.charCodeAt(0));};
 const J=(o,st=200)=>({ok:st<400,status:st,json:async()=>o,text:async()=>JSON.stringify(o),arrayBuffer:async()=>new ArrayBuffer(0)});
-const info=(id,b)=>{const v=new DataView(b.buffer);return {id,name:new TextDecoder().decode(b.subarray(14,14+b[12])),count:v.getUint16(4,true),two:b[6],rev:v.getUint32(60,true).toString(16).padStart(8,'0')};};
+const info=(id,b)=>{const v=new DataView(b.buffer);return {id,name:new TextDecoder().decode(b.subarray(14,14+b[12])),count:v.getUint16(4,true),two:b[6]&1,caps:b[6]>>1&1,rev:v.getUint32(60,true).toString(16).padStart(8,'0')};};
 const used=(t,l)=>{const s=new Set();if(l>20&&l<100)s.add(l-20);if(l>100)s.add(l-100);if(!(l===1||l>100))for(const c of t||'')if(c>='\ue401'&&c<='\ue44f')s.add(c.charCodeAt(0)-0xE400);return s;};
 window.fetch=async(url,opt={})=>{const [p,q]=String(url).split('?'),a=new URLSearchParams(opt.body||q||'');S.calls.push([p,Object.fromEntries(a)]);
  if(p==='/api/font')return J(%FONT%);
@@ -86,7 +89,7 @@ with sync_playwright() as pw:
             page.click('#feSave'); page.wait_for_function("document.getElementById('fontDlg').classList.contains('hidden')&&!FE.saving",timeout=20000)
             page.wait_for_function('RBF.items.length===RBF.data.size-RBF.extra.length')
             return page.evaluate('RBF.items.at(-1).id')
-    start(); page.evaluate("navigate('settings')")
+    start(); page.evaluate("navigate('fonts')")
     assert page.locator('#scrollLayout optgroup').count()==0
     # --- Import, Übersicht, Markierungen ---
     imp('klein.bdf',save=False)
@@ -96,14 +99,38 @@ with sync_playwright() as pw:
     page.select_option('#fePreset','1'); assert page.locator('.fe-cell.miss').count()==0,'Englisch vermisst keine Umlaute'
     page.select_option('#fePreset','0'); shot('1_uebersicht')
     page.click('#feCancel'); assert 'Import abbrechen' in said[-1] and page.evaluate('RBF.items.length')==0
-    ids={n:imp(n,3 if n=='kyrillisch.bdf' else 0) for n in FILES if n!='gross.bdf' or True}
+    ids={n:imp(n,3 if n=='kyrillisch.bdf' else 0) for n in FILES if n!='fest.bdf'}
     assert page.evaluate("[...document.querySelectorAll('#scrollLayout optgroup option')].length")>=len(ids)
     kl,mi,gr,ky=(ids[n] for n in ('klein.bdf','mittel.bdf','gross.bdf','kyrillisch.bdf'))
     assert page.evaluate(f'RBF.items.find(x=>x.id==={gr}).two')==0,'12 px hohe Großbuchstaben: nur einzeilig'
     assert page.evaluate(f'!RBF.data.get({ky}).glyphs.has(65)&&RBF.data.get({ky}).glyphs.has(0x430)'),'Kyrillisch-Auswahl übernimmt kein Latein'
     shot('2_einstellungen')
-    bg=lambda sel: page.evaluate("s=>getComputedStyle(document.querySelector(s)).backgroundColor",sel)
-    assert bg('#rbFontList button[aria-label="Schrift löschen"]')==bg('#clkDelete')!=bg('#rbFontList button[aria-label="Schrift bearbeiten"]'),'Löschen ist rot wie überall'
+    # --- Große Schrift: alles übernehmen, Gruppen, Suche, übergangene Zeichen ---
+    imp('riesig.bdf',save=False); n=page.evaluate('FE.all.length'); assert n>1400
+    assert '2 Emojis und seltene Zeichen' in page.inner_text('#feLeft'),page.inner_text('#feLeft')
+    assert page.evaluate("!FE.glyphs.has(0x4E00)"),'Vorauswahl übernimmt keine anderen Alphabete'
+    page.click('[data-scope=all]'); assert page.locator('.fe-group').count()>=4 and page.locator('.fe-cell').count()==n
+    page.click('.fe-cell[data-cp="19968"]'); assert page.evaluate("FE.glyphs.has(0x4E00)"); page.click('.fe-cell[data-cp="19968"]'); assert not page.evaluate("FE.glyphs.has(0x4E00)")
+    page.evaluate("document.querySelectorAll('#feGrid .fe-group .chip').forEach(b=>{if(b.textContent==='Alle')b.click()})"); assert page.evaluate('feVisible().length')==n
+    page.fill('#feFind','a'); assert set(page.evaluate("[...document.querySelectorAll('.fe-cell')].map(x=>String.fromCodePoint(x.dataset.cp))"))>=set('aAäÄāĂ'); page.fill('#feFind','4E05'); assert page.locator('.fe-cell').count()==1; page.fill('#feFind','')
+    page.fill('#feName','Alles'); page.click('#feSave'); page.wait_for_function("document.getElementById('fontDlg').classList.contains('hidden')&&RBF.items.some(x=>x.name==='Alles')&&RBF.data.has(RBF.items.at(-1).id)")
+    big=page.evaluate('RBF.items.at(-1).id'); assert page.evaluate(f'RBF.data.get({big}).glyphs.size')==n+2 and page.evaluate(f'__S.fonts.get({big}).length')<40000
+    # --- Abstände: feste Breite wie in der Datei, dann selbst festgelegt; nur Großbuchstaben ---
+    imp('fest.bdf',save=False); assert page.is_visible('#feSpaceHint') and page.evaluate("new Set(feVisible().map(c=>FE.glyphs.get(c).adv)).size")==1
+    page.click('[data-space=own]'); page.click('#feGapMore')
+    q=page.evaluate("feVisible().filter(c=>c<48||c>57).map(c=>{const g=FE.glyphs.get(c),a=feSpan(g);return a?[a[0],g.adv-1-a[1]]:null}).filter(Boolean)"); assert all(x==[0,2] for x in q),q[:5]
+    assert page.evaluate("new Set([48,49,50,51,52,53,54,55,56,57].map(c=>FE.glyphs.get(c).adv)).size")==1,'Ziffern gleich breit'
+    assert page.evaluate("FE.glyphs.get(32).adv+FE.space.gap===FE.space.word"),'Wortabstand'
+    page.check('#feCaps'); assert page.locator('.fe-cell[data-cp="97"]').count()==0 and page.locator('.fe-cell[data-cp="65"]').count()==1
+    page.click('#feSave'); page.wait_for_function("document.getElementById('fontDlg').classList.contains('hidden')&&RBF.items.some(x=>x.name==='fest')&&RBF.data.has(RBF.items.at(-1).id)")
+    fe=page.evaluate('RBF.items.at(-1).id'); assert page.evaluate(f'RBF.data.get({fe}).caps')
+    ids['Alles']=big; ids['fest.bdf']=fe
+    # --- Altes Dateiformat bleibt lesbar: dieselben Punkte wie im neuen ---
+    old=page.evaluate("""id=>{const f=RBF.data.get(id),cps=[...f.glyphs.keys()].sort((a,b)=>a-b),n=cps.length,step=38+(f.two?16:0),out=new Uint8Array(64+n*(2+step)),dv=new DataView(out.buffer);
+     out.set([82,66,70,49]);dv.setUint16(4,n,true);out[6]=f.two?1:0;out[7]=f.shift;out[8]=f.cap;out[9]=f.asc;out[10]=f.desc;out[12]=3;out.set([65,108,116],14);
+     cps.forEach((cp,i)=>{const g=f.glyphs.get(cp),o=64+n*2+i*step;dv.setUint16(64+i*2,cp,true);out[o]=g.adv;dv.setInt8(o+1,g.x);for(let y=0;y<16;y++)dv.setUint16(o+6+y*2,g.one[y],true);if(f.two)for(let y=0;y<8;y++)dv.setUint16(o+38+y*2,g.two[y],true);});
+     dv.setUint32(60,RbAnim.crc32(out.subarray(64))>>>0,true);__S.fonts.set(70,out);const a=rbfParse(out,70);return cps.every(c=>JSON.stringify({...a.glyphs.get(c),flags:0})===JSON.stringify({...f.glyphs.get(c),flags:0}));}""",mi); assert old,'RBF1 und RBF2 gleich'
+    page.evaluate('rbFontsLoad()'); page.wait_for_function('RBF.data.has(70)')
     # --- Aufbau der Übersicht, Filter, lange Namen, breite Zeichen, Kurzwahl-Quellen ---
     for w in (320,375,390,1280):
         page.set_viewport_size({'width':w,'height':844}); imp('gross.bdf',save=False)
@@ -113,11 +140,11 @@ with sync_playwright() as pw:
         page.evaluate("FE.glyphs.get(87).adv=32;fePaint()"); page.click('.fe-cell[data-cp="87"]')
         for k in range(2):
             assert page.evaluate("(()=>{const b=document.querySelector('.fe-canvas'),s=getComputedStyle(b);return $('feCanvas').offsetWidth<=b.clientWidth-parseFloat(s.paddingLeft)-parseFloat(s.paddingRight)+.5&&b.getBoundingClientRect().right<=innerWidth-13})()"),('Zeichenfeld zu breit',w)
-            page.evaluate("FE.g.one.add('20,5');feGlyphPaint()")
+            page.evaluate("FE.g.one.add('20,5');FE.win=null;feGlyphPaint()")
         assert page.evaluate("getComputedStyle($('feFootGlyph')).borderTopWidth")=='1px'
         page.click('#feDrop'); page.click('#feCancel')
         page.evaluate("RBF.items[0].name0=RBF.items[0].name;RBF.items[0].name='Ein ziemlich langer Schriftname 16 Pixel';rbFontListPaint()")
-        assert page.evaluate("(()=>{const n=document.querySelector('#rbFontList strong');return n.scrollWidth<=n.clientWidth&&!document.querySelector('#rbFontSection .lib-name')})()"),'langer Name bricht um'
+        assert page.evaluate("(()=>{const n=document.querySelector('#rbFontList strong');return n.scrollWidth<=n.clientWidth})()"),'langer Name bricht um'
         page.evaluate("RBF.items[0].name=RBF.items[0].name0;rbFontListPaint();v42OpenShortcut(1)"); page.wait_for_selector('#v42ShortcutDialog:not(.hidden)')
         q=page.evaluate("[...document.querySelectorAll('#v42Sources button')].map(b=>{const r=b.getBoundingClientRect();return [Math.round(r.top),Math.round(r.right),b.scrollWidth>b.clientWidth]})")
         rows=[sum(1 for x in q if x[0]==t) for t in sorted({x[0] for x in q})]; assert rows==([5] if w==1280 else [3,2]) and not any(x[2] for x in q),(w,q)
@@ -126,7 +153,7 @@ with sync_playwright() as pw:
         if w<1280: assert abs((z[3][0]+z[4][1])-(z[0][0]+z[2][1]))<1 and abs((z[4][0]-z[3][1])-(z[1][0]-z[0][1]))<1,('zweite Reihe mittig, gleicher Abstand',w,z)
         page.evaluate("$('v42ShortcutDialog').classList.add('hidden')")
     page.set_viewport_size({'width':390,'height':844})
-    assert page.evaluate("$('v42SettingsBackup').textContent.includes('nicht automatisch überschrieben')"),'Importhinweis steht im Abschnitt'
+    assert page.evaluate("$('v42SettingsBackup').textContent.includes('Alle Inhalte als JSON')&&$('v42SettingsBackup').contains($('v42BackupFooter'))"),'Backup-Knöpfe stehen im Abschnitt'
     # --- Zeichen bearbeiten: fehlendes Ä aus A, abgeschnittenes Ö zweizeilig ---
     page.evaluate(f'feEdit({mi})'); page.click('#feView [data-view=two]')
     cut=page.evaluate("[...document.querySelectorAll('.fe-cell.cut')].map(x=>String.fromCodePoint(x.dataset.cp)).join('')")
@@ -149,28 +176,31 @@ with sync_playwright() as pw:
     page.fill('#feAdd','¥'); page.click('#feAddBtn'); assert page.evaluate('FE.cp')==0xA5
     page.click('#feTake'); assert page.evaluate("!FE.glyphs.has(0xA5)"),'leer wird nicht übernommen'
     box=page.locator('#feCanvas').bounding_box(); cell=page.evaluate('FE.cell')
-    page.mouse.move(box['x']+1.5*cell,box['y']+1.5*cell); page.mouse.down(); page.mouse.move(box['x']+1.5*cell,box['y']+4.5*cell,steps=8); page.mouse.up()
+    x0=page.evaluate('FE.b.x0'); page.mouse.move(box['x']+(1.5-x0)*cell,box['y']+1.5*cell); page.mouse.down(); page.mouse.move(box['x']+(1.5-x0)*cell,box['y']+4.5*cell,steps=8); page.mouse.up()
     assert page.evaluate('FE.g.two.size')==4,page.evaluate('FE.g.two.size')
     page.click('#feTake'); assert page.evaluate("FE.glyphs.get(0xA5).one.size===4&&FE.glyphs.get(0xA5).two.size===4"),'andere Darstellung abgeleitet'
     page.fill('#feName','Eigene Mischung'); page.evaluate("window.__S.fail='Speicher voll'"); page.click('#feSave'); page.wait_for_function('!FE.saving')
     assert page.locator('#fontDlg:not(.hidden)').count()==1,'nach Fehler bleibt der Entwurf offen'
-    page.click('#feSave'); page.wait_for_function("document.getElementById('fontDlg').classList.contains('hidden')"); page.wait_for_function("RBF.items.some(x=>x.name==='Eigene Mischung')&&RBF.data.has(RBF.items.at(-1).id)")
-    me=page.evaluate('RBF.items.at(-1).id')
+    page.click('#feSave'); page.wait_for_function("document.getElementById('fontDlg').classList.contains('hidden')"); page.wait_for_function("RBF.data.has(RBF.items.find(x=>x.name==='Eigene Mischung')?.id)")
+    me=page.evaluate("RBF.items.find(x=>x.name==='Eigene Mischung').id")
     page.evaluate(f'feEdit({me})'); assert page.evaluate('FE.glyphs.get(0xA5).one.size')==4; page.click('#feCancel')
     # --- Zusatzzeichen für eingebaute Schriften ---
-    for i,ch in ((101,'¥'),(102,'ñ'),(103,'¥')):
-        page.evaluate(f'feExtra({i})'); page.fill('#feAdd','A'); page.click('#feAddBtn'); assert page.evaluate('FE.glyphs.size')==0,'vorhandene Zeichen bleiben gesperrt'
+    for i,key,ch in ((101,'normal','¥'),(102,'bold','ñ'),(103,'eng','¥')):
+        page.evaluate(f'feExtra("{key}")'); n0=page.locator('.fe-cell.locked').count(); assert n0>60; page.click('.fe-cell.locked'); assert page.locator('#feGlyph.hidden').count()==1,'eingebaute Zeichen sind gesperrt'
+        page.fill('#feAdd','A'); page.click('#feAddBtn'); assert page.evaluate('FE.glyphs.size')==0,'vorhandene Zeichen bleiben gesperrt'
         page.fill('#feAdd',ch); page.click('#feAddBtn'); assert page.evaluate('FE.cp')==ord(ch)
-        box=page.locator('#feCanvas').bounding_box(); cell=page.evaluate('FE.cell')
-        for x,y in ((0,1),(1,2),(4,0),(2,5)): page.mouse.click(box['x']+(x+.5)*cell,box['y']+(y+.5)*cell)
+        box=page.locator('#feCanvas').bounding_box(); cell=page.evaluate('FE.cell'); x0,ky=page.evaluate('[FE.b.x0,feTall()]'); assert ky==(2 if key=='eng' else 1)
+        for x,y in ((0,1),(1,2),(4,0),(2,5)): page.mouse.click(box['x']+(x-x0+.5)*cell,box['y']+(y+.5)*cell*ky)
         if i==101: shot('4_zusatzzeichen')
         page.click('#feTake'); page.click('#feSave'); page.wait_for_function("document.getElementById('fontDlg').classList.contains('hidden')"); page.wait_for_function(f'RBF.data.has({i})')
     assert page.evaluate("!!originalFonts.normal[0xA5]&&!!originalFonts.bold[0xF1]&&!!font[0xA5]")
+    page.evaluate("feExtra('mini')"); assert page.locator('.fe-cell[data-cp="97"]').count()==0 and page.locator('.fe-cell.own[data-cp="165"]').count()==1,'Mini zeigt Großbuchstaben und dieselben eigenen Zeichen'; page.click('#feCancel')
     # --- Dateien für den Firmware-Code ---
     for i,d in page.evaluate('[...__S.fonts].map(([i,b])=>[i,btoa(String.fromCharCode(...b))])'): (fonts/f'f{i}.rbf').write_bytes(base64.b64decode(d))
     names={i:n for n,i in ids.items()}
     texts=[]
-    for i in [*ids.values(),me]:
+    texts+=[(20+big,'一丁 倀 Žluťoučký Ж 4E',''),(20+fe,'Klein GROSS ß 12:41 i','')]
+    for i in [*ids.values(),me,70]:
         one,two=20+i,100+i; can=page.evaluate(f'RBF.items.find(x=>x.id==={i}).two')
         ex='Привет Мир ёЁ' if i==ky else 'Größe Ägypten yp'
         texts+=[(one,ex,''),(one,'Fehlt: \u4e2d ¥ “x” ‘y’ a–b',''),(one,'Ab❤️c 🌹d '+M(3)+'Rot'+M(0)+' '+chr(0x99)+'Fett'+chr(0x9c)+' Q',''),(one,'Ein langer Text, der weit über die Tafel hinausläuft und gestreamt wird, damit jedes Stück geprüft ist. '*3+ex,'')]
@@ -183,7 +213,7 @@ with sync_playwright() as pw:
             bad+=1; print('ABWEICHUNG',l,names.get((l-20) if l<100 else l-100),repr(a[:30]),fw[0],web['w'])
             for y in range(16): print(fw[1+y],web['rows'][y])
     np=0
-    for i in [*ids.values(),me]:
+    for i in [*ids.values(),me,70]:
         for al in (0,1,2):
             for l in ([20+i,100+i] if page.evaluate(f'RBF.items.find(x=>x.id==={i}).two') else [20+i]):
                 a,t=('Жук','мир') if i==ky else ('Äy'+M(3)+'b','Üß')
@@ -193,6 +223,7 @@ with sync_playwright() as pw:
     # wenig Heap: Schriften werden verdrängt, das Bild bleibt gleich
     mix='a'+F(kl)+'b'+F(mi)+'c'+F(gr)+'d'+F(kl)+'e'
     assert host('render','3','4','6',hx(mix),'')==host('render','3','4','6',hx(mix),'',env={'RB_HEAP':'9000'})
+    page.evaluate('__S.fonts.delete(70);rbFontsLoad()'); page.wait_for_function('!RBF.data.has(70)')
     # --- Text mit eigener Schrift: Editor hin und zurück, Bibliothek, Löschen ---
     page.evaluate("navigate('editor');setTab('scroll')")
     page.fill('#scrollText','Hallo Welt'); page.select_option('#scrollLayout',str(20+gr))
@@ -204,7 +235,13 @@ with sync_playwright() as pw:
     page.evaluate("api('/api/library/save',{...libraryReadEditor(),name:'Mit Schrift'}).then(()=>refreshLibrary())"); page.wait_for_function('libraryItems.length===1&&libraryItems[0].fonts.length===2')
     backup=page.evaluate('v42Backup(null)'); assert backup['schema']==4 and len(backup['fonts'])==len(ids)+1+3
     only=page.evaluate("v42Backup(null,{library:true})"); assert sorted(x['id'] for x in only['fonts'])==sorted([kl,gr]),'nur gebrauchte Schriften'
-    page.evaluate(f"rbFontDelete(RBF.items.find(x=>x.id==={kl}))"); page.wait_for_function(f"!RBF.items.some(x=>x.id==={kl})")
+    # --- Einzelne Zeichen löschen: warnt, wo sie gebraucht werden ---
+    page.evaluate("navigate('fonts')"); page.evaluate(f'feEdit({kl})'); page.click('#feMark'); assert page.is_disabled('#feSave')
+    page.click('.fe-cell[data-cp="72"]'); page.click('.fe-cell[data-cp="90"]'); assert page.inner_text('#feInfo')=='2 markiert'; page.click('#feMarkDel'); page.wait_for_function('!FE.marks')
+    assert 'Mit Schrift' in said[-1] and 'Kästchen' in said[-1] and page.evaluate('!FE.glyphs.has(72)&&!FE.glyphs.has(90)')
+    page.click('#feCancel'); assert page.evaluate(f'RBF.data.get({kl}).glyphs.has(72)'),'ohne Speichern bleibt alles'
+    page.evaluate(f'feEdit({kl})'); assert page.is_visible('#feDelete')
+    page.evaluate(f"$('feDelete').click()"); page.wait_for_function(f"!RBF.items.some(x=>x.id==={kl})")
     assert 'Mit Schrift' in said[-1] and page.evaluate('rbItemGone(libraryItems[0])')
     page.evaluate("navigate('library');librarySelected=libraryItems[0].id;renderLibrary()")
     assert page.is_disabled('#libSend') and 'Schrift fehlt' in page.inner_text('#libList'); shot('6_defekt')
@@ -221,7 +258,7 @@ with sync_playwright() as pw:
     for body,word in ((bdf('hoch',14,4,12,ASCII),'18 Pixel hoch'),('kein bdf','keine BDF')):
         page.set_input_files('#rbFontFile',{'name':'x.bdf','mimeType':'text/plain','buffer':body.encode()}); page.wait_for_function("w=>document.getElementById('status').textContent.includes(w)",arg=word); assert page.locator('#fontDlg:not(.hidden)').count()==0
     # Seite passt in die Breite (kein seitliches Scrollen)
-    page.evaluate("navigate('settings')"); imp('gross.bdf',save=False); assert page.evaluate("$('feBody').scrollWidth<=$('feBody').clientWidth"); page.click('#feCancel')
+    page.evaluate("navigate('fonts')"); imp('gross.bdf',save=False); assert page.evaluate("$('feBody').scrollWidth<=$('feBody').clientWidth"); page.click('#feCancel')
     # --- Hochformat-Hinweis: quer gehaltenes Handy ja, Frame-Editor, Hochformat mit Tastatur, Tablet und Laptop nein ---
     turn=lambda: page.evaluate("getComputedStyle($('rbTurn')).display")!='none'
     for (w,hh),want in (((844,390),True),((932,430),True),((667,375),True),((390,844),False),((390,330),False),((1180,820),False),((820,1180),False)):
@@ -230,4 +267,4 @@ with sync_playwright() as pw:
     desk=b.new_context(viewport={'width':844,'height':390}).new_page(); desk.set_content(html); assert desk.evaluate("getComputedStyle(document.getElementById('rbTurn')).display")=='none','schmales Laptopfenster'
     assert not errs,errs
     b.close(); shutil.rmtree(tmp,ignore_errors=True)
-print(f'PASS Schriften: {len(ids)} Dateien importiert, {len(texts)} Texte und {np} Seiten pixelgleich mit dem Firmware-Code, Editor, Zusatzzeichen, Löschen und Backup geprüft.')
+print(f'PASS Schriften: {len(ids)-1} Dateien importiert, {len(texts)} Texte und {np} Seiten pixelgleich mit dem Firmware-Code, Editor, Zusatzzeichen, Löschen und Backup geprüft.')

@@ -67,8 +67,8 @@ with sync_playwright() as pw:
     page.fill('#clkLine1', ''); page.click('#clkHolders button >> nth=0'); check(page.input_value('#clkLine1') == '{h}', 'Knopf „Stunde“ fuegt weiter {h} ein')
     page.fill('#clkLine1', '{h}:{m}')
     check(page.locator('#clkLead option').all_inner_texts() == ['mit führender Null', 'ohne führende Null'], 'fuehrende Null ohne Klammern')
-    info = page.inner_text('#clkInfo'); check('Nach 30 Minuten schaltet sich die Tafel aus.' in info and len(info) < 170, f'kurzer Laufzeittext: {info}')
-    page.fill('#clkMinutes', '79'); check('Nach 79 Minuten' in page.inner_text('#clkInfo'), 'Text folgt der Laufzeit'); page.fill('#clkMinutes', '5')
+    info = page.inner_text('#clkInfo'); check('Start zur nächsten erreichbaren vollen Minute' in info and 'Danach schaltet sich die Tafel aus.' in page.inner_text('#clkPanel') and len(info) < 180, f'kurzer Laufzeittext: {info}')
+    page.fill('#clkMinutes', '79'); check('38' in page.inner_text('#clkInfo'), 'Text folgt der Laufzeit'); page.fill('#clkMinutes', '5')
     page.click('[data-clk-align="0"]'); check('Zentriert' not in page.inner_text('#clkInfo'), 'Hinweis zum Springen nur bei zentriert')
     page.fill('#clkName', 'Test')
     c = page.evaluate("[getComputedStyle(document.getElementById('clkSave')).backgroundColor,getComputedStyle(document.querySelector('[data-clk-fmt].active')).backgroundColor]")
@@ -97,7 +97,7 @@ with sync_playwright() as pw:
     # Kurzwahl: beim Vorbereiten gesperrt wie alle anderen, rot und bedienbar erst in der Wartezeit
     page.evaluate("Date.now=window.__D;navigate('home')"); page.wait_for_timeout(300)
     page.evaluate("()=>{RB_CLK.designs=[Object.assign(clkDesign(),{id:2,n:'Uhr A'})];RB_CLK.loaded=true;v42Shortcuts[0]={type:5,id:2,label:''};libShortcutsDraw();window.__api=[];animUploadPayload=()=>new Promise(r=>{window.__upDone=r;});}")
-    ST = "()=>{const b=document.querySelector('.shortcut[data-shortcut=\"1\"]');return {red:b.classList.contains('rb-clk-cancel'),locked:rbTxBlocked(b),cancel:!!RB_CLK.cancel,pill:document.querySelector('.rb-tx-pill').innerText,btn:clkEl('Cancel').disabled}}"
+    ST = "()=>{const b=document.querySelector('.shortcut[data-shortcut=\"1\"]');return {red:b.classList.contains('rb-clk-cancel'),locked:rbTxBlocked(b),cancel:!!RB_CLK.cancel,pill:document.querySelector('.rb-tx-pill').innerText,btn:!clkEl('Send').classList.contains('rb-stop')||clkEl('Send').disabled}}"
     page.evaluate("()=>{clkRunDesignId(2);}"); page.wait_for_timeout(400); r = page.evaluate(ST)
     check(not r['red'] and r['locked'] and r['btn'] and 'vorbereitet' in r['pill'], f'Vorbereiten: Kachel inaktiv wie die anderen, Abbrechen gesperrt: {r}')
     page.evaluate("()=>{clkRunDesignId(2);}"); check(not page.evaluate('RB_CLK.cancel'), 'Antippen beim Vorbereiten bricht nichts ab')

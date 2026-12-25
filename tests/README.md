@@ -1,6 +1,6 @@
 # Offline-Tests
 
-**Aktuell: v0.9.0.1-dev** (Abschnitt „v0.6.0.0-dev bis v0.9.0.1-dev“ unten). **Die Tests älterer Versionen sind nicht mehr im Repo (sie liegen in der Git-Geschichte); die Abschnitte unten nennen sie nur als Geschichte.** Hauptprüfung: `python tests/test_build_0804.py` (`RB_SKIP_DOCS=1` überspringt die Doku-Prüfung). Browsertests: `python tests/test_browser_<name>_0804.py` (Playwright mit Chromium); Hosttests: `python tests/host_<name>_0804.py` (g++). `decl_order.py` und `arduino_prototypes.py` erwarten den Pfad der `.ino` als Argument.
+**Aktuell: v0.9.1-dev** (Abschnitt „v0.6.0.0-dev bis v0.9.1-dev“ unten). **Die Tests älterer Versionen sind nicht mehr im Repo (sie liegen in der Git-Geschichte); die Abschnitte unten nennen sie nur als Geschichte.** Hauptprüfung: `python tests/test_build_0804.py` (`RB_SKIP_DOCS=1` überspringt die Doku-Prüfung). Browsertests: `python tests/test_browser_<name>_0804.py` (Playwright mit Chromium); Hosttests: `python tests/host_<name>_0804.py` (g++). `decl_order.py` und `arduino_prototypes.py` erwarten den Pfad der `.ino` als Argument.
 
 - `python tests/test_build_4253.py`: prüft Version, Schema-Konstanten, gzip/ETag, JavaScript/C++-Syntax und JSON-Chunks. Enthält Regressionen auf die sieben `<span>`-Menülabels, bereits gerenderte Kurzwahl-SVGs und den initialen Home-Zustand.
 - `python tests/browser_hotfix_smoke.py`: prüft mit einem headless Chromium und simulierten lokalen APIs die sichtbare Startansicht, den Ladezustand, das Hauptmenü und den Wechsel Home ↔ Texteditor.
@@ -23,7 +23,9 @@ Der Browser-Test erfordert Playwright und Chromium; Arduino-Boardpaket und reale
 
 `python tests/test_0431.py` prüft die JavaScript-Syntax, HTML/gzip-/ETag-Konsistenz, die korrigierte Versionskennung, den entkoppelten Diagnose-TXT-Download und die interaktive Darstellung in drei Chromium-Mobilgrößen. Der Stream-Puffer wurde außerdem separat mit einem Host-C++-Test kompiliert. Dies ersetzt **keinen Arduino-Gesamtcompile** und keinen Heap-/BLE-Test auf dem ESP32.
 
-## v0.6.0.0-dev bis v0.9.0.1-dev (3.11.2026 bis 24.12.2026)
+## v0.6.0.0-dev bis v0.9.1-dev (3.11.2026 bis 25.12.2026)
+
+- **Neu in 0.9.1:** Ordner `firmware/RavestickBoard_v0_9_1`; `test_browser_neu_0910.py` prüft, dass die Vorschau beim Scrollen höchstens einmal die Größe wechselt, dazu Drehen, Farben, frei einstellbare Abstände und die Testseite `/test`; `host_countdown_0910.py` zeichnet alle Frames des Countdowns mit dem echten Code. `test_browser_fonts_0900.py` prüft das Format RBF2 (große Schriften, Suche, Löschen, alte Schriften).
 
 - **Neu in 0.9.0.1:** Ordner `firmware/RavestickBoard_v0_9_0_1`; `test_browser_fonts_0900.py` misst zusätzlich bei vier Breiten Reihenfolge und Filter der Zeichenübersicht, Zeichenfeld, Fußleiste, lange Schriftnamen, Löschfarbe und das Raster der Kurzwahl-Quellen.
 

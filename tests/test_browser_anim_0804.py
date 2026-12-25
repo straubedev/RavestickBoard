@@ -12,7 +12,7 @@ SHOTS = Path(sys.argv[1]) if len(sys.argv) > 1 else None
 html = (ROOT / 'web/index.html').read_text(encoding='utf8')
 src = (ROOT / 'tests/test_browser_0804.py').read_text(encoding='utf8')
 # Schrift und Basis-Mock aus dem Haupt-Browsertest uebernehmen (dort ebenfalls aus dem Sketch gelesen)
-ino = next((ROOT / 'firmware').glob('RavestickBoard_v0_9_0_1/*.ino')).read_text(encoding='utf8')
+ino = next((ROOT / 'firmware').glob('RavestickBoard_v0_9_1/*.ino')).read_text(encoding='utf8')
 blk = ino[ino.index('static const Glyph FONT[] = {'):]; blk = blk[:blk.index('};')]
 font = {}
 for m in re.finditer(r"\{\s*(?:'(\\?.)'|(0x[0-9A-Fa-f]+|\d+))\s*,\s*\{([^}]*)\}\s*\}", blk):
@@ -126,7 +126,7 @@ with sync_playwright() as pw:
 
     # 1) Menue
     labels = page.evaluate("[...document.querySelectorAll('#mainMenu [data-nav],#v42ReloadMenu')].map(b=>b.textContent.trim())")
-    check(labels == ['Kurzwahl', 'Texteditor', 'Bibliothek', 'Programme', 'Animationen', 'Uhrzeit', 'Ambiente', 'Diagnose', 'Einstellungen', 'Webinterface neu laden'], f'Menü {labels}')
+    check(labels == ['Kurzwahl', 'Texteditor', 'Bibliothek', 'Programme', 'Animationen', 'Uhrzeit', 'Schriften', 'Ambiente', 'Diagnose', 'Einstellungen', 'Webinterface neu laden'], f'Menü {labels}')
     check(page.evaluate("[...document.querySelectorAll('#mainMenu button')].every(b=>b.querySelector('svg.rb-lucide'))"), 'jeder Menüpunkt hat ein Icon')
     page.evaluate("showMenu(true)"); page.locator('#mainMenu [data-nav=animations]').click()
     check(page.locator('#view-animations').is_visible() and page.locator('#view-library').is_hidden(), 'Ansicht Animationen')
@@ -149,7 +149,7 @@ with sync_playwright() as pw:
     page.wait_for_function("!document.getElementById('animAdjust').classList.contains('hidden')", timeout=10000)
     page.wait_for_function("document.getElementById('animInfo').textContent.includes('Frames')")
     check(page.input_value('#animName') == 'Balkentest' and page.input_value('#animMs') == '120' and page.input_value('#animTo') == '3', f'Vorbelegung {page.input_value("#animName")} {page.input_value("#animMs")} {page.input_value("#animTo")}')
-    check('GIF 64 × 16, 3 Bilder' in page.inner_text('#animSrcInfo'), page.inner_text('#animSrcInfo'))
+    check('GIF 64 × 16, 3 Frames' in page.inner_text('#animSrcInfo'), page.inner_text('#animSrcInfo'))
     info = page.inner_text('#animInfo'); check(info.startswith('3 Frames · 120 ms je Frame') and 'Übertragung' in info, info)
     check(page.locator('#animSave').is_enabled() and page.locator('#animErr').inner_text() == '', 'Speichern frei')
     check(page.evaluate("document.getElementById('animImpPreview').width")==512, 'Vorschauleinwand')
@@ -242,18 +242,18 @@ with sync_playwright() as pw:
     page.locator('#animImport').click()
     page.set_input_files('#animFileGif', files=[{'name': 'viele.gif', 'mimeType': 'image/gif', 'buffer': mb.getvalue()}])
     page.wait_for_function("!document.getElementById('animAdjust').classList.contains('hidden')", timeout=15000); page.wait_for_timeout(500)
-    check('100 Bilder sind zu viel' in page.inner_text('#animErr') and page.locator('#animSave').is_disabled() and page.locator('#animSaveSend').is_disabled(), f'zu viele Bilder: {page.inner_text("#animErr")}')
+    check('100 Frames sind zu viel' in page.inner_text('#animErr') and page.locator('#animSave').is_disabled() and page.locator('#animSaveSend').is_disabled(), f'zu viele Bilder: {page.inner_text("#animErr")}')
     check(page.locator('#animReduce').is_visible(), 'Verteilen-Knopf sichtbar')
     page.locator('#animReduce').click(); page.wait_for_timeout(400)
     check(page.input_value('#animStep') == '2' and page.inner_text('#animErr') == '' and page.locator('#animSave').is_enabled() and page.locator('#animReduce').is_hidden(), 'Schritt 2 -> 50 Bilder')
     check(page.inner_text('#animInfo').startswith('50 Frames'), page.inner_text('#animInfo'))
     page.fill('#animStep', '1'); page.fill('#animTo', '79'); page.wait_for_timeout(400)
     check(page.inner_text('#animErr') == '' and page.inner_text('#animInfo').startswith('79 Frames'), '79 Bilder erlaubt')
-    page.fill('#animTo', '80'); page.wait_for_timeout(400); check('80 Bilder sind zu viel' in page.inner_text('#animErr'), '80 Bilder abgelehnt')
+    page.fill('#animTo', '80'); page.wait_for_timeout(400); check('80 Frames sind zu viel' in page.inner_text('#animErr'), '80 Bilder abgelehnt')
     page.fill('#animTo', '79'); page.check('#animPing'); page.wait_for_timeout(400)
     check('zu viel' in page.inner_text('#animErr'), 'Hin und zurück sprengt die Grenze')
     page.uncheck('#animPing'); page.fill('#animTo', '1'); page.wait_for_timeout(400)
-    check('Mindestens 2 Bilder' in page.inner_text('#animErr') and page.locator('#animSave').is_disabled(), '1 Bild genügt nicht')
+    check('Mindestens 2 Frames' in page.inner_text('#animErr') and page.locator('#animSave').is_disabled(), '1 Bild genügt nicht')
     # 79 Bilder speichern: Upload in Stuecken (30363 B = 26 Stuecke), Fortschritt, dann senden
     page.fill('#animTo', '79'); page.fill('#animMs', '8'); page.wait_for_timeout(400)
     page.evaluate("window.__anim.puts.length=0")

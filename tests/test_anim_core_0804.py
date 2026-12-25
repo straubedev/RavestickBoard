@@ -217,7 +217,7 @@ check(abs(o[1]['w'] - 2 * max(128, 64 * 4) / 128) < 1e-9, f'clamp gross {o[1]}')
 check(o[2] == {'cx': .2, 'cy': .3, 'w': .5}, 'clamp laesst gueltige Werte unveraendert')
 
 o = node("process.stdout.write(JSON.stringify({a:R.uploadSeconds(79),b:R.uploadSeconds(16)}))")
-check(53 < o['a'] < 57 and 10 < o['b'] < 14, f'Uebertragungsdauer-Schaetzung {o}')
+check(36 < o['a'] < 40 and 8.5 < o['b'] < 11, f'Uebertragungsdauer-Schaetzung {o}')
 
 # --- v0.6.1.4: CRC-32 (gleich zlib) und Laengenpruefung beim Auspacken -------------------------------------------
 rnd = random.Random(7)

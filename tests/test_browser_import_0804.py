@@ -130,7 +130,7 @@ with sync_playwright() as pw:
     # ================= Zeichen-Editor =================
     page.evaluate("animShowImport()"); page.click('#animDrawNew'); page.wait_for_timeout(500)
     check(page.locator('#adNew').is_visible() and page.locator('#adAdd').is_visible(), 'Neu und Duplizieren sichtbar')
-    check(page.locator('#adAdd').get_attribute('title') == 'Aktuelles Bild duplizieren' and page.locator('#adNew').get_attribute('title').startswith('Neues leeres Bild'), 'Beschriftungen')
+    check(page.locator('#adAdd').get_attribute('title') == 'Aktuelles Frame duplizieren' and page.locator('#adNew').get_attribute('title').startswith('Neues leeres Frame'), 'Beschriftungen')
     page.evaluate("AD.frames[AD.cur][5]=4;AD.frames[AD.cur][70]=2;adRebuildStrip();adDraw()")
     n0 = page.evaluate("AD.frames.length")
     page.click('#adAdd'); page.wait_for_timeout(150)

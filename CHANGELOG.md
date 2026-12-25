@@ -2,6 +2,25 @@
 
 # RavestickBoard · Versionsgeschichte / Changelog
 
+## v0.9.1-dev – Schriftbereich, große Schriften, schnelleres Senden, Drehen, Texte und Farben (25.12.2026)
+
+- **Anlass:** Hardwaretest 0.9.0.1 und Livetest der Tafelbefehle vom 25.12.2026, Paket 2 aus `docs/UI_FEINSCHLIFF.md`. 0.9.0.1 ist Rückfallversion.
+- **Menüpunkt „Schriften“:** Liste aller Schriften mit Vorschau; Antippen zeigt alle Zeichen, nach Gruppen und mit Suche. Mini und Engschrift stehen getrennt, die Engschrift wird doppelt hoch gezeigt wie auf der Tafel.
+- **Zeichenvorrat:** keine Grenze von 255 Zeichen mehr, „Alle der Datei“ übernimmt alles bis U+FFFF. Ein Bericht nennt, was nicht übernommen wurde. In eigenen Schriften lassen sich Zeichen oder Gruppen löschen, mit Warnung, wenn Texte sie benutzen.
+- **Abstände beim Import:** „Wie in der Datei“ (Voreinstellung) oder „Selbst festlegen“: zwischen Zeichen 0 bis 16 Pixel, zwischen Wörtern bis 32 Pixel, Ziffern auf Wunsch gleich breit.
+- **„Nur Großbuchstaben“** je Schrift.
+- **Speicherformat RBF2:** gepackte Zeichen, gleiche nur einmal. Im RAM liegt je Schrift nur jeder 32. Zeichencode. Alte Schriften (RBF1) und Backups bleiben lesbar; ältere Firmware liest RBF2 nicht.
+- **Schriftabruf mit Heap-Schutz:** Unter 26.000 Byte freiem Speicher wartet der Abruf (in 0.9.0.1 fiel der Heap auf 8.024 Byte).
+- **Senden:** Die feste Pause von 60 ms nach jedem bestätigten Paket entfällt (gemessen: 16 Frames in 9,1 statt 12,3 Sekunden). Meldet die Tafel einen Prüfsummenfehler, wird das Paket bis zu zweimal wiederholt, jetzt bei allen Inhalten. Die Uhr rechnet mit den kürzeren Zeiten.
+- **Drehen:** Einstellungen, LED-Tafel, „Normal“ und „180° gedreht“ (Befehl `0x0C`, Route `/api/rotate`). Die Tafel merkt sich das selbst, auch ohne Strom.
+- **Uhr:** „Uhr senden“ über die volle Breite, in der Wartezeit wird daraus „Abbrechen“.
+- **Einstellungen:** WLAN-Puffer, WLAN-Sicherheit und Animationstest unter „Erweiterte Einstellungen“.
+- **Texte:** gekürzt; ein Einzelbild einer Animation heißt überall „Frame“; Hinweise nur, wenn sie zutreffen.
+- **Farben:** eine Vorschaupalette für Texte und Animationen, Löschen, Rahmen und Auswahl aus gemeinsamen Farbwerten.
+- **Korrekturen aus dem Hardwaretest:** Vorschau in Uhr und Texteditor wackelt beim Scrollen nicht mehr, Rahmen und Ecken der Vorschau sind vollständig, keine weiche Kante auf Kurzwahl-Kacheln ohne Überstand. Bei 320 Pixel Breite passt das Bedienfeld wieder in den Bildschirm.
+- **Testseite** `http://192.168.4.1/test` (nur Entwicklungsbuild, nicht im Menü): Countdown als Animation mit Messung und Protokoll.
+- **Geprüft (am Rechner):** Compile (1.692.657 Byte, 80 %; globale Variablen 81.992 Byte); alle Tests; neu `test_browser_neu_0910.py`, `host_countdown_0910.py`. Nicht geprüft: Tafel, iPhone/Safari.
+
 ## v0.9.0.1-dev – Korrekturen der Oberfläche nach dem Design-Review (24.12.2026)
 
 - **Anlass:** unabhängiges Review des Quelltexts von 0.9.0 (35 Punkte), im Browser nachgemessen. Umgesetzt sind nur die bestätigten Fehler; der Rest steht in `docs/UI_FEINSCHLIFF.md`. 0.9.0 wurde nicht geflasht.

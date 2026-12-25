@@ -438,14 +438,26 @@ Siehe [`ROADMAP.md`](ROADMAP.md) und [`THEMENSPEICHER.md`](THEMENSPEICHER.md): e
 
 **Webinterface:** v0.3.1 hatte im HTML des Symbol-Overlays einen fehlenden schließenden `</div>`-Tag. Dadurch wurden Status und Diagnose als weitere Flex-Kinder im Overlay angeordnet, was den schmalen, unlesbaren Dialog sowie überlagernde Statusfelder erklärt. In v0.3.2 ist die Hierarchie korrigiert und mit einem emulierten 375-Pixel-Mobilviewport auf eine 351-Pixel-Dialogbreite geprüft. Dies ist ein Browser-Smoketest, noch kein Test in mobilem Safari. Der Browserentwurf bleibt auf dem Endgerät in `localStorage`, NVS-Blockseiten auf dem ESP32.
 
-## Eigene Schriften (0.9.0)
+## Eigene Schriften (Format RBF2 seit 0.9.1)
 
-**Datei:** `/rb-font/f<Nr.>.rbf`, Aufbau im Kopf von `RavestickBoard_Font.h`: 64 Byte Kopf, Zeichencodes aufsteigend (je 2 Byte), je Zeichen 38 Byte (einzeilig) oder 54 Byte (auch zweizeilig). Der Code `0xFFFF` ist das Ersatzzeichen: `DEFAULT_CHAR` oder U+FFFD der BDF, sonst ein Kästchen.
+**Datei:** `/rb-font/f<Nr.>.rbf`, Aufbau im Kopf von `RavestickBoard_Font.h`: 64 Byte Kopf, Verzeichnis mit 5 Byte je Zeichen (Code aufsteigend, Stelle im Datenteil), Datenteil mit Laufweite, Versatz, Ausschnitt und dicht gepackten Punkten. Gleiche Zeichen teilen sich eine Stelle. Eine eigene zweizeilige Fassung steht nur da, wo sie abweicht. Dahinter Zusatzangaben für die Oberfläche (Herkunft der Schrift), die Firmware übergeht sie. Der Code `0xFFFF` ist das Ersatzzeichen: `DEFAULT_CHAR` oder U+FFFD der BDF, sonst ein Kästchen. Dateien im Format RBF1 (0.9.0) bleiben lesbar.
 
 **Nummern:** 1 bis 79 importierte Schriften, 101 bis 103 Zusatzzeichen (Original Normal, Original Fett, 5x7 für Engschrift und Mini). Schriftdarstellung `20 + Nr.` einzeilig, `100 + Nr.` zweizeilig (5 bleibt der Blocktext). Schriftmarke im Text: U+E400 + Nr., 3 Byte. Die zuletzt vergebene Nummer steht in `/rb-font/next.bin`.
 
-**Lage:** Einzeilig steht die ganze Zeilenhöhe mittig in den 16 Zeilen, bei ungeradem Rest kommt die Leerzeile nach unten. Zweizeilig liegt die Grundlinie der ersten Zeile in Zeile 6; die zweite Zeile folgt im Abstand Großbuchstabenhöhe + 2, höchstens 8. Der Abstand zwischen Zeichen steckt in der Laufweite, Symbole behalten ihren eigenen.
+**Lage:** Einzeilig steht die ganze Zeilenhöhe mittig in den 16 Zeilen, bei ungeradem Rest kommt die Leerzeile nach unten. Zweizeilig liegt die Grundlinie der ersten Zeile in Zeile 6; die zweite Zeile folgt im Abstand Großbuchstabenhöhe + 2, höchstens 8. Der Abstand zwischen Zeichen steckt in der Laufweite (höchstens 32), Symbole behalten ihren eigenen.
 
-**Speicher:** Je benutzter Schrift liegen nur Codes und Laufweiten im RAM (3 Byte je Zeichen, höchstens 771 Byte), dazu ein Zwischenspeicher für 20 Zeichen. Unter 24.000 Byte freiem Heap wird vor dem Laden die am längsten unbenutzte Schrift freigegeben.
+**Speicher:** Je benutzter Schrift liegt nur jeder 32. Code im RAM (bei 4.415 Zeichen 276 Byte), dazu gemeinsam 128 Laufweiten und 20 Punktbilder. Nach 3 Sekunden Leerlauf wird alles freigegeben. Eine Datei darf bis 400.000 Byte groß sein, meist begrenzt der freie Platz.
 
-**Routen:** `GET /api/fonts` (Liste), `GET /api/font/get?id=` (Datei), `POST /api/font/put` (Stücke zu 1200 Byte in Base64, Prüfsumme über die ganze Datei, `id` = 0 für neu), `POST /api/font/delete`. Ändern geht nur, wenn nichts gesendet wird und kein Programm läuft.
+**Routen:** `GET /api/fonts` (Liste), `GET /api/font/get?id=` (Datei; wartet auf 26.000 Byte freien Heap, sonst 503 und neuer Versuch), `POST /api/font/put` (Stücke zu 1200 Byte in Base64, Prüfsumme über die ganze Datei, `id` = 0 für neu), `POST /api/font/delete`. Ändern geht nur, wenn nichts gesendet wird und kein Programm läuft.
+
+## Tafelbefehle aus dem Livetest (25.12.2026)
+
+| Befehl | Befund |
+|---|---|
+| `0x0C` | Dreht die Anzeige um 180° (`01`) oder zurück (`00`). Gilt für alles, auch Prozentanzeige und Startbild, und bleibt ohne Strom erhalten. Die Tafel meldet ihren Stand nicht. Route `POST /api/rotate`, Feld `value`. |
+| `0x03` | Einzelnes Bild. Zeigt wie andere Inhalte die Prozentanzeige und wird gespeichert, also kein Weg für ein laufendes Live-Bild. |
+| `0x01` | Balken des Musikmodus. Die Tafel wählt die Farben selbst, die Balken werden nie ganz leer und bleiben am Ende stehen. Nicht genutzt. |
+
+**Tempo:** Ohne feste Pause nach der Bestätigung dauern 16 Frames 9,1 statt 12,3 Sekunden. Antwort `0x06` (Prüfsummenfehler): dasselbe Paket bis zu zweimal erneut. Schätzung der Oberfläche: 2,4 s + 0,15 s je Paket zu 128 Byte.
+
+**Testseite:** `/test` und `/api/test/…` in `RavestickBoard_Test.h`, nur wenn `RB_TEST_HANG` gesetzt ist (Entwicklungsbuild). Der Countdown wird beim Senden Frame für Frame gezeichnet und liegt danach in der Tafel.

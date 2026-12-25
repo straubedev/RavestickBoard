@@ -56,7 +56,7 @@ with sync_playwright() as pw:
     page.locator('#rbzOpen').click(); page.wait_for_function('!document.getElementById("rbz").classList.contains("hidden")')
     check(page.locator('#rbzSend').count() == 0 and page.locator('#rbzDone').is_visible(), 'Dialog: kein Senden-Knopf, „Fertig“ bleibt')
     page.locator('#rbzMatrix .rbz-cell, #rbzMatrix button, #rbzMatrix span').first.click() if page.locator('#rbzMatrix .rbz-cell, #rbzMatrix button, #rbzMatrix span').count() else None
-    check(page.evaluate("RBZ_COLOR_NOTE") == 'Färbt Buchstaben und färbbare Symbole.', 'Dialog: kurzer Farbhinweis')
+    check(page.text_content('#rbzColorNote') == '', 'Dialog: Farbhinweis nur, wenn er zutrifft')
     page.locator('#rbzDone').click()
     # Symbole
     info = page.evaluate("(()=>{const a=RB_SYM_INFO.get(59),b=RB_SYM_INFO.get(37);return {a:[a.name,a.cat],b:b.name,fan:RB_SYM_BY_CP.get(0x1FAAD),ball:RB_SYM_BY_CP.get(0x1F388),names:SYMBOL_TABLE.map(e=>e[2])}})()")

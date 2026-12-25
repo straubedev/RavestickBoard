@@ -11,7 +11,7 @@ ROOT=Path(__file__).resolve().parents[1]
 SHOTS=Path(sys.argv[1]) if len(sys.argv)>1 else None
 html=(ROOT/'web/index.html').read_text(encoding='utf8')
 open_html=html
-ino=next((ROOT/'firmware').glob('RavestickBoard_v0_9_0_1/*.ino')).read_text(encoding='utf8')
+ino=next((ROOT/'firmware').glob('RavestickBoard_v0_9_1/*.ino')).read_text(encoding='utf8')
 blk=ino[ino.index('static const Glyph FONT[] = {'):]; blk=blk[:blk.index('};')]
 font={}
 for m in re.finditer(r"\{\s*(?:'(\\?.)'|(0x[0-9A-Fa-f]+|\d+))\s*,\s*\{([^}]*)\}\s*\}",blk):
@@ -116,7 +116,7 @@ with sync_playwright() as pw:
     # 3) Wischen
     assert page.locator('#rbzModeSwipe').count()==0 and page.locator('#rbzSeg').count()==0       # 0.4.5.0: kein Umschalter mehr
     assert page.evaluate("getComputedStyle(document.querySelector('.rbz-tiles')).touchAction")=='pan-y'   # senkrecht scrollt, waagerecht markiert
-    assert 'waagerecht wischen markiert' in page.locator('#rbzHint').inner_text()
+    assert 'Tippen oder wischen zum Auswählen' in page.locator('#rbzHint').inner_text()
     page.locator('#rbzNone').click()
     b0=tiles(page).nth(8).bounding_box(); b1=tiles(page).nth(13).bounding_box()
     page.mouse.move(b0['x']+b0['width']/2,b0['y']+b0['height']/2); page.mouse.down()
@@ -447,7 +447,7 @@ with sync_playwright() as pw:
     assert d1==d2 and d1[:3]==ref[:3] and d1[3],(d1,d2,ref)
     assert page.evaluate("document.querySelector('a[href=\"/api/ram.txt\"]').dataset.rbIcon")=='database-arrow-down'
     heads=page.evaluate("[...document.querySelectorAll('#view-settings .settings-section > .label')].map(x=>x.textContent.trim())")
-    assert heads==['Bibliothek & Datensicherung','Eigene Schriften','Eingebaute Schriften erweitern','LED-Tafel','WLAN-Passwort','WLAN-Puffer und Sicherheit','Animationstest'],heads
+    assert heads==['Bibliothek & Datensicherung','LED-Tafel','WLAN-Passwort','WLAN-Puffer und Sicherheit','Animationstest'],heads
 
     # 23) Erweiterter Editor: feste Kopfzone, waagerecht markiert / senkrecht scrollt (echte Touch-Ereignisse), Doppeltipp, Farbleiste
     long_text=('Hallo, Welt! Das ist ein langer Test mit vielen Wörtern. '*5).strip()
@@ -661,7 +661,7 @@ with sync_playwright() as pw:
     page.evaluate("navigate('settings')"); page.wait_for_timeout(200)
     assert page.locator('#rbAnimTestSection button[data-anim]').count()==5
     page.evaluate("window.__mock.requests.length=0")
-    page.locator('#rbAnimTestSection button[data-anim=colors]').click(); page.wait_for_timeout(150)
+    page.click('#rbAdvanced > summary'); page.locator('#rbAnimTestSection button[data-anim=colors]').click(); page.wait_for_timeout(150)
     page.fill('#rbAnimMs','50')
     page.locator('#rbAnimTestSection button[data-anim=bar]').click(); page.wait_for_timeout(150)
     page.locator('#rbAnimTestSection button[data-anim=limit][data-n="80"]').click(); page.wait_for_timeout(150)
