@@ -79,7 +79,7 @@ with sync_playwright() as pw:
     # ---- Backup-Export mit Animationen ----------------------------------------------------------------------------
     page.evaluate("""()=>{window.__blobs=[];const o=URL.createObjectURL;URL.createObjectURL=b=>{window.__blobs.push(b);return o.call(URL,b);};
       HTMLAnchorElement.prototype.click=function(){};}""")
-    page.evaluate("navigate('settings')"); page.wait_for_timeout(300)
+    page.evaluate("navigate('settings')"); page.click('[data-sub-open=backup]'); page.wait_for_timeout(300)
     page.locator('#libExport').click()
     page.wait_for_selector('#rbExportDialog .rb-export-opt', timeout=5000)
     check(page.evaluate("[...document.querySelectorAll('.rb-export-opt input')].every(c=>c.checked)") and page.evaluate("document.activeElement&&document.activeElement.id")=='rbExp_library', 'Export-Dialog: alles vorausgewählt, Fokus auf der ersten Wahl')
@@ -140,7 +140,7 @@ with sync_playwright() as pw:
     check('Unbekanntes' not in toast(page), 'Schema 2 wird weiter gelesen')
 
     # ---- WLAN-Passwort -----------------------------------------------------------------------------------------
-    page.evaluate("navigate('home')"); n0 = len(reqs(page, '/api/wifi')); page.evaluate("navigate('settings')"); page.wait_for_timeout(300)
+    page.evaluate("navigate('home')"); n0 = len(reqs(page, '/api/wifi')); page.evaluate("navigate('settings')"); page.click('[data-sub-open=wifi]'); page.wait_for_timeout(300)
     check(len(reqs(page, '/api/wifi')) == n0 + 1, 'Einstellungen fragen /api/wifi ab')
     check('Standardpasswort' in page.inner_text('#rbWifiState') and page.locator('#rbWifiReset').is_hidden(), 'Standard aktiv: Hinweis, kein Zurücksetzen-Knopf')
     check(page.get_attribute('#rbWifiPw', 'type') == 'password', 'Feld verdeckt')
@@ -173,7 +173,9 @@ with sync_playwright() as pw:
     # ---- Seite duplizieren: Kopie direkt hinter dem Original ------------------------------------------------------
     page.evaluate("navigate('editor');setTab('pages')"); page.wait_for_timeout(200)
     page.evaluate("async()=>{await refreshPages();selected=0;await refreshPages();}"); page.wait_for_timeout(200)
-    page.locator('#pageCopy').click(); page.wait_for_timeout(400)
+    page.locator('#pageCopy').click()
+    try: page.wait_for_function("window.__x.pages[1].line1==='A'&&selected===1", timeout=8000)
+    except Exception: pass   # die Prüfung darunter meldet den Stand
     lines = page.evaluate("window.__x.pages.map(p=>p.line1)"); sel = page.evaluate("selected")
     check(lines[:3] == ['A', 'A', 'B'] and sel == 1, f'Kopie von Seite 1 steht als Seite 2, Auswahl auf der Kopie: {lines} sel={sel}')
 
@@ -203,7 +205,7 @@ with sync_playwright() as pw:
     # ---- v0.7.1: Export mit Auswahl -------------------------------------------------------------------------------
     page.evaluate("()=>{const m=window.__mock;m.entries=[{id:1,name:'Hallo',text:'Hallo',line2:'',layout:0,color1:3,color2:3,mode:2,kind:'text'},{id:2,name:'Stand',text:'Stand',line2:'',layout:0,color1:4,color2:4,mode:1,kind:'text'},{id:5,name:'Allein',text:'Allein',line2:'',layout:0,color1:4,color2:4,mode:1,kind:'text'}];m.programs=[{id:1,name:'Prog',count:1,ids:[2],seconds:20,playback:0}];window.__x.shortcuts=Array.from({length:8},()=>({type:0,id:0,label:''}));window.__x.shortcuts[0]={type:1,id:1,label:''};window.__x.shortcuts[1]={type:4,id:window.__anim.items[0].id,label:''};}")
     page.evaluate("async()=>{await refreshLibrary();await v42RefreshPrograms();await animLoad();await v42RefreshShortcuts();}")
-    page.evaluate("navigate('settings')"); page.wait_for_timeout(200)
+    page.evaluate("navigate('settings')"); page.click('[data-sub-open=backup]'); page.wait_for_timeout(200)
     def export_with(keys):
         n = page.evaluate("window.__blobs.length")
         page.locator('#libExport').click(); page.wait_for_selector('#rbExportDialog .rb-export-opt', timeout=5000)
@@ -222,7 +224,7 @@ with sync_playwright() as pw:
     bk = export_with({'library'})
     check(sorted(i['id'] for i in bk['items']) == [1, 2, 5] and bk['collections'] == [] and bk['animations'] == [] and bk['shortcuts'] == [], 'nur Bibliothek')
     n = page.evaluate("window.__blobs.length"); page.locator('#libExport').click(); page.wait_for_selector('#rbExportDialog', timeout=5000)
-    for k in ('library', 'programs', 'animations', 'shortcuts', 'fonts'): page.locator('#rbExp_' + k).set_checked(False)
+    for k in ('library', 'programs', 'animations', 'shortcuts', 'fonts', 'clocks'): page.locator('#rbExp_' + k).set_checked(False)
     check(page.locator('#rbExportDialog button.primary').is_disabled(), 'nichts gewählt: Exportieren gesperrt')
     page.keyboard.press('Escape'); page.wait_for_timeout(200)
     check(page.locator('#rbExportDialog').count() == 0 and page.evaluate("window.__blobs.length") == n and 'Backup:' not in page.inner_text('#libExport'), 'Escape schließt ohne Export')
@@ -232,7 +234,7 @@ with sync_playwright() as pw:
     check('0 neue Einträge, 3 vorhandene' in toast(page) and '0 Kurzwahlen' in toast(page), f'Teilsicherung importiert: {toast(page)!r}')
 
     # ---- v0.7.1: Standardpasswort im Klartext, WLAN-Puffer und Sicherheit -----------------------------------------
-    page.evaluate("navigate('home')"); page.evaluate("navigate('settings')"); page.wait_for_timeout(400)
+    page.evaluate("navigate('home')"); page.evaluate("navigate('settings')"); page.click('[data-sub-open=wifi]'); page.wait_for_timeout(400)
     check(page.inner_text('#rbWifiState .rb-wifi-std') == 'Banane1248!' and page.evaluate("getComputedStyle(document.querySelector('#rbWifiState .rb-wifi-std')).fontWeight") in ('700', '800', '900'),
           'Standardpasswort steht hervorgehoben im Klartext')
     page.click('#rbAdvanced > summary')
@@ -317,7 +319,7 @@ with sync_playwright() as pw:
         check(pa == pp and (pa == pl or w > 600), f'Überschrift Ambiente sitzt wie Bibliothek und Programme bei {w} px: {pl} {pp} {pa}')
     page.set_viewport_size({'width': 390, 'height': 844}); page.wait_for_timeout(300)
     check('Blocktexte sind bei Tempo 60' not in html and not page.evaluate("document.body.innerText.includes('bei Tempo 60–90 kalibriert')"), 'Kalibrierhinweis steht nicht mehr in der Programm-Maske')
-    page.evaluate("navigate('settings')"); page.wait_for_timeout(300)
+    page.evaluate("navigate('settings')"); page.click('[data-sub-open=backup]'); page.wait_for_timeout(300)
     for sel in ('#libExport', 'label[for=libImport]'):
         st = page.evaluate("(s)=>{const e=document.querySelector(s);e.classList.add('rb-working');const a=getComputedStyle(e,'::after'),c=getComputedStyle(e);const r={bar:a.animationName,bg:c.backgroundColor,pos:c.position};e.classList.remove('rb-working');return r;}", sel)
         check(st['bar'] == 'rbWorkBar' and st['bg'] != 'rgb(255, 212, 92)' and st['pos'] == 'relative', f'{sel}: Arbeitsanzeige (Laufbalken, Knopf nicht gelb) {st}')

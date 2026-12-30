@@ -64,6 +64,7 @@ Nicht genannte Nummern sind hier nicht einzeln eingeordnet; wer sie für wichtig
 
 ## Eigene Schriften
 
-- Die Weboberfläche liest BDF; die Firmware prüft nur das fertige Format (`rbFontCheckFile`: Größe, Prüfsummen, aufsteigende Codes, Stellen im Datenteil, Laufweiten).
+- Die Weboberfläche liest BDF und TTF; die Firmware prüft nur das fertige Format (`rbFontCheckFile`: Größe, Prüfsummen, aufsteigende Codes, Stellen im Datenteil, Laufweiten).
 - Grenze: Ein Text, der sehr viele eigene Schriften zeichenweise mischt, lädt bei wenig Heap ständig nach und wird langsam vorbereitet. Das Bild bleibt richtig (geprüft in `test_browser_fonts_0900.py`).
-- Abgeschnittene Punkte stehen nach dem Speichern nicht mehr in der Datei; „Zurück zum Original“ gilt beim Import für die BDF, später für den Stand beim Öffnen.
+- Abgeschnittene Punkte stehen nach dem Speichern nicht mehr in der Datei; „Zurück zum Original“ gilt beim Import für die Datei, später für das mitgespeicherte Original oder den Stand beim Öffnen.
+- TTF wird nur im Browser gelesen. Ein Zugriff außerhalb der Datei bricht das Zeichen oder den Import ab; Anweisungen (Hinting) werden nicht ausgeführt.

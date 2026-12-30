@@ -59,7 +59,7 @@ with sync_playwright() as pw:
     page.evaluate("navigate('diagnostics')"); page.wait_for_timeout(300)
     r = page.evaluate("()=>{const h=document.querySelector('#view-diagnostics h2');return {inPanel:!!h.closest('.panel'),first:h.parentElement.firstElementChild===h}}")
     check(r['inPanel'] and r['first'], f'Ueberschrift „Diagnose“ steht im Kasten: {r}')
-    page.evaluate("navigate('settings')"); page.wait_for_timeout(300)
+    page.evaluate("navigate('diagnostics')"); page.wait_for_timeout(300)
     cols = page.evaluate("[...document.querySelectorAll('#rbAnimTestSection button[data-anim]')].map(b=>getComputedStyle(b).backgroundColor)")
     check(len(cols) == 5 and len(set(cols)) == 1 and cols[0] == mint, f'alle fuenf Sendeknoepfe im Animationstest sind mint: {cols}')
 

@@ -15,6 +15,8 @@
 |---|---|---|
 | **1. Fehler** | erledigt in 0.9.0.1 | UI-04, 05, 12, 13, 14, 15, 16, 17, 32 |
 | **2. Texte und Einstellungen** | erledigt in 0.9.1 | UI-06 bis 10, 21 bis 31, 33, 34, 36, 37, COLOR-01 bis 07 |
+| **Farben im Skript** | erledigt in 0.9.2 | Zeichenflächen und neue Bereiche nur mit Tokens; im älteren Stil stehen noch feste Werte (Paket 3) |
+| **Einstellungen in Unterseiten** | erledigt in 0.9.2.1 | Übersicht, vier Unterseiten, Animationstest in der Diagnose |
 | **3. CSS und Komponenten** | abschließender Feinschliff vor 1.0.0 | UI-01, 02, 03, 11, 19, 20 |
 | **Bleibt, wie es ist** | entschieden 24.12.2026 | UI-18, 35 |
 

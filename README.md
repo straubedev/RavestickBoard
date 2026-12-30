@@ -4,14 +4,14 @@
 <p align="center"><strong>Offline-Webcontroller für die 64 × 16-Pixel-LED-Tafel CoolLEDX / CoolLED1248 mit ESP32-C3.</strong><br>
 Entstanden aus einer Festival-Banane und dem Wunsch, mehr aus der ursprünglichen CoolLED1248-App herauszuholen.</p>
 <p align="center">
-<img alt="Version" src="https://img.shields.io/badge/version-v0.9.1--dev-7056d8">
+<img alt="Version" src="https://img.shields.io/badge/version-v0.9.2.1--dev-7056d8">
 <img alt="Hardware" src="https://img.shields.io/badge/hardware-ESP32--C3-007c91">
 <img alt="Status" src="https://img.shields.io/badge/status-dev%20hardware%20test%20pending-f3b653">
 <img alt="Lizenz" src="https://img.shields.io/badge/license-MIT-brightgreen">
 <img alt="Mission" src="https://img.shields.io/badge/mission-hugs%20and%20love-ff69b4">
 </p>
 
-> **Aktueller Entwicklungskandidat: v0.9.1-dev (25.12.2026).** Kompiliert und auf der HArdware getestet.
+> **Aktueller Entwicklungskandidat: v0.9.2.1-dev (26.12.2026).** Kompiliert und am Rechner geprüft, der Hardwaretest steht aus. Rückfallversion ist v0.9.1.
 
 ## Was ist RavestickBoard?
 
@@ -24,39 +24,41 @@ Dafür braucht es keine App, kein Internet und keine veränderte Tafel. Die Hers
 | Bereich | Inhalt |
 |---|---|
 | **Texte** | Lauftext und Blocktext (bis 40 Seiten), Farbe und Schrift pro Zeichen, 85 eigene Symbole, Live-Vorschau |
-| **Schriften** | Original Normal und Fett, Engschrift, Mini; eigene Pixelschriften aus BDF-Dateien mit dem ganzen Zeichenvorrat, mit Zeichen-Editor |
+| **Schriften** | Original Normal und Fett, Engschrift, Mini; eigene Pixelschriften aus BDF- und TTF-Dateien, mit Schrifteditor und BDF-Export |
 | **Animationen** | GIF, Bilder und Schwenks importieren oder Frame für Frame zeichnen; bis 40 Animationen mit je 79 Frames |
-| **Uhr** | Uhrzeit mit eigenem Design, 2 bis 79 Minuten, danach schaltet sich die Tafel aus |
+| **Uhr und Countdown** | Uhrzeit mit eigenem Design, 2 bis 79 Minuten; Countdown bis 60 Sekunden, auf Wunsch mit Abspann und auf eine Uhrzeit genau; danach geht die Tafel aus oder zeigt einen anderen Inhalt |
 | **Abspielen** | Bibliothek, Programme, acht Kurzwahl-Kacheln, Ambiente-Farben |
 | **Bedienen** | Helligkeit, Tempo, Ein/Aus, Anzeige um 180° drehen; zwei Geräte gleichzeitig; Kurzbefehle und Siri ([Anleitung](docs/KURZBEFEHLE.md)) |
 | **Sichern** | JSON-Backup mit Auswahl, eigenes WLAN-Passwort, Diagnose als Textdatei |
 
 Ausführlich: [docs/FUNKTIONEN.md](docs/FUNKTIONEN.md)
 
-## Aktuell: v0.9.1-dev
+## Aktuell: v0.9.2.1-dev
 
-- Eigener Menüpunkt „Schriften“ mit allen eingebauten und eigenen Schriften
-- Schriften mit mehr als 255 Zeichen; Teile lassen sich später löschen
-- Abstände beim Import wie in der Datei oder frei einstellbar, Schalter „Nur Großbuchstaben“
-- Übertragungen dauern etwa ein Viertel weniger
-- Anzeige um 180° drehen
-- Kürzere Texte, aufgeräumte Einstellungen, einheitliche Farben
+- Countdown auf der Seite „Uhrzeit“, mit oder ohne Abspann und mit Start auf die Sekunde
+- Nach Uhr und Countdown folgt auf Wunsch ein anderer Inhalt
+- Ein Schrifteditor für neue und gespeicherte Schriften, alle Zeichen ohne Vorauswahl
+- TTF-Import und BDF-Export
+- Zweizeilig auch mit Kleinbuchstaben
+- Uhr-Designs im Backup
+- Einstellungen als Übersicht mit vier Unterseiten
 
 **Bekannte Grenzen**
 
 - Eine Uhr läuft als ein Block. Nach höchstens 79 Minuten geht die Tafel aus, ein Folgeblock startet nicht von selbst.
-- Startet der ESP32 während der Uhr neu, bleibt die Tafel an und zeigt falsche Zeiten.
-- In 0.9.1 gespeicherte Schriften lesen ältere Versionen nicht, auch nicht aus einem Backup.
+- Startet der ESP32 während der Uhr oder des Countdowns neu, bleibt die Tafel an und beginnt von vorn.
+- Bis der Countdown startet, muss die Seite offen und der Bildschirm eingeschaltet bleiben.
+- Seit 0.9.1 gespeicherte Schriften lesen ältere Versionen nicht, auch nicht aus einem Backup.
 
 ## Installation
 
 **Du brauchst:** ESP32-C3 Super Mini, Arduino IDE, das Boardpaket **esp32** von Espressif (**3.3.12**) und die Bibliothek **NimBLE-Arduino** von h2zero (**2.x**).
 
 1. **Backup:** In der laufenden Version ein JSON-Backup erstellen.
-2. **Öffnen:** `firmware/RavestickBoard_v0_9_1/RavestickBoard_v0_9_1.ino`. Alle elf Dateien bleiben im selben Ordner.
+2. **Öffnen:** `firmware/RavestickBoard_v0_9_2_1/RavestickBoard_v0_9_2_1.ino`. Alle zehn Dateien bleiben im selben Ordner.
 3. **Einstellen:** Board **ESP32C3 Dev Module**, **USB CDC On Boot: Enabled**, Partition **No OTA (2MB APP/2MB SPIFFS)**, **Erase All Flash: Disabled**.
 4. **Flashen**, dann mit dem WLAN `RavestickBoard` verbinden und `http://192.168.4.1` öffnen.
-5. **Passwort ändern:** Das Standardpasswort steht im Sketch und ist öffentlich. Ändern unter **Einstellungen → WLAN-Passwort**. Vergessen? BOOT-Taste im Betrieb 5 Sekunden halten.
+5. **Passwort ändern:** Das Standardpasswort steht im Sketch und ist öffentlich. Ändern unter **Einstellungen → WLAN**. Vergessen? BOOT-Taste im Betrieb 5 Sekunden halten.
 
 Beim Aktualisieren bleiben gespeicherte Inhalte erhalten, solange Partition und „Erase All Flash“ wie oben eingestellt sind.
 
@@ -66,6 +68,7 @@ Neueste oben. Alle Einzelversionen: [VERSIONSGESCHICHTE.md](VERSIONSGESCHICHTE.m
 
 | Version | Datum | Neu | Hardwaretest |
 |---|---|---|---|
+| **0.9.2** bis **0.9.2.1** | 26.12.2026 | Countdown, Inhalt danach, neuer Schrifteditor, TTF-Import, BDF-Export, Einstellungen in Unterseiten | offen (0.9.2.1) |
 | **0.9.1** | 25.12.2026 | Schriftbereich, große Schriften, schnelleres Senden, 180°-Drehung der Tafelanzeige | bestanden, Rückfallversion |
 | **0.9.0.1** | 24.12.2026 | Korrekturen der Oberfläche nach einem Design-Review | bestanden |
 | **0.9.0** | 24.12.2026 | Import eigener Schriften (BDF), Zeichen-Editor | bestanden |
@@ -87,7 +90,7 @@ Neueste oben. Alle Einzelversionen: [VERSIONSGESCHICHTE.md](VERSIONSGESCHICHTE.m
 | Funktionen | [FUNKTIONEN](docs/FUNKTIONEN.md) · [KURZBEFEHLE](docs/KURZBEFEHLE.md) |
 | Technik | [TECHNIK](docs/TECHNIK.md) · [DIAGNOSE](docs/DIAGNOSE.md) · [ENTSCHEIDUNGEN](docs/ENTSCHEIDUNGEN.md) |
 | Planung | [ROADMAP](docs/ROADMAP.md) · [UI-FEINSCHLIFF](docs/UI_FEINSCHLIFF.md) · [THEMENSPEICHER](docs/THEMENSPEICHER.md) |
-| Prüfen | [Testplan 0.9.1](docs/TESTPLAN_v0.9.1.md) · [Tests](tests/README.md) · [Hinweise für Audits](docs/AUDIT_HINWEISE.md) |
+| Prüfen | [Testplan 0.9.2.1](docs/TESTPLAN_v0.9.2.1.md) · [Tests](tests/README.md) · [Hinweise für Audits](docs/AUDIT_HINWEISE.md) |
 | Rechtliches | [QUELLEN UND LIZENZEN](docs/QUELLEN_UND_LIZENZEN.md) · [THIRD_PARTY_NOTICES](THIRD_PARTY_NOTICES.md) |
 
 ## Mitmachen

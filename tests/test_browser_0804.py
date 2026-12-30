@@ -11,7 +11,7 @@ ROOT=Path(__file__).resolve().parents[1]
 SHOTS=Path(sys.argv[1]) if len(sys.argv)>1 else None
 html=(ROOT/'web/index.html').read_text(encoding='utf8')
 open_html=html
-ino=next((ROOT/'firmware').glob('RavestickBoard_v0_9_1/*.ino')).read_text(encoding='utf8')
+ino=next((ROOT/'firmware').glob('RavestickBoard_v0_9_2_1/*.ino')).read_text(encoding='utf8')
 blk=ino[ino.index('static const Glyph FONT[] = {'):]; blk=blk[:blk.index('};')]
 font={}
 for m in re.finditer(r"\{\s*(?:'(\\?.)'|(0x[0-9A-Fa-f]+|\d+))\s*,\s*\{([^}]*)\}\s*\}",blk):
@@ -446,8 +446,8 @@ with sync_playwright() as pw:
     d1,d2,ref=fw('a[href="/api/diagnostics.txt"]'),fw('a[href="/api/ram.txt"]'),fw('#diagReload')
     assert d1==d2 and d1[:3]==ref[:3] and d1[3],(d1,d2,ref)
     assert page.evaluate("document.querySelector('a[href=\"/api/ram.txt\"]').dataset.rbIcon")=='database-arrow-down'
-    heads=page.evaluate("[...document.querySelectorAll('#view-settings .settings-section > .label')].map(x=>x.textContent.trim())")
-    assert heads==['Bibliothek & Datensicherung','LED-Tafel','WLAN-Passwort','WLAN-Puffer und Sicherheit','Animationstest'],heads
+    heads=page.evaluate("[...document.querySelectorAll('#setMain .rb-row strong')].map(x=>x.textContent.trim())")
+    assert heads==['LED-Tafel','WLAN','Fehlende Zeichen','Datensicherung'],heads
 
     # 23) Erweiterter Editor: feste Kopfzone, waagerecht markiert / senkrecht scrollt (echte Touch-Ereignisse), Doppeltipp, Farbleiste
     long_text=('Hallo, Welt! Das ist ein langer Test mit vielen Wörtern. '*5).strip()
@@ -616,7 +616,7 @@ with sync_playwright() as pw:
       {addr:'11:22:33:44:55:66',name:'',rssi:-93,cool:false,mine:false,active:false}];window.__mock.sign=null;rbPollPending=false;poll()""")
     page.wait_for_timeout(400)
     assert page.locator('#rbSignChip').count()==0 and page.locator('.rb-sign-chip').count()==0,'Chip in der Kopfzeile entfällt'
-    page.evaluate("navigate('settings')"); page.wait_for_timeout(400)
+    page.evaluate("navigate('settings')"); page.click('[data-sub-open=sign]'); page.wait_for_timeout(400)
     assert 'Noch keine Tafel' in page.locator('#rbSignName').inner_text() and page.locator('#rbSignBack').is_hidden()
     page.locator('#rbSignScan').click(); page.wait_for_selector('#rbSignList .rb-sign-row'); 
     rows=page.locator('#rbSignList .rb-sign-row'); assert rows.count()==2,rows.count()      # ohne „alle“: nur Tafeln
@@ -658,10 +658,10 @@ with sync_playwright() as pw:
     page.evaluate("window.__mock.status=null;rbPollPending=false;poll()")
     shot(page,'05_tafelverwaltung.png')
     # 0.6.0.0: Animationstest in den Einstellungen
-    page.evaluate("navigate('settings')"); page.wait_for_timeout(200)
+    page.evaluate("navigate('diagnostics')"); page.wait_for_timeout(200)
     assert page.locator('#rbAnimTestSection button[data-anim]').count()==5
     page.evaluate("window.__mock.requests.length=0")
-    page.click('#rbAdvanced > summary'); page.locator('#rbAnimTestSection button[data-anim=colors]').click(); page.wait_for_timeout(150)
+    page.click('#rbAnimTest > summary'); page.locator('#rbAnimTestSection button[data-anim=colors]').click(); page.wait_for_timeout(150)
     page.fill('#rbAnimMs','50')
     page.locator('#rbAnimTestSection button[data-anim=bar]').click(); page.wait_for_timeout(150)
     page.locator('#rbAnimTestSection button[data-anim=limit][data-n="80"]').click(); page.wait_for_timeout(150)

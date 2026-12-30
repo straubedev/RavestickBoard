@@ -92,8 +92,8 @@ with sync_playwright() as pw:
     check(not any(r['same']) and r['roundtrip'], 'Jedes Bild zeigt eine andere Minute, Hin- und Rueckweg verlustfrei')
     # --- Sendeablauf: Zeiten vorverlegen (Uhr beschleunigen), damit der Test kurz bleibt
     page.evaluate("""()=>{clkEl('Minutes').value=3;clkRender();window.__t0=Date.now();}""")
-    est = page.evaluate("[clkEst(3),clkEst(30),clkEst(79),clkUpEst(30)]")
-    check(est[0] == 4 and 15 <= est[1] <= 17 and 36 <= est[2] <= 40, f'Schaetzung der Uebertragung: {est}')
+    est = page.evaluate("[3,30,79].map(n=>Math.round(rbAnimEst(n)/1000)).concat(clkUpEst(30))")
+    check(est[0] == 3 and 14 <= est[1] <= 15 and 34 <= est[2] <= 35, f'Schaetzung der Uebertragung: {est}')
     page.evaluate("""()=>{window.__sleepFast=true;const orig=window.setTimeout;}""")
     # Wartezeit durch eine verschobene Uhr verkuerzen: Date.now() so setzen, dass die naechste volle Minute in ~3 s liegt
     page.evaluate("""()=>{const real=Date.now.bind(Date),RealDate=Date;

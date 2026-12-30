@@ -2,6 +2,41 @@
 
 # RavestickBoard · Versionsgeschichte / Changelog
 
+## v0.9.2.1-dev – Korrekturen nach dem Code-Review, kompakter Countdown, Einstellungen in Unterseiten (26.12.2026)
+
+- **Anlass:** unabhängiges Review von 0.9.2, alle sechs technischen Befunde nachgestellt und bestätigt. Rückfallversion bleibt 0.9.1.
+- **Zwei Geräte:** Wer eine Sprache anhakt oder ein Uhr-Design speichert oder löscht, ändert immer den aktuellen Stand vom ESP32. Vorher gingen dabei Designs verloren, die ein anderes Gerät inzwischen gespeichert hatte.
+- **Schrift umbenennen:** Die Kennung einer Schrift ändert sich jetzt auch mit dem Namen. Vorher zeigte der Editor den alten Namen, und das nächste Speichern stellte ihn wieder her.
+- **Danach:** Scheitert ein neuer Countdown vor den ersten Daten, behält der laufende seinen eigenen Inhalt danach.
+- **Uhr:** Wird der Start dreimal verpasst, sendet die Oberfläche nichts und sagt das. Vorher ging die veraltete Uhr trotzdem hinaus.
+- **Null um Uhrzeit:** Liegt die Uhrzeit am nächsten Tag, steht „morgen“ dabei.
+- **Fehlender Inhalt:** Gibt es den Inhalt unter „Danach“ nicht mehr, ist das Senden gesperrt. Solange die Listen laden, bleibt es frei.
+- **Schriftentwurf:** Passt er nicht in den Browser, steht im Editor ein Hinweis.
+- **Countdown ohne Abspann:** Auch die letzte Seite lässt sich löschen. Zwei dunkle Frames am Ende verhindern, dass kurz wieder die erste Zahl erscheint; sie zählen nicht zur Laufzeit und entfallen, wenn 60 + 19 Sekunden belegt sind.
+- **Countdown-Seite:** etwa ein Drittel kürzer. Die Felder einer Abspannseite erscheinen beim Antippen der Seite, „Sekunden einfügen“ ist ein Symbol am Textfeld.
+- **Einstellungen:** Übersicht mit LED-Tafel, WLAN, Fehlende Zeichen und Datensicherung, jeweils mit aktuellem Stand. Der Animationstest steht in der Diagnose.
+- **Geprüft (am Rechner):** Compile (1.703.457 Byte, 81 %; globale Variablen 79.816 Byte); alle Tests; neu `test_browser_neu_0921.py`. Nicht geprüft: Tafel, iPhone/Safari.
+
+## v0.9.2-dev – Countdown, Inhalt danach, neuer Schrifteditor, TTF und BDF-Export (26.12.2026)
+
+- **Anlass:** Hardwaretest 0.9.1 vom 25.12.2026. 0.9.1 ist Rückfallversion.
+- **Countdown:** Umschalter „Uhrzeit“ und „Countdown“ auf der Seite „Uhrzeit“. 5 bis 60 Sekunden, Anzeige `60, 59 …` oder `1:00, 0:59 …`, eigener Text um die Sekunden, jede Schrift, Farbe Grün/Gelb/Rot oder eine feste. Ein Balken zeigt die Restzeit, wenn die Schrift unten Platz lässt.
+- **Abspann:** eine oder mehrere Blocktext-Seiten, zusammen höchstens 19 Sekunden, je Seite Dauer und „Im Sekundentakt blinken“.
+- **Start:** sofort oder „Null um Uhrzeit“. Eine lange Wartezeit sperrt nichts und lässt sich abbrechen.
+- **Danach:** Nach Uhr und Countdown geht die Tafel aus oder zeigt einen Eintrag der Bibliothek, ein Programm, eine Ambiente-Farbe oder eine Animation. Der ESP32 startet den Inhalt selbst. Kommt er nicht an oder fehlt er, geht die Tafel aus. Wer vorher etwas anderes sendet, hebt es auf.
+- **Uhr:** Die Schätzung der Übertragungszeit lernt aus der gemessenen Dauer (eine Uhr mit 79 Minuten startete 4 Sekunden zu früh).
+- **Schrifteditor:** Import und Bearbeiten sind dieselbe Seite. Alle Zeichen kommen ohne Vorauswahl mit und lassen sich gleich löschen. Abstände und Höhe sind auch später einstellbar.
+- **Zeichnen:** voriges und nächstes Zeichen, Vorlage aus derselben Schrift, Spiegeln, Hilfslinien, „Zurück zum Original“ auch nach dem Speichern. Fehlende Buchstaben mit Akzent setzt der Editor aus vorhandenen Zeichen zusammen.
+- **Fehlende Zeichen:** Hinweis nur für die Sprachen, die in den Einstellungen einen Haken haben.
+- **Entwurf:** Nach einem Neuladen lässt sich eine angefangene Schrift weiter bearbeiten.
+- **Dateien:** TTF-Import mit erkannter oder gewählter Schriftgröße, BDF-Export eigener Schriften.
+- **Zweizeilig** zeigen eigene Schriften jetzt Kleinbuchstaben. Der Schalter „Nur Großbuchstaben“ entfällt, Mini bleibt groß.
+- **Backup:** Uhr-Designs kommen mit. Schriften und Designs, die es schon gibt, werden nicht mehr doppelt angelegt.
+- **Korrekturen:** Symbole im Menü passen wieder zu ihren Einträgen, der Fortschritt beim Speichern einer Schrift läuft im Knopf, kein leerer Rand unter den vier Kacheln beim Animationsimport.
+- **Farben:** Die neuen Bereiche und alle Zeichenflächen nehmen ihre Farben aus den gemeinsamen Farbwerten.
+- **Entfernt:** Testseite `/test`.
+- **Geprüft (am Rechner):** Compile (1.701.279 Byte, 81 %; globale Variablen 79.800 Byte); alle Tests; neu `test_browser_neu_0920.py`. Nicht geprüft: Tafel, iPhone/Safari.
+
 ## v0.9.1-dev – Schriftbereich, große Schriften, schnelleres Senden, Drehen, Texte und Farben (25.12.2026)
 
 - **Anlass:** Hardwaretest 0.9.0.1 und Livetest der Tafelbefehle vom 25.12.2026, Paket 2 aus `docs/UI_FEINSCHLIFF.md`. 0.9.0.1 ist Rückfallversion.
